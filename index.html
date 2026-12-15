@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dein Bewerbungsschreiben · mit KI-Unterstützung · BORG Linz</title>
+<style>
+:root{--orange:#f26b0f;--dunkelorange:#b84d00;--mint:#e4f2f0;--gruen:#2f6f69;--text:#1f2a30;--grau:#5d6b72;--rot:#b3261e;--gelb:#f4c430}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--text);background:#fafaf7}
+a{color:var(--dunkelorange)}
+header{background:var(--gruen);color:#fff;padding:2rem 1.2rem 1.6rem;text-align:center}
+header h1{margin:0;font-size:clamp(1.5rem,4vw,2.3rem);line-height:1.2}
+header p{margin:.5rem auto 0;max-width:720px;opacity:.95}
+.leitsatz{display:inline-block;margin-top:1rem;background:#fff;color:var(--gruen);font-weight:700;border-radius:99px;padding:.4rem 1rem}
+nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid #dde5e4;overflow-x:auto;white-space:nowrap}
+nav ol{list-style:none;margin:0 auto;padding:.4rem .8rem;display:flex;gap:.3rem;max-width:960px}
+nav a{display:block;text-decoration:none;color:var(--gruen);font-weight:600;font-size:.9rem;padding:.35rem .75rem;border-radius:99px;background:var(--mint)}
+nav a:hover,nav a:focus-visible{background:var(--gruen);color:#fff}
+main{max-width:960px;margin:0 auto;padding:1rem 1.2rem 3rem}
+section{background:#fff;border-radius:18px;box-shadow:0 2px 14px rgba(0,0,0,.06);padding:1.4rem 1.5rem 1.6rem;margin:1.4rem 0;scroll-margin-top:3.5rem}
+section h2{margin:.1rem 0 .6rem;font-size:1.45rem;line-height:1.25}
+.nr{display:inline-block;background:var(--orange);color:#fff;border-radius:99px;font-size:.85rem;font-weight:700;padding:.15rem .7rem;margin-bottom:.4rem}
+.zeit{color:var(--grau);font-size:.9rem;font-weight:400}
+h3{color:var(--dunkelorange);font-size:1.1rem;margin:1.3rem 0 .4rem}
+.frage{background:#fff7ec;border-left:5px solid var(--orange);padding:.7rem 1rem;border-radius:8px;font-weight:600}
+.tipp{background:var(--mint);border-radius:10px;padding:.7rem 1rem;margin:.8rem 0}
+.warnung{background:#fdecea;border-radius:10px;padding:.7rem 1rem;margin:.8rem 0}
+button{font:inherit;cursor:pointer;border:none;border-radius:99px;padding:.5rem 1rem;background:var(--gruen);color:#fff;font-weight:600}
+button.hell{background:#eef2f3;color:#24433f}
+button[aria-pressed="true"]{background:var(--orange);color:#fff}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--dunkelorange);outline-offset:2px}
+.knopfreihe{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
+.feedback{min-height:1.5em;font-weight:600;margin:.5rem 0}
+.ok{color:var(--gruen)} .falsch{color:var(--rot)}
+
+/* Kuvert */
+.kuvert-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.2rem;align-items:start}
+@media (max-width:720px){.kuvert-grid{grid-template-columns:1fr}}
+svg{width:100%;height:auto;display:block}
+.brief-text{font-family:"Segoe UI",system-ui,sans-serif}
+.teil{cursor:pointer}
+.teil rect.markierung{fill:transparent;stroke:transparent;stroke-width:1}
+.teil:hover rect.markierung,.teil:focus rect.markierung,.teil.aktiv rect.markierung{fill:rgba(242,107,15,.12);stroke:var(--orange)}
+.teil:focus{outline:none}
+#teil-info{min-height:5.5em}
+
+/* Reihenfolge */
+.liste{list-style:none;padding:0;margin:.6rem 0;counter-reset:n}
+.liste li{display:flex;align-items:center;gap:.5rem;background:#f3f6f6;border-radius:10px;padding:.4rem .6rem;margin:.3rem 0;counter-increment:n}
+.liste li::before{content:counter(n);font-weight:700;color:var(--grau);width:1.6rem;text-align:right}
+.liste li span{flex:1}
+.liste li button{padding:.25rem .6rem;background:#fff;color:var(--gruen);border:1px solid #c9d5db}
+.liste li.richtig{background:#dff0e6}
+.liste li.daneben{background:#fbe3e1}
+
+/* Karten */
+.karten{display:grid;gap:.7rem}
+.karte{border:1px solid #dde5e4;border-radius:12px;padding:.7rem .9rem}
+.karte p{margin:0 0 .4rem}
+.karte .knopfreihe{margin:0}
+.karte .feedback{margin:.4rem 0 0;font-size:.95rem}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:640px){.ab{grid-template-columns:1fr}}
+.ab blockquote{margin:0;border-radius:12px;padding:1rem;background:#f3f6f6;font-style:italic}
+.ab b{display:block;font-style:normal;margin-bottom:.3rem}
+
+/* Prompts */
+pre.prompt{white-space:pre-wrap;background:#1f2a30;color:#f2f5f5;border-radius:12px;padding:1rem;font:15px/1.5 ui-monospace,Consolas,monospace;margin:.5rem 0}
+.schlecht{border-left:6px solid var(--rot)} .gut{border-left:6px solid #3aa676}
+label{font-weight:600;display:block;margin:.6rem 0 .2rem}
+input[type=text],select,textarea{font:inherit;width:100%;padding:.5rem .7rem;border:1px solid #b9c6c8;border-radius:8px;background:#fff}
+.check{font-weight:400;display:flex;gap:.5rem;align-items:flex-start;margin:.35rem 0}
+.check input{margin-top:.35rem;width:1.1rem;height:1.1rem;flex:none}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+@media (max-width:640px){.zwei{grid-template-columns:1fr}}
+
+/* Ampel */
+.ampel button.rot[aria-pressed="true"]{background:var(--rot)}
+.ampel button.gelb[aria-pressed="true"]{background:var(--gelb);color:#3b2f00}
+.ampel button.gruen[aria-pressed="true"]{background:#3aa676}
+
+/* TÜV */
+.tuev label{font-size:1.05rem}
+.balken{height:14px;background:#e6ecec;border-radius:99px;overflow:hidden;margin:.8rem 0 .3rem}
+.balken div{height:100%;width:0;background:var(--orange);transition:width .3s}
+#plakette{display:none;text-align:center;font-size:1.3rem;font-weight:700;color:var(--gruen);background:var(--mint);border-radius:14px;padding:1rem;margin-top:.8rem}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid #e2e8e8;vertical-align:top}
+th{background:#f3f6f6}
+details{margin:1.4rem 0;background:#fff;border-radius:18px;padding:1rem 1.5rem;box-shadow:0 2px 14px rgba(0,0,0,.06)}
+summary{cursor:pointer;font-weight:700;color:var(--gruen)}
+footer{text-align:center;color:var(--grau);font-size:.9rem;padding:0 1rem 2rem}
+@media print{nav,button,.knopfreihe{display:none}section{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Dein Bewerbungsschreiben</h1>
+  <p>professionell, persönlich und mit KI-Unterstützung. Du füllst nicht einfach die Vorlage aus, du verstehst, <b>warum</b> ein Bewerbungsschreiben so aufgebaut ist.</p>
+  <div class="leitsatz">KI schreibt nicht meine Bewerbung. KI hilft mir, meine Bewerbung besser zu schreiben.</div>
+</header>
+
+<nav aria-label="Stationen">
+  <ol>
+    <li><a href="#kuvert">1 Fensterkuvert</a></li>
+    <li><a href="#aufbau">2 Aufbau</a></li>
+    <li><a href="#perspektive">3 Personalchefin</a></li>
+    <li><a href="#ki">4 KI als Coach</a></li>
+    <li><a href="#schreiben">5 Schreiben</a></li>
+    <li><a href="#tuev">6 Bewerbungs-TÜV</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<!-- 1 -->
+<section id="kuvert">
+  <span class="nr">Station 1</span>
+  <h2>Der Brief im Fensterkuvert <span class="zeit">· 10 Min.</span></h2>
+  <p class="frage">Warum steht die Empfängeradresse genau an dieser Stelle?</p>
+  <p>Klick auf die Teile des Briefs. Dann steck ihn ins Kuvert und vergleiche: Was passiert, wenn jemand die Adresse mit vielen Leerzeilen „nach unten schiebt“?</p>
+
+  <div class="knopfreihe" role="group" aria-label="Ansicht">
+    <button type="button" class="hell" id="btn-offen" aria-pressed="true">Brief offen</button>
+    <button type="button" class="hell" id="btn-kuvert" aria-pressed="false">Ins Kuvert stecken</button>
+  </div>
+  <div class="knopfreihe" role="group" aria-label="Version">
+    <button type="button" class="hell" id="btn-richtig" aria-pressed="true">Version A: mit Vorlage</button>
+    <button type="button" class="hell" id="btn-leer" aria-pressed="false">Version B: mit Leerzeilen „geschoben“</button>
+  </div>
+
+  <div class="kuvert-grid">
+    <svg id="brief" viewBox="0 0 210 297" role="img" aria-labelledby="brief-titel">
+      <title id="brief-titel">Bewerbungsschreiben auf A4, Teile anklickbar</title>
+      <rect x="0" y="0" width="210" height="297" fill="#fff" stroke="#9aa9ad" stroke-width=".6"/>
+      <g id="briefinhalt" class="brief-text" font-size="4.2" fill="#1f2a30"></g>
+      <g id="kuvertschicht" style="display:none">
+        <!-- Kuvert mit Fenster: Briefe werden zweimal gefaltet, das oberste Drittel liegt im Kuvert vorne -->
+        <path id="kuvertform" fill="#e9dcc3" stroke="#a89470" stroke-width=".8" fill-rule="evenodd"/>
+        <text x="105" y="88" text-anchor="middle" font-size="5" fill="#6d5a3a" id="kuverttext"></text>
+      </g>
+    </svg>
+    <div>
+      <div id="teil-info" class="tipp" aria-live="polite">👆 Klick auf einen Teil des Briefs.</div>
+      <div id="kuvert-info" class="feedback" aria-live="polite"></div>
+      <h3>Word-Tipp</h3>
+      <ul>
+        <li>Position kommt aus dem <b>Seitenlayout</b> der Vorlage (Ränder, Textfeld oder Tabelle für das Anschriftenfeld).</li>
+        <li>Abstand zwischen Absätzen über <b>Absatz → Abstand vor/nach</b>, nicht mit fünfmal Enter.</li>
+        <li>Datum rechtsbündig mit <b>Tabstopp</b> oder Ausrichtung, nicht mit Leerzeichen.</li>
+        <li>Prüfe mit <b>¶ (Formatierungszeichen ein/aus)</b>, ob irgendwo „Leerzeichen-Schiebereien“ stecken.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section id="aufbau">
+  <span class="nr">Station 2</span>
+  <h2>Aufbau eines Bewerbungsschreibens <span class="zeit">· 15 Min.</span></h2>
+  <p>Bring die Bestandteile in die richtige Reihenfolge, von oben nach unten. Verschiebe mit ▲ und ▼.</p>
+  <ol class="liste" id="reihenfolge"></ol>
+  <div class="knopfreihe">
+    <button type="button" id="btn-pruefen">Reihenfolge prüfen</button>
+    <button type="button" class="hell" id="btn-mischen">Neu mischen</button>
+  </div>
+  <div class="feedback" id="reihenfolge-fb" aria-live="polite"></div>
+
+  <h3>Was gehört in welchen Teil?</h3>
+  <table>
+    <thead><tr><th>Bestandteil</th><th>Leitfrage</th></tr></thead>
+    <tbody>
+      <tr><td>Betreff</td><td>Wofür bewerbe ich mich?</td></tr>
+      <tr><td>Anrede</td><td>An wen richtet sich meine Bewerbung?</td></tr>
+      <tr><td>Einleitung</td><td>Warum bewerbe ich mich gerade bei diesem Unternehmen?</td></tr>
+      <tr><td>Hauptteil</td><td>Was bringe ich mit? Welche Stärken und Interessen habe ich?</td></tr>
+      <tr><td>Schluss</td><td>Wie drücke ich mein Interesse an einem persönlichen Gespräch aus?</td></tr>
+      <tr><td>Grußformel</td><td>Wie verabschiede ich mich professionell?</td></tr>
+      <tr><td>Unterschrift</td><td>Wer bewirbt sich?</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 3 -->
+<section id="perspektive">
+  <span class="nr">Station 3</span>
+  <h2>Perspektivenwechsel: Du bist Personalchefin <span class="zeit">· 10 Min.</span></h2>
+  <div class="ab">
+    <blockquote><b>Variante A</b>Ich bin motiviert, teamfähig, zuverlässig und lernbereit.</blockquote>
+    <blockquote><b>Variante B</b>Bei schulischen Gruppenprojekten übernehme ich gerne organisatorische Aufgaben und achte darauf, dass vereinbarte Termine eingehalten werden.</blockquote>
+  </div>
+  <p class="frage">Welche Aussage überzeugt dich mehr, und warum?</p>
+  <div class="knopfreihe">
+    <button type="button" class="hell" data-ab="A">A überzeugt mich mehr</button>
+    <button type="button" class="hell" data-ab="B">B überzeugt mich mehr</button>
+  </div>
+  <div class="feedback" id="ab-fb" aria-live="polite"></div>
+
+  <h3>Floskel oder Beleg?</h3>
+  <p>Stell dir vor, 40 Bewerbungen liegen auf deinem Tisch. Welche Sätze bleiben hängen?</p>
+  <div class="karten" id="floskeln"></div>
+
+  <h3>Jetzt du</h3>
+  <p>Nimm <b>eine</b> deiner Stärken und mach daraus einen Beleg: <i>Wo? Was genau habe ich gemacht? Was ist dabei herausgekommen?</i></p>
+  <div class="zwei">
+    <div><label for="floskel-ich">Meine Stärke (Floskel)</label><input type="text" id="floskel-ich" placeholder="z. B. Ich bin hilfsbereit."></div>
+    <div><label for="beleg-ich">Mein Beleg</label><input type="text" id="beleg-ich" placeholder="z. B. In der Lernbetreuung erkläre ich jüngeren Schülerinnen Mathe."></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="ki">
+  <span class="nr">Station 4</span>
+  <h2>KI als Bewerbungscoach <span class="zeit">· 15 Min.</span></h2>
+
+  <h3>Zwei Prompts im Vergleich</h3>
+  <p><b>Ungünstig:</b></p>
+  <pre class="prompt schlecht">Schreibe mir ein Bewerbungsschreiben für ein Ferialpraktikum.</pre>
+  <p><b>Zielführend:</b></p>
+  <pre class="prompt gut">Ich bin Schülerin der 5. Klasse eines BORG und möchte mich für ein einmonatiges Ferialpraktikum bewerben. Stelle mir nacheinander Fragen zu meinen Interessen, Stärken und meiner Motivation. Hilf mir anschließend, meine eigenen Antworten professionell zu formulieren. Erfinde keine Informationen über mich.</pre>
+  <p class="frage">Was macht die KI beim ersten Prompt, was beim zweiten? Wer ist beim zweiten Prompt die Autorin?</p>
+
+  <h3>Daten-Ampel: Was gebe ich einer KI?</h3>
+  <p>Ordne jede Angabe zu: 🟢 kann ich eingeben · 🟡 lieber verallgemeinern · 🔴 gehört nicht in ein KI-Tool.</p>
+  <div class="karten ampel" id="ampel"></div>
+
+  <h3>Dein Coach-Prompt</h3>
+  <p>Bau dir deinen eigenen Prompt. <b>Keine Namen, Adressen, Telefonnummern oder E-Mail-Adressen eintragen.</b></p>
+  <div class="zwei">
+    <div><label for="p-bereich">Bereich des Praktikums</label><input type="text" id="p-bereich" placeholder="z. B. Apotheke, Grafikbüro, Kindergarten"></div>
+    <div><label for="p-dauer">Dauer</label>
+      <select id="p-dauer"><option>einmonatiges</option><option>zweiwöchiges</option><option>einwöchiges</option></select></div>
+  </div>
+  <label for="p-interessen">Was interessiert dich daran? (Stichworte)</label>
+  <input type="text" id="p-interessen" placeholder="z. B. Umgang mit Menschen, Gestalten am Computer">
+  <fieldset style="border:none;padding:0;margin:.6rem 0 0">
+    <legend style="font-weight:600">Regeln für die KI</legend>
+    <label class="check"><input type="checkbox" id="r-fragen" checked> Stell mir zuerst nacheinander Fragen, eine nach der anderen.</label>
+    <label class="check"><input type="checkbox" id="r-nichtsErfinden" checked> Erfinde keine Informationen über mich.</label>
+    <label class="check"><input type="checkbox" id="r-vorschlaege" checked> Gib mir Formulierungsvorschläge für meine eigenen Antworten, keinen fertigen Brief.</label>
+    <label class="check"><input type="checkbox" id="r-ton" checked> Der Ton soll höflich und natürlich sein, passend für eine 15-Jährige, nicht übertrieben.</label>
+    <label class="check"><input type="checkbox" id="r-floskeln"> Weise mich auf Floskeln hin und frag nach einem konkreten Beispiel.</label>
+  </fieldset>
+  <div class="warnung" id="p-warnung" style="display:none" role="alert">⚠️ Sieht aus wie eine Telefonnummer, E-Mail-Adresse oder Adresse. Bitte entfernen.</div>
+  <pre class="prompt gut" id="p-ausgabe" aria-live="polite"></pre>
+  <div class="knopfreihe"><button type="button" id="p-kopieren">Prompt kopieren</button></div>
+  <div class="feedback" id="p-fb" aria-live="polite"></div>
+
+  <div class="zwei">
+    <div class="tipp"><b>KI darf unterstützen bei</b>
+      <ul><li>Ideenfindung</li><li>Formulierungsvorschlägen</li><li>Verbesserung des Ausdrucks</li><li>Rechtschreibung und Grammatik</li><li>Feedback zur eigenen Bewerbung</li></ul></div>
+    <div class="warnung"><b>Worauf muss ich achten?</b>
+      <ul><li>Keine persönlichen Kontaktdaten in öffentliche KI-Tools eingeben.</li><li>Keine erfundenen Fähigkeiten oder Erfahrungen übernehmen.</li><li>Formulierungen auf Richtigkeit und Glaubwürdigkeit prüfen.</li><li>Das Schreiben muss zu meiner Persönlichkeit passen.</li></ul></div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section id="schreiben">
+  <span class="nr">Station 5</span>
+  <h2>Dein eigenes Bewerbungsschreiben <span class="zeit">· 40 Min.</span></h2>
+  <p>Schreib dein Bewerbungsschreiben in der <b>Word-Vorlage</b> für eines der Unternehmen, die du schon recherchiert hast.</p>
+  <ol>
+    <li><b>Notizen machen:</b> Warum dieses Unternehmen? Was kann ich? Welches Beispiel belegt das?</li>
+    <li><b>Mit KI-Coach arbeiten:</b> Prompt aus Station 4 verwenden, Fragen ehrlich beantworten.</li>
+    <li><b>Selbst schreiben:</b> Vorschläge der KI nur übernehmen, wenn sie stimmen und nach dir klingen.</li>
+    <li><b>Feedback holen:</b> Entwurf <i>ohne Namen und Adressen</i> mit dem Feedback-Prompt unten prüfen lassen.</li>
+  </ol>
+
+  <h3>Satzanfänge, wenn du feststeckst</h3>
+  <div class="zwei">
+    <div class="tipp"><b>Einleitung</b><br>„Auf Ihrer Website habe ich gelesen, dass …“<br>„Ihr Unternehmen interessiert mich besonders, weil …“</div>
+    <div class="tipp"><b>Hauptteil</b><br>„In der Schule interessiere ich mich besonders für …“<br>„Bei … habe ich gelernt, …“</div>
+    <div class="tipp"><b>Schluss</b><br>„Über eine Einladung zu einem persönlichen Gespräch freue ich mich sehr.“</div>
+    <div class="tipp"><b>Grußformel</b><br>„Mit freundlichen Grüßen“<br>(danach Platz für die Unterschrift)</div>
+  </div>
+
+  <h3>Feedback-Prompt</h3>
+  <pre class="prompt gut" id="feedback-prompt">Hier ist der Entwurf meines Bewerbungsschreibens für ein Ferialpraktikum. Name und Adressen habe ich entfernt.
+Schreib den Text bitte NICHT neu. Gib mir stattdessen:
+1. drei konkrete Verbesserungsvorschläge,
+2. alle Sätze, die wie Floskeln klingen, mit einer Frage, wie ich sie mit einem Beispiel belegen kann,
+3. Rechtschreib- und Grammatikfehler als Liste.
+
+[Hier deinen Text einfügen]</pre>
+  <div class="knopfreihe"><button type="button" data-kopiere="feedback-prompt">Feedback-Prompt kopieren</button></div>
+  <div class="feedback" id="feedback-fb" aria-live="polite"></div>
+</section>
+
+<!-- 6 -->
+<section id="tuev" class="tuev">
+  <span class="nr">Station 6</span>
+  <h2>Bewerbungs-TÜV <span class="zeit">· 10 Min.</span></h2>
+  <p>Prüf dein Schreiben, Punkt für Punkt. Hak nur ab, was wirklich stimmt.</p>
+  <div id="checkliste"></div>
+  <div class="balken" aria-hidden="true"><div id="balken"></div></div>
+  <div id="stand" aria-live="polite"></div>
+  <div id="plakette">✅ TÜV bestanden! Dein Bewerbungsschreiben ist bereit.</div>
+</section>
+
+<details>
+  <summary>Für die Lehrkraft: Ablauf 2 × 50 Minuten</summary>
+  <table>
+    <thead><tr><th>Phase</th><th>Zeit</th><th>Inhalt</th></tr></thead>
+    <tbody>
+      <tr><td>1 Einstieg</td><td>10 Min.</td><td>Echtes Fensterkuvert und ausgedrucktes Schreiben zeigen. Schülerinnen falten und prüfen, ob die Adresse im Fenster erscheint. Absender/Empfänger, Anschriftenfeld, Ränder, Ort und Datum, Betreff, Erscheinungsbild. Word: Seitenlayout und Absatzabstände statt Leerzeichen.</td></tr>
+      <tr><td>2 Aufbau</td><td>15 Min.</td><td>Bestandteile anhand der Vorlage besprechen, Reihenfolge-Übung.</td></tr>
+      <tr><td>3 Perspektivenwechsel</td><td>10 Min.</td><td>Variante A vs. B, Floskel oder Beleg, eigene Stärke belegen.</td></tr>
+      <tr><td>4 KI als Coach</td><td>15 Min.</td><td>Prompt-Vergleich, Daten-Ampel, eigenen Coach-Prompt bauen.</td></tr>
+      <tr><td>5 Erstellung</td><td>40 Min.</td><td>Individuelles Bewerbungsschreiben für ein recherchiertes Unternehmen in der Word-Vorlage.</td></tr>
+      <tr><td>6 Abschluss</td><td>10 Min.</td><td>Bewerbungs-TÜV mit Checkliste, ggf. Partnerkontrolle.</td></tr>
+    </tbody>
+  </table>
+  <p><b>Didaktischer Leitgedanke:</b> KI schreibt nicht meine Bewerbung. KI hilft mir, meine Bewerbung besser zu schreiben.</p>
+  <p>Die Seite speichert nichts und sendet nichts. Eingaben bleiben im Browser und sind beim Neuladen weg.</p>
+</details>
+
+</main>
+<footer><p>Informatik · BORG Linz</p></footer>
+
+<script>
+(() => {
+const $ = s => document.querySelector(s);
+const el = (tag, attrs = {}, text) => { const e = document.createElement(tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
+const druecke = (gruppe, aktiv) => gruppe.forEach(b => b.setAttribute('aria-pressed', b === aktiv ? 'true' : 'false'));
+
+/* ---------- Station 1: Brief & Kuvert ---------- */
+const SVGNS = 'http://www.w3.org/2000/svg';
+const info = {
+  absender: 'Absender: Wer schreibt? Name, Adresse, Telefon, E-Mail. Steht oben, damit die Firma dich erreichen kann.',
+  empfaenger: 'Anschriftenfeld: Firma, Ansprechperson, Straße, PLZ und Ort. Die Vorlage legt die Position genau fest, damit die Adresse nach dem Falten im Sichtfenster des Kuverts landet.',
+  datum: 'Ort und Datum: z. B. „Linz, 15. Dezember 2026“, rechtsbündig. So weiß die Firma, wann du geschrieben hast.',
+  betreff: 'Betreff: Worum geht es? Kurz und fett, ohne das Wort „Betreff“, z. B. „Bewerbung um ein Ferialpraktikum im Juli 2027“.',
+  anrede: 'Anrede: Wenn möglich mit Namen („Sehr geehrte Frau Mag. Huber,“). Danach klein weiterschreiben.',
+  text: 'Brieftext: Einleitung (Warum dieses Unternehmen?), Hauptteil (Was bringe ich mit?), Schluss (Wunsch nach einem Gespräch).',
+  gruss: 'Grußformel und Unterschrift: „Mit freundlichen Grüßen“, darunter Platz für die händische Unterschrift und dein Name.',
+  beilagen: 'Beilagen: Was liegt bei? z. B. Lebenslauf, letztes Zeugnis.'
+};
+function zeile(g, x, y, t, opts = {}) {
+  const tx = document.createElementNS(SVGNS, 'text');
+  tx.setAttribute('x', x); tx.setAttribute('y', y); tx.textContent = t;
+  for (const k in opts) tx.setAttribute(k, opts[k]);
+  g.appendChild(tx);
+}
+function block(parent, id, x, y, w, h, zeilen, opts = {}) {
+  const g = document.createElementNS(SVGNS, 'g');
+  g.setAttribute('class', 'teil'); g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button');
+  g.setAttribute('aria-label', info[id].split(':')[0]); g.dataset.teil = id;
+  const r = document.createElementNS(SVGNS, 'rect');
+  r.setAttribute('class', 'markierung'); r.setAttribute('x', x - 2); r.setAttribute('y', y - 2); r.setAttribute('width', w + 4); r.setAttribute('height', h + 4); r.setAttribute('rx', 2);
+  g.appendChild(r);
+  zeilen.forEach((t, i) => zeile(g, opts.anker === 'end' ? x + w : x, y + 4 + i * 5.2, t, opts.anker === 'end' ? { 'text-anchor': 'end' } : (opts.fett && i === 0 ? { 'font-weight': '700' } : {})));
+  if (opts.balken) for (let i = 0; i < opts.balken; i++) {
+    const l = document.createElementNS(SVGNS, 'rect');
+    l.setAttribute('x', x); l.setAttribute('y', y + 1 + i * 5.2); l.setAttribute('height', 2); l.setAttribute('rx', 1); l.setAttribute('fill', '#c9d5db');
+    l.setAttribute('width', i % 4 === 3 ? w * .6 : w); g.appendChild(l);
+  }
+  parent.appendChild(g);
+}
+let version = 'A', imKuvert = false;
+function zeichneBrief() {
+  const g = $('#briefinhalt'); g.innerHTML = '';
+  const v = version === 'B' ? 52 : 0; // Version B: Adresse durch Leerzeilen nach unten geschoben
+  block(g, 'absender', 20, 12, 70, 20, ['Vorname Nachname', 'Musterstraße 1', '4020 Linz', 'name@example.at']);
+  block(g, 'empfaenger', 22, 48 + v, 80, 22, ['Firma Beispiel GmbH', 'z. H. Frau Mag. Huber', 'Hauptplatz 5', '4020 Linz']);
+  block(g, 'datum', 130, 76 + v, 60, 5, ['Linz, 15. Dezember 2026'], { anker: 'end' });
+  block(g, 'betreff', 20, 90 + v, 140, 5, ['Bewerbung um ein Ferialpraktikum im Juli 2027'], { fett: true });
+  block(g, 'anrede', 20, 102 + v, 80, 5, ['Sehr geehrte Frau Mag. Huber,']);
+  block(g, 'text', 20, 112 + v, 170, version === 'B' ? 40 : 85, [], { balken: version === 'B' ? 8 : 16 });
+  const gy = version === 'B' ? 160 + v : 205;
+  block(g, 'gruss', 20, gy, 80, 16, ['Mit freundlichen Grüßen', '', 'Vorname Nachname']);
+  block(g, 'beilagen', 20, gy + 24, 80, 10, ['Beilagen:', 'Lebenslauf, Zeugnis']);
+  g.querySelectorAll('.teil').forEach(t => {
+    const zeige = () => { g.querySelectorAll('.teil').forEach(x => x.classList.remove('aktiv')); t.classList.add('aktiv'); $('#teil-info').textContent = info[t.dataset.teil]; };
+    t.addEventListener('click', zeige);
+    t.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); zeige(); } });
+  });
+  zeichneKuvert();
+}
+function zeichneKuvert() {
+  const k = $('#kuvertschicht');
+  k.style.display = imKuvert ? '' : 'none';
+  // Kuvert deckt alles ab, außer das Sichtfenster; unterhalb des obersten Drittels (99 mm) ist der Brief gefaltet und unsichtbar
+  $('#kuvertform').setAttribute('d', 'M0 0H210V297H0Z M20 45H110V90H20Z');
+  $('#kuverttext').textContent = 'gefaltet: Rest des Briefs liegt im Kuvert';
+  $('#kuverttext').setAttribute('y', 140);
+  const fb = $('#kuvert-info');
+  if (!imKuvert) { fb.textContent = ''; fb.className = 'feedback'; return; }
+  if (version === 'A') { fb.textContent = '✅ Die Adresse steht komplett im Sichtfenster. Die Post kann den Brief zustellen.'; fb.className = 'feedback ok'; }
+  else { fb.textContent = '❌ Im Fenster ist nichts zu sehen. Die Adresse wurde mit Leerzeilen nach unten geschoben und verschwindet im Kuvert.'; fb.className = 'feedback falsch'; }
+}
+const ansicht = [$('#btn-offen'), $('#btn-kuvert')], versionen = [$('#btn-richtig'), $('#btn-leer')];
+ansicht.forEach(b => b.addEventListener('click', () => { druecke(ansicht, b); imKuvert = b.id === 'btn-kuvert'; zeichneKuvert(); }));
+versionen.forEach(b => b.addEventListener('click', () => { druecke(versionen, b); version = b.id === 'btn-leer' ? 'B' : 'A'; zeichneBrief(); }));
+zeichneBrief();
+
+/* ---------- Station 2: Reihenfolge ---------- */
+const RICHTIG = ['Absender', 'Empfängeradresse', 'Ort und Datum', 'Betreff', 'Anrede', 'Einleitung', 'Hauptteil', 'Schluss', 'Grußformel', 'Unterschrift', 'Beilagen'];
+let reihe = [];
+const mischen = () => { do { reihe = [...RICHTIG].sort(() => Math.random() - .5); } while (reihe.join() === RICHTIG.join()); zeigeReihe(); $('#reihenfolge-fb').textContent = ''; };
+function zeigeReihe(pruefen = false) {
+  const ol = $('#reihenfolge'); ol.innerHTML = '';
+  reihe.forEach((t, i) => {
+    const li = el('li'); li.appendChild(el('span', {}, t));
+    if (pruefen) li.className = t === RICHTIG[i] ? 'richtig' : 'daneben';
+    const hoch = el('button', { type: 'button', 'aria-label': t + ' nach oben' }, '▲');
+    const runter = el('button', { type: 'button', 'aria-label': t + ' nach unten' }, '▼');
+    hoch.disabled = i === 0; runter.disabled = i === reihe.length - 1;
+    hoch.onclick = () => { [reihe[i - 1], reihe[i]] = [reihe[i], reihe[i - 1]]; zeigeReihe(); ol.children[i - 1].querySelector('button').focus(); };
+    runter.onclick = () => { [reihe[i + 1], reihe[i]] = [reihe[i], reihe[i + 1]]; zeigeReihe(); ol.children[i + 1].querySelectorAll('button')[1].focus(); };
+    li.append(hoch, runter); ol.appendChild(li);
+  });
+}
+$('#btn-pruefen').onclick = () => {
+  zeigeReihe(true);
+  const n = reihe.filter((t, i) => t === RICHTIG[i]).length, fb = $('#reihenfolge-fb');
+  fb.textContent = n === RICHTIG.length ? '✅ Perfekt! Alle Teile stehen an der richtigen Stelle.' : `${n} von ${RICHTIG.length} stehen richtig. Rote Zeilen noch verschieben.`;
+  fb.className = 'feedback ' + (n === RICHTIG.length ? 'ok' : 'falsch');
+};
+$('#btn-mischen').onclick = mischen;
+mischen();
+
+/* ---------- Station 3: A/B und Floskeln ---------- */
+document.querySelectorAll('[data-ab]').forEach(b => b.addEventListener('click', () => {
+  druecke([...document.querySelectorAll('[data-ab]')], b);
+  $('#ab-fb').textContent = b.dataset.ab === 'B'
+    ? '👍 Genau. B zeigt eine Situation, in der man die Stärke sehen kann. Das ist glaubwürdig und bleibt hängen.'
+    : '🤔 A klingt gut, aber das schreiben fast alle. Woran erkennt die Personalchefin, dass es stimmt? B liefert einen Beleg.';
+}));
+const FLOSKELN = [
+  ['Ich bin sehr kreativ.', 'F', 'Behauptung ohne Beispiel. Kreativ wobei?'],
+  ['Für unser Schulfest habe ich die Plakate und Flyer gestaltet.', 'B', 'Konkret: Man sieht, was du gemacht hast.'],
+  ['Ich bin ein echter Teamplayer.', 'F', 'Schreibt fast jede Bewerbung. In welchem Team?'],
+  ['Seit drei Jahren helfe ich beim Training der U10-Mannschaft in meinem Volleyballverein.', 'B', 'Zeigt Verantwortung, Ausdauer und Teamarbeit, ohne diese Wörter zu verwenden.'],
+  ['Ich arbeite gerne mit Menschen.', 'F', 'Wo hast du das schon getan?'],
+  ['Im Informatikunterricht habe ich eine eigene kleine Website mit HTML gebaut.', 'B', 'Belegt Interesse und Können mit einem Ergebnis.']
+];
+FLOSKELN.forEach(([satz, typ, erkl]) => {
+  const k = el('div', { class: 'karte' }); k.appendChild(el('p', {}, '„' + satz + '“'));
+  const reihe = el('div', { class: 'knopfreihe' }), fb = el('div', { class: 'feedback', 'aria-live': 'polite' });
+  const knoepfe = [['F', 'Floskel'], ['B', 'Beleg']].map(([w, t]) => {
+    const b = el('button', { type: 'button', class: 'hell', 'aria-pressed': 'false' }, t);
+    b.onclick = () => { druecke(knoepfe, b); const ok = w === typ; fb.textContent = (ok ? '✅ ' : '❌ ') + erkl; fb.className = 'feedback ' + (ok ? 'ok' : 'falsch'); };
+    return b;
+  });
+  reihe.append(...knoepfe); k.append(reihe, fb); $('#floskeln').appendChild(k);
+});
+
+/* ---------- Station 4: Daten-Ampel ---------- */
+const AMPEL = [
+  ['Mein Vor- und Nachname', 'rot', 'Nicht nötig, damit die KI dir hilft. Den Namen fügst du am Ende selbst in Word ein.'],
+  ['Meine Wohnadresse', 'rot', 'Kontaktdaten gehören nicht in öffentliche KI-Tools.'],
+  ['Meine Handynummer und E-Mail-Adresse', 'rot', 'Kontaktdaten bleiben draußen. Platzhalter wie [Telefon] reichen.'],
+  ['Meine Hobbys und Interessen', 'gruen', 'Genau das braucht der Coach, um dir gute Fragen zu stellen.'],
+  ['Die Art des Praktikums (z. B. Apotheke)', 'gruen', 'Unbedenklich und wichtig für passende Vorschläge.'],
+  ['Name und Website des Unternehmens', 'gruen', 'Öffentliche Information, die hilft, die Einleitung passend zu machen.'],
+  ['Meine Zeugnisnoten', 'gelb', 'Lieber allgemein: „In Biologie bin ich gut“ statt einer Liste aller Noten.'],
+  ['Name meiner Schule und Klasse', 'gelb', 'Verallgemeinern reicht: „5. Klasse eines Oberstufenrealgymnasiums“.'],
+  ['Eine Krankheit oder Allergie', 'rot', 'Gesundheitsdaten sind besonders schützenswert. Sie gehören weder in die KI noch in die Bewerbung.']
+];
+const AMPEL_NAMEN = { gruen: '🟢 eingeben', gelb: '🟡 verallgemeinern', rot: '🔴 nicht eingeben' };
+AMPEL.forEach(([was, farbe, erkl]) => {
+  const k = el('div', { class: 'karte' }); k.appendChild(el('p', {}, was));
+  const reihe = el('div', { class: 'knopfreihe' }), fb = el('div', { class: 'feedback', 'aria-live': 'polite' });
+  const knoepfe = ['gruen', 'gelb', 'rot'].map(f => {
+    const b = el('button', { type: 'button', class: 'hell ' + f, 'aria-pressed': 'false' }, AMPEL_NAMEN[f]);
+    b.onclick = () => { druecke(knoepfe, b); const ok = f === farbe; fb.textContent = (ok ? '✅ ' : '❌ Eher ' + AMPEL_NAMEN[farbe] + '. ') + erkl; fb.className = 'feedback ' + (ok ? 'ok' : 'falsch'); };
+    return b;
+  });
+  reihe.append(...knoepfe); k.append(reihe, fb); $('#ampel').appendChild(k);
+});
+
+/* ---------- Station 4: Prompt-Baukasten ---------- */
+const felder = ['#p-bereich', '#p-dauer', '#p-interessen', '#r-fragen', '#r-nichtsErfinden', '#r-vorschlaege', '#r-ton', '#r-floskeln'];
+const sieht_privat_aus = t => /@|\+?\d[\d\s/-]{5,}|\b\d{4}\s+[A-ZÄÖÜ]|(straße|strasse|gasse|weg|platz)\s*\d/i.test(t);
+function baue() {
+  const bereich = $('#p-bereich').value.trim(), interessen = $('#p-interessen').value.trim();
+  $('#p-warnung').style.display = sieht_privat_aus(bereich + ' ' + interessen) ? '' : 'none';
+  let p = `Ich bin Schülerin der 5. Klasse eines BORG und möchte mich für ein ${$('#p-dauer').value} Ferialpraktikum${bereich ? ' im Bereich ' + bereich : ''} bewerben.`;
+  if (interessen) p += ` Besonders interessiert mich: ${interessen}.`;
+  p += '\nDu bist mein Bewerbungscoach.';
+  const regeln = [];
+  if ($('#r-fragen').checked) regeln.push('Stelle mir zuerst nacheinander Fragen zu meinen Interessen, Stärken und meiner Motivation, immer nur eine Frage auf einmal.');
+  if ($('#r-nichtsErfinden').checked) regeln.push('Erfinde keine Informationen über mich. Verwende nur, was ich dir sage.');
+  if ($('#r-vorschlaege').checked) regeln.push('Hilf mir danach, meine eigenen Antworten professionell zu formulieren. Schreib keinen fertigen Brief, sondern mach Vorschläge für einzelne Sätze.');
+  if ($('#r-ton').checked) regeln.push('Der Ton soll höflich und natürlich sein, passend für eine 15-Jährige, nicht übertrieben.');
+  if ($('#r-floskeln').checked) regeln.push('Wenn ich eine Floskel verwende (z. B. „teamfähig“), frag mich nach einem konkreten Beispiel.');
+  if (regeln.length) p += '\n' + regeln.map((r, i) => `${i + 1}. ${r}`).join('\n');
+  $('#p-ausgabe').textContent = p;
+}
+felder.forEach(s => $(s).addEventListener('input', baue));
+baue();
+async function kopiere(text, fb) {
+  try { await navigator.clipboard.writeText(text); fb.textContent = '📋 Kopiert! Jetzt im KI-Tool einfügen.'; fb.className = 'feedback ok'; }
+  catch { fb.textContent = 'Kopieren hat nicht geklappt. Bitte Text markieren und mit Strg+C kopieren.'; fb.className = 'feedback falsch'; }
+}
+$('#p-kopieren').onclick = () => kopiere($('#p-ausgabe').textContent, $('#p-fb'));
+document.querySelector('[data-kopiere]').onclick = () => kopiere($('#feedback-prompt').textContent, $('#feedback-fb'));
+
+/* ---------- Station 6: TÜV ---------- */
+const TUEV = [
+  'Alle Briefbestandteile sind vorhanden.',
+  'Die Empfängeradresse ist korrekt positioniert (Kuvert-Test gemacht).',
+  'Das Schreiben ist auf das Unternehmen abgestimmt.',
+  'Meine Motivation wird deutlich.',
+  'Meine Stärken werden durch Beispiele belegt.',
+  'Alle Angaben entsprechen der Wahrheit.',
+  'Rechtschreibung und Formatierung wurden überprüft.'
+];
+TUEV.forEach((t, i) => {
+  const l = el('label', { class: 'check' }); const c = el('input', { type: 'checkbox', id: 'tuev' + i });
+  l.append(c, document.createTextNode(t)); $('#checkliste').appendChild(l);
+  c.addEventListener('change', tuev);
+});
+function tuev() {
+  const n = document.querySelectorAll('#checkliste input:checked').length;
+  $('#balken').style.width = (n / TUEV.length * 100) + '%';
+  $('#stand').textContent = `${n} von ${TUEV.length} Punkten erfüllt`;
+  $('#plakette').style.display = n === TUEV.length ? 'block' : 'none';
+}
+tuev();
+})();
+</script>
+</body>
+</html>
