@@ -591,6 +591,11 @@ details[open].klapp>summary{margin-bottom:.4rem}
 #patzer .knopfreihe button.gruen[aria-pressed="true"]{background:var(--gruen);color:#fff}
 #patzer .knopfreihe button.rot[aria-pressed="true"]{background:var(--rot);color:#fff}
 @media (prefers-reduced-motion:reduce){.pp-schild{animation:none}}
+.word-wege{border:var(--rand);border-radius:14px;background:#fff;box-shadow:var(--schatten-klein);padding:10px 16px;margin:12px 0}
+.ww-titel{font-weight:800;margin:0 0 .3rem}
+.word-wege ul{margin:0;padding-left:1.2rem}
+.word-wege li{margin:.2rem 0}
+.ww-warum{margin:.5rem 0 0;font-size:.92rem;color:var(--grau)}
 /* Kapitel 7: vom PDF zum Brief */
 .pdf-karten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:.6rem 0}
 @media (max-width:700px){.pdf-karten{grid-template-columns:1fr}}
@@ -902,6 +907,18 @@ details[open].klapp>summary{margin-bottom:.4rem}
   </div>
   <div class="aufgabe" data-pw="W" data-n="3" data-s="1" data-phase="Anwendung" data-t="Deine Briefvorlage in Word">
     <p>Leg in Word ein leeres Dokument an und stell alles ein: Ränder, Schrift, Absatzabstand 0 pt, Tabstopp bei 10 cm (= 12,5 cm vom Blattrand). Setz die Anschrift mit Leerzeilen so, dass sie bei 5,5 cm beginnt. <b>Kontrolle:</b> Drucke eine Seite aus und halte sie hinter ein Fensterkuvert, oder miss mit dem Lineal nach.</p>
+    <div class="word-wege">
+      <p class="ww-titel">🛠️ So stellst du es in Word ein</p>
+      <ul>
+        <li><b>Seitenränder:</b> <i>Layout → Seitenränder → Benutzerdefinierte Seitenränder</i>: links 2,5 cm, rechts 2 cm</li>
+        <li><b>Schrift:</b> zuerst alles markieren (<i>Strg + A</i>), dann <i>Start → Schriftart</i> und <i>Schriftgrad</i> 11 oder 12</li>
+        <li><b>Absatzabstand 0 pt:</b> alles markieren, dann <i>Layout → Abstand</i>: <b>Vor 0 pt</b> und <b>Nach 0 pt</b>. Oder: <i>Start → Zeilen- und Absatzabstand</i> (Symbol mit Pfeilen) → <i>Abstand nach Absatz entfernen</i></li>
+        <li><b>Zeilenabstand:</b> <i>Start → Zeilen- und Absatzabstand</i> → <b>1,0</b> oder <b>1,5</b></li>
+        <li><b>Tabstopp:</b> <i>Start → Absatz</i> (Pfeil rechts unten) <i>→ Tabstopps → 10 cm → Festlegen</i></li>
+        <li><b>Absatzmarken:</b> <i>Start → ¶</i></li>
+      </ul>
+      <p class="ww-warum">Warum 0 pt? Word setzt sonst nach jedem Absatz automatisch Abstand dazu. Dann stimmen deine Leerzeilen und alle Positionen nicht mehr.</p>
+    </div>
     <div class="hilfe">Die Position der Zeile, in der der Cursor steht, zeigt Word in der Statusleiste: Rechtsklick auf die Statusleiste → „Vertikale Seitenposition“ (Anleitung mit Bildern in <a href="#ueben">Kapitel 2</a>).</div>
   </div>
 </section>
@@ -1006,7 +1023,7 @@ details[open].klapp>summary{margin-bottom:.4rem}
       <tr><td><b>Hauptteil</b></td><td>Was bringe ich mit? Welche Stärken und Interessen habe ich?</td><td>„Zurzeit besuche ich die 5. Klasse …“<br>„In meiner Freizeit …“<br>„Bei … habe ich gelernt, …“</td></tr>
       <tr><td><b>Schluss</b></td><td>Wie drücke ich mein Interesse an einem persönlichen Gespräch aus?</td><td>„Über eine Einladung zu einem persönlichen Gespräch freue ich mich sehr.“</td></tr>
       <tr><td><b>Grußformel</b></td><td>Wie verabschiede ich mich professionell?</td><td>„Mit freundlichen Grüßen“ (ohne Beistrich)</td></tr>
-      <tr><td><b>Unterschrift</b></td><td>Wer bewirbt sich?</td><td>Eigenhändige Unterschrift, darunter dein Name getippt</td></tr>
+      <tr><td><b>Unterschrift</b></td><td>Wer bewirbt sich?</td><td>Eigenhändige Unterschrift (oder digitale Signatur), darunter dein Name getippt</td></tr>
     </tbody>
   </table></div>
   </details>
@@ -1242,6 +1259,8 @@ details[open].klapp>summary{margin-bottom:.4rem}
       <li><b>Text aus deinen PDFs, ohne KI:</b> Einleitung aus dem Steckbrief, Hauptteil aus deinen Belegen, Schluss (siehe oben).</li>
       <li><b>Mit dem KI-Coach arbeiten:</b> dein Prompt aus Kapitel 6. Fragen ehrlich beantworten, selbst schreiben.</li>
       <li><b>Feedback holen:</b> Entwurf <i>ohne Namen und Adressen</i> mit dem Feedback-Prompt prüfen lassen.</li>
+      <li><b>Rechtschreibprüfung in Word:</b> <i>Überprüfen → Editor</i> (oder Taste <i>F7</i>). Rot unterwellt ist Rechtschreibung, blau Grammatik. Prüf jeden Vorschlag selbst: Namen und Fachwörter kennt Word oft nicht.</li>
+      <li><b>Unterschreiben:</b> Ein Bewerbungsschreiben wird <b>immer unterschrieben</b>: ausgedruckt mit blauem oder schwarzem Kugelschreiber über deinem getippten Namen. Möglich ist auch eine <b>digitale Signatur</b>. Für die Abgabe in MS Teams brauchst du keine Unterschrift.</li>
       <li><b>KI-Protokoll</b> ausfüllen (unten).</li>
     </ol>
     <div class="hilfe">Schreib zuerst nur drei Sätze: einen für die Einleitung, einen für den Hauptteil, einen für den Schluss. Dann baust du jeden Satz aus.</div>
@@ -1476,7 +1495,7 @@ Schreib den Text bitte NICHT neu. Gib mir stattdessen:
   </div>
 
   <div class="aufgabe" data-pw="P" data-n="1" data-s="1" data-phase="Kontrolle" data-t="Die Checkliste">
-    <p>Kontrolliere dein Schreiben Punkt für Punkt. Hak nur ab, was wirklich stimmt.</p>
+    <p>Kontrolliere deine Bewerbungsmappe Punkt für Punkt. Hak nur ab, was wirklich stimmt.</p>
     <div id="checkliste"></div>
     <div class="balken" aria-hidden="true"><div id="balken"></div></div>
     <div id="stand" aria-live="polite"></div>
@@ -1513,8 +1532,12 @@ Schreib den Text bitte NICHT neu. Gib mir stattdessen:
     <div class="feedback" id="pdf-fb" aria-live="polite"></div>
     <ol class="ablauf">
       <li>Öffne in <b>MS Teams</b> dein Klassenteam und dort die Aufgabe <b>„WORD Projektarbeit (Bewerbungsmappe)“</b>.</li>
-      <li>Klick auf <b>„Arbeit hinzufügen“</b> → <b>„Von diesem Gerät hochladen“</b> und wähle die PDF-Datei aus dem Ordner <b>Downloads</b>.</li>
-      <li>Klick auf <b>„Abgeben“</b>.</li>
+      <li>Klick auf <b>„Arbeit hinzufügen“</b> → <b>„Von diesem Gerät hochladen“</b> und lade <b>zwei Dateien</b> hoch:
+        <ul>
+          <li>📁 deine <b>Bewerbungsmappe</b> (Deckblatt, Bewerbungsschreiben und Lebenslauf in einem Word-Dokument)</li>
+          <li>📄 das <b>PDF von dieser Seite</b> aus dem Ordner <b>Downloads</b></li>
+        </ul></li>
+      <li>Kontrolliere, ob beide Dateien angezeigt werden. Dann klick auf <b>„Abgeben“</b>.</li>
     </ol>
   </div>
 </section>
@@ -1624,7 +1647,7 @@ const TEILE = [
   { id: 'name', name: 'Unterschrift und Name', w: 60, kurz: '3 Leerzeilen für Unterschrift',
     pos: 'Nach der Grußformel drei Leerzeilen Platz für die Unterschrift, darunter der getippte Name.',
     was: 'Wer bewirbt sich?',
-    wie: 'Mit blauem oder schwarzem Kugelschreiber eigenhändig unterschreiben, darunter Vor- und Nachname tippen.',
+    wie: 'Ein Bewerbungsschreiben wird immer unterschrieben: mit blauem oder schwarzem Kugelschreiber eigenhändig, oder mit einer digitalen Signatur. Darunter Vor- und Nachname tippen.',
     html: '<div class="sig">Lena Muster</div>Lena Muster' },
   { id: 'anlagen', name: 'Anlagen (Beilagen)', w: 70, kurz: '1–2 Leerzeilen nach Name',
     pos: 'Ein bis zwei Leerzeilen nach dem Namen.',
@@ -2701,7 +2724,11 @@ const TUEV = [
   'Meine Motivation wird deutlich.',
   'Meine Stärken werden durch Beispiele belegt.',
   'Alle Angaben entsprechen der Wahrheit.',
-  'Rechtschreibung und Formatierung wurden überprüft.'
+  'Die Rechtschreibprüfung in Word (Überprüfen → Editor) ist durchgelaufen, die Formatierung ist überprüft.',
+  'Die Mappe ist vollständig und in der richtigen Reihenfolge: Deckblatt (falls vorhanden), Bewerbungsschreiben, Lebenslauf.',
+  'Jeder Teil beginnt auf einer neuen Seite (Seitenumbruch mit Strg + Enter).',
+  'Schrift und Absender sind in der ganzen Mappe einheitlich.',
+  'Das Foto ist nur einmal in der Mappe: am Deckblatt oder im Lebenslauf.'
 ];
 TUEV.forEach((t, i) => {
   const l = el('label', { class: 'check' }), c = el('input', { type: 'checkbox', id: 'tuev' + i });
