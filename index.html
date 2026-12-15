@@ -198,13 +198,123 @@ input[type=text],select,textarea{font:inherit;width:100%;padding:.5rem .7rem;bor
 .ll-form label input{margin-top:.2rem;font-weight:400}
 .ll-zeile{display:grid;grid-template-columns:minmax(0,.42fr) minmax(0,1fr);gap:8px;margin-top:8px}
 .ll-form input::placeholder{color:#9aa6aa}
+#erkl.animiert-anschrift .block[data-id="empfaenger"]{transition:top .6s ease}
+.mark-text .einzug{display:inline-block;width:52%}
+/* ---------- Überblick (Advance Organizer) ---------- */
+.organizer{margin:0 0 34px}
+.kernfrage{text-align:center;margin:0 auto 22px;max-width:780px}
+.kernfrage p{font-size:clamp(1.3rem,2.6vw,1.8rem);font-weight:800;line-height:1.25;margin:.4rem 0 0}
+.org-raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.org-karte{background:#fff;border:var(--rand);border-radius:20px;box-shadow:var(--schatten-klein);padding:14px 18px}
+.org-karte h3{margin:.2rem 0 .6rem}
+.pfad{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.pfad li{border:2px solid var(--tinte);border-left:12px solid var(--f);border-radius:12px;padding:6px 10px;font-size:.95rem}
+.pfad li b{display:block}
+.legende{list-style:none;padding:0;margin:0;display:grid;gap:9px;font-size:.95rem}
+
+/* ---------- Lernziele, Aufgaben ---------- */
+.lernziele{border:var(--rand);border-radius:16px;background:#fff;box-shadow:var(--schatten-klein);padding:12px 16px;margin:0 0 20px}
+.lz-titel{font-weight:800;margin:0 0 .4rem}
+.lernziele ul{list-style:none;padding:0;margin:0}
+.lernziele li{display:flex;gap:.6rem;align-items:baseline;margin:.35rem 0}
+.bloom{flex:none;min-width:7.2em;text-align:center;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;border:2px solid var(--tinte);border-radius:99px;padding:1px 8px;background:color-mix(in srgb,var(--f) 45%,#fff)}
+.aufgabe{border:var(--rand);border-radius:16px;margin:20px 0;background:#fff;box-shadow:var(--schatten-klein)}
+.a-kopf{display:flex;flex-wrap:wrap;gap:7px;align-items:center;padding:8px 14px;border-bottom:2px solid var(--tinte);border-radius:13px 13px 0 0;background:color-mix(in srgb,var(--f) 32%,#fff)}
+.a-kopf .a-titel{font-weight:800;font-size:1.05rem;margin-right:auto}
+.a-phase{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:rgba(21,21,21,.65);width:100%;margin-bottom:-4px}
+.a-body{padding:12px 16px}
+.a-body>:first-child{margin-top:0}
+.a-body>:last-child{margin-bottom:0}
+.pw{display:inline-block;font-weight:900;font-size:.85rem;border:2px solid var(--tinte);border-radius:6px;padding:0 6px;background:#fff;line-height:1.35}
+.pw.p{background:var(--tinte);color:#fff}
+.niveau,.sozial{display:inline-block;font-size:.82rem;font-weight:700;background:#fff;border:2px solid var(--tinte);border-radius:99px;padding:0 8px;white-space:nowrap;line-height:1.5}
+.niveau{letter-spacing:.05em;color:#8a5a00}
+.ablauf{padding-left:1.3rem}
+.ablauf li{margin:.25rem 0}
+.hilfe-details{margin:14px 0;border:var(--rand);border-radius:14px;background:var(--warn-soft);padding:8px 14px}
+.hilfe-details summary{font-weight:800;cursor:pointer}
+.hilfe-details[open] summary{margin-bottom:.4rem}
+.steckbrief label,.aufgabe-frage label{font-weight:600}
+.steckbrief textarea,.aufgabe textarea{font:inherit;width:100%;padding:.5rem .7rem;border:2px solid var(--tinte);border-radius:10px;background:#fff;resize:vertical}
+.steckbrief-lena{background:#f4f7f7;border:2px dashed var(--tinte);border-radius:12px;padding:10px 14px;margin:.6rem 0}
+.auswerten{margin-top:12px;padding-top:10px;border-top:2px dashed #c9d5db}
+.karte button:disabled{opacity:.75;cursor:default}
+.karte.entschieden .knopfreihe button[aria-pressed="true"]{outline:3px solid var(--tinte);outline-offset:1px}
+
+/* ---------- Experiment Leerzeichen / Tabstopp ---------- */
+.tab-demo{position:relative;border:2px solid var(--tinte);border-radius:10px;background:#fff;padding:30px 0 12px;margin:10px 0;overflow:hidden;min-width:300px}
+.td-lineal{position:absolute;left:0;right:0;top:0;height:20px;border-bottom:1px solid #9aa6aa;background:repeating-linear-gradient(90deg,#9aa6aa 0 1px,transparent 1px calc(100%/21));}
+.td-tab{position:absolute;top:0;bottom:0;width:0;border-left:2px dashed var(--blautext)}
+.td-tab span{position:absolute;top:1px;left:4px;font:700 11px var(--font);color:var(--blautext);white-space:nowrap}
+.td-zeile{position:relative;height:2.2em;display:flex;align-items:center;padding-left:11.9%;font-family:Arial,sans-serif;white-space:pre}
+.td-zeile .wer{position:absolute;left:6px;font:700 12px var(--font);color:var(--grau)}
+.td-zeile .datum{background:rgba(255,204,51,.35);border-radius:3px}
+.td-zeile.tom .datum{position:absolute;left:59.52%}
+
+/* ---------- Markieren (Fehlerdetektiv, KI-Text) ---------- */
+.mark-text{font:15px/1.6 Arial,"Helvetica Neue",sans-serif;color:#111;background:#fff;border:2px solid var(--tinte);box-shadow:5px 5px 0 rgba(21,21,21,.85);padding:22px 26px;margin:12px 0;max-width:720px}
+.mark-text p{margin:0 0 1em}
+.seg{cursor:pointer;border-radius:3px;padding:1px 1px;transition:background .15s;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.seg:hover{background:#fff3c4}
+.seg:focus-visible{outline:3px solid var(--orange);outline-offset:1px}
+.seg.m-fehler,.seg.m-floskel{background:#ffe08a;box-shadow:inset 0 -3px 0 #c99400}
+.seg.m-erfunden{background:#ffc9d2;box-shadow:inset 0 -3px 0 var(--badt)}
+.m-bsp{padding:0 4px;border-radius:3px}
+.m-bsp.floskel{background:#ffe08a}.m-bsp.erfunden{background:#ffc9d2}
+.mark-text.ausgewertet .seg{cursor:default}
+.seg.e-richtig{outline:2px solid var(--okt);outline-offset:1px}
+.seg.e-falsch{outline:2px solid var(--badt);outline-offset:1px;text-decoration:line-through wavy var(--badt)}
+.seg.e-uebersehen{outline:2px dashed var(--badt);outline-offset:1px}
+.seg sup{font:800 11px var(--font);color:#fff;background:var(--tinte);border-radius:99px;padding:0 5px;margin-left:2px}
+.mark-liste{padding-left:1.3rem}
+.mark-liste li{margin:.35rem 0}
+.sig-mark{font-family:"Segoe Script","Brush Script MT","Lucida Handwriting",cursive;color:#1d3f8f;font-size:1.3em}
+
+/* ---------- Personalabteilung ---------- */
+.bewerbungen{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:12px 0}
+.bewerbungen blockquote{margin:0;border:2px solid var(--tinte);border-radius:14px;padding:12px 14px;background:#fffaf3;box-shadow:3px 3px 0 var(--lachs);font-size:.95rem}
+.bewerbungen b{display:block;margin-bottom:.3rem}
+.matrix select{width:auto;min-width:5.5em;padding:.25rem .4rem}
+.matrix td,.matrix th{text-align:center;vertical-align:middle}
+.matrix td:first-child,.matrix th:first-child{text-align:left}
+.matrix .experte{display:block;font-size:.8rem;color:var(--grau);margin-top:3px}
+.vergleich-text{border:var(--rand);border-radius:14px;background:#fff;padding:12px 16px;margin-top:12px;box-shadow:var(--schatten-klein)}
+
+/* ---------- Wort-Maschine ---------- */
+.wortmaschine{border:var(--rand);border-radius:16px;background:#f7faf3;padding:14px 16px;margin:12px 0}
+.wm-satz{font:17px/1.7 Arial,sans-serif;background:#fff;border:2px solid var(--tinte);border-radius:10px;padding:10px 14px;min-height:3.4em}
+.wm-satz .luecke{display:inline-block;min-width:4em;border-bottom:2px dashed var(--grau);color:var(--grau)}
+.wm-satz .gewaehlt{background:#e6f0d5;border-radius:3px;padding:0 3px}
+.wm-satz .gewaehlt.selten{background:#ffd9a8}
+.wm-satz .aktuell{border-bottom-color:var(--orange);background:#fff3c4}
+.wm-optionen{display:grid;gap:6px;margin:12px 0}
+.wm-opt{position:relative;display:flex;justify-content:space-between;gap:12px;font:inherit;font-size:.95rem;text-align:left;border:2px solid var(--tinte);border-radius:10px;padding:5px 10px;background:#fff;cursor:pointer;overflow:hidden}
+.wm-opt .bar{position:absolute;inset:0 auto 0 0;background:color-mix(in srgb,var(--oliv) 45%,#fff);z-index:0}
+.wm-opt span{position:relative;z-index:1}
+.wm-opt .pz{font-weight:800}
+.wm-opt:hover{box-shadow:2px 2px 0 var(--tinte)}
+.wm-ergebnis{font-weight:700;margin:.6rem 0 0}
+
+/* ---------- Prompt-Check, Protokoll, Kompetenzraster ---------- */
+.pcheck{list-style:none;padding:0;margin:.6rem 0}
+.pcheck li{margin:.3rem 0}
+.protokoll td{padding:.4rem}
+.protokoll input,.protokoll select{font-size:.92rem;padding:.35rem .5rem}
+.protokoll td:nth-child(2){width:11em}
+.raster-tab{font-size:.88rem}
+.raster-tab th,.raster-tab td{vertical-align:top}
+.raster-tab td.wahl{text-align:center;vertical-align:middle;white-space:nowrap}
+.raster-tab td.wahl label{display:inline-flex;margin:0 4px;font-weight:600;font-size:.8rem;flex-direction:column;align-items:center;gap:2px}
+.raster-tab tr.uneinig td{background:#fff3c4}
+.raster-tab .stufe{font-size:.78rem;color:#333}
+.raster-tab .stufe b{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:var(--grau)}
 @media print{.knopfreihe{display:none}.station{break-inside:avoid}}
 </style>
 </head>
 <body>
 <header class="topbar">
   <a class="home" href="./"><span class="marke" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Bewerbung<b class="com">.</b></span></a>
-  <nav aria-label="Stationen">
+  <nav aria-label="Kapitel">
     <ol>
       <li><a href="#kuvert" style="--f:var(--gelb)">1 Kuvert</a></li>
       <li><a href="#ueben" style="--f:var(--petrol)">2 Positionen</a></li>
@@ -224,7 +334,7 @@ input[type=text],select,textarea{font:inherit;width:100%;padding:.5rem .7rem;bor
   <div>
     <span class="kicker">Unterricht · 5. Klasse</span>
     <h1><span class="wortmarke">Dein <b>Bewerbungs&shy;schreiben</b></span><span class="unterzeile">professionell, persönlich und <mark>mit KI-Unterstützung</mark></span></h1>
-    <p class="lead">Du füllst nicht einfach eine Vorlage aus. Du verstehst, <b>warum</b> ein Bewerbungsschreiben so aufgebaut ist, und schreibst dann dein eigenes.</p>
+    <p class="lead">Du füllst nicht einfach eine Vorlage aus. Du verstehst, <b>warum</b> ein Bewerbungsschreiben so aufgebaut ist, durchschaust, <b>wie eine KI Texte erzeugt</b>, und schreibst dann dein eigenes.</p>
     <p><a class="btn" href="#kuvert">Mit Kapitel 1 starten →</a></p>
     <p class="muted small">🔒 Diese Seite speichert nichts. Alles, was du eingibst, bleibt nur in deinem Browserfenster.</p>
   </div>
@@ -233,18 +343,55 @@ input[type=text],select,textarea{font:inherit;width:100%;padding:.5rem .7rem;bor
     <blockquote>KI schreibt nicht meine Bewerbung. <span>KI hilft mir, meine Bewerbung besser zu schreiben.</span></blockquote>
   </div>
 </section>
+
+<section class="organizer" id="organizer" aria-label="Überblick">
+  <div class="kernfrage">
+    <span class="kicker">Die Frage hinter allem</span>
+    <p>Wie überzeugst du mit <b>einer A4-Seite</b> jemanden, der dich noch nie gesehen hat?</p>
+  </div>
+  <div class="org-raster">
+    <div class="org-karte">
+      <h3>🎯 Dein Ziel</h3>
+      <p>Am Ende hast du ein <b>Bewerbungsschreiben</b> und einen <b>Lebenslauf</b> für ein <b>echtes Unternehmen</b>, das du selbst auswählst. Alles darin ist wahr, und du kannst jede Entscheidung begründen.</p>
+      <p>Beurteilt wird mit dem <a href="#tuev">Kompetenzraster in Kapitel 9</a>. Schau es dir <b>jetzt schon</b> an: Dann weißt du von Anfang an, worauf es ankommt.</p>
+    </div>
+    <div class="org-karte">
+      <h3>🗺️ Dein Weg</h3>
+      <ol class="pfad">
+        <li style="--f:var(--gelb)"><b>A · Die Form</b> Kapitel 1–3: Wo steht was, und warum?</li>
+        <li style="--f:var(--blau)"><b>B · Der Inhalt</b> Kapitel 4–6: Was schreibe ich, und was macht die KI daraus?</li>
+        <li style="--f:var(--braun)"><b>C · Dein Produkt</b> Kapitel 7–9: Schreiben, Lebenslauf, prüfen lassen.</li>
+      </ol>
+    </div>
+    <div class="org-karte">
+      <h3>🔣 So liest du die Aufgaben</h3>
+      <ul class="legende">
+        <li><span class="pw p">P</span> Pflichtaufgabe <span class="pw">W</span> Wahlaufgabe</li>
+        <li><span class="niveau">★☆☆</span> Einstieg · <span class="niveau">★★☆</span> Standard · <span class="niveau">★★★</span> Profi</li>
+        <li><span class="sozial">👤</span> allein · <span class="sozial">👥</span> zu zweit · <span class="sozial">👥👥</span> in der Gruppe</li>
+        <li>Erst <b>entscheiden</b>, dann <b>auswerten</b>: Die Lösung siehst du erst, wenn du dich festgelegt hast.</li>
+      </ul>
+    </div>
+  </div>
+</section>
 <div class="grid cols-4 kacheln" id="kacheln"></div>
 
 <!-- ============ 1 ============ -->
 <section id="kuvert" class="card station" style="--f:var(--gelb)">
-  <div class="card-kopf"><span class="plakette">✉️</span><div><span class="st-nr">Station 1</span><h2>Vom Kuvert zum Brief <span class="zeit">· 10 Min.</span></h2></div></div>
-  <p class="frage">Warum steht die Empfängeranschrift genau an dieser Stelle?</p>
-  <div class="schritte" aria-hidden="true"><span>① Kuvert ansehen</span>→<span>② Kuvert öffnen</span>→<span>③ Beschriftungen anklicken</span>→<span>④ Positionen einblenden</span></div>
+  <div class="card-kopf"><span class="plakette">✉️</span><div><span class="st-nr">Kapitel 1</span><h2>Vom Kuvert zum Brief <span class="zeit">· 15 Min.</span></h2></div></div>
+  <div class="lernziele" data-lz='[["Erinnern","die neun Bestandteile eines Bewerbungsschreibens benennen."],["Verstehen","erklären, warum die Empfängeranschrift eine feste Position hat."],["Analysieren","unterscheiden, welche Teile eine feste Position haben und welche sich durch Leerzeilen ergeben."]]'></div>
+
+  <div class="aufgabe" data-pw="P" data-n="1" data-s="2" data-phase="Einstieg" data-t="Vermute zuerst">
+    <p>Das Kuvert unten ist noch zu. <b>Besprich mit deiner Sitznachbarin oder deinem Sitznachbarn:</b> Was passiert, wenn die Anschrift im Brief nur <b>2 cm tiefer</b> steht? Wer hat dann ein Problem?</p>
+    <p>Erst wenn ihr eine Vermutung habt: Klick auf <b>„Was wäre, wenn …?“</b></p>
+  </div>
   <div class="knopfreihe">
+    <button type="button" class="hell" id="k-wasWaere" aria-pressed="false">🔀 Was wäre, wenn …?</button>
     <button type="button" id="k-oeffnen">✉️ Kuvert öffnen</button>
     <button type="button" class="hell" id="k-zurueck" disabled>Zurück ins Kuvert</button>
     <button type="button" class="hell" id="k-positionen" aria-pressed="false" disabled>📏 Positionen anzeigen</button>
   </div>
+  <div class="warnung" id="k-wasWaere-fb" hidden>Im Fenster fehlt jetzt die <b>Postleitzahl mit dem Ort</b>. Die Sortiermaschine der Post kann den Brief nicht zuordnen, er kommt zurück oder bleibt liegen. Deshalb ist die Position der Anschrift <b>keine Geschmackssache</b>, sondern eine technische Norm.</div>
   <div class="scroll">
     <div class="buehne" id="buehne">
       <div class="etiketten" id="etiketten"></div>
@@ -265,12 +412,31 @@ input[type=text],select,textarea{font:inherit;width:100%;padding:.5rem .7rem;bor
   <div class="tipp" id="falz-tipp" hidden>
     <b>Falten oder nicht?</b> Im großen <b>C4-Kuvert</b> bleibt das A4-Blatt ungefaltet. Ins kleine <b>Langkuvert (DL)</b> wird es zweimal gefaltet, an den grauen Falzlinien. Die Anschrift liegt dann im obersten Teil des gefalteten Blatts und erscheint wieder genau im Fenster. Deshalb gilt: <b>Die Position der Anschrift ist fix.</b>
   </div>
+
+  <div class="aufgabe" data-pw="P" data-n="1" data-s="1" data-phase="Erarbeitung" data-t="Briefteile entdecken">
+    <p>Öffne das Kuvert und klick <b>jede</b> der neun Beschriftungen an. Blende dann die Positionen ein.</p>
+    <div class="hilfe">Lies bei jedem Teil zuerst „Was?“. Die Maße brauchst du erst in Kapitel 2.</div>
+    <div class="profi">Achte auf die Leerzeilen (¶): Welche Teile haben ein <b>festes Maß</b> in cm, welche nicht? Stell eine Regel auf, bevor du den Kurz-Check machst.</div>
+  </div>
+
+  <div class="aufgabe" data-pw="P" data-n="2" data-s="1" data-phase="Sicherung" data-t="Kurz-Check: fest oder relativ?">
+    <p>Entscheide bei jedem Teil. Ausgewertet wird erst am Schluss.</p>
+    <div class="karten" id="k-check"></div>
+  </div>
+  <div class="aufgabe" data-pw="P" data-n="3" data-s="1" data-phase="Transfer" data-t="Denk weiter">
+    <div class="karten" id="k-transfer"></div>
+  </div>
 </section>
 
 <!-- ============ 2 ============ -->
 <section id="ueben" class="card station" style="--f:var(--petrol)">
-  <div class="card-kopf"><span class="plakette">🧩</span><div><span class="st-nr">Station 2</span><h2>Übung: Bring den Brief in Form <span class="zeit">· 10 Min.</span></h2></div></div>
-  <p>In diesem Brief ist alles verrutscht. <b>Zieh jeden Teil an seine richtige Position</b> und klick dann auf „Prüfen“. Mit der Tastatur: Teil anklicken, dann mit den Pfeiltasten verschieben (mit Umschalt in großen Schritten).</p>
+  <div class="card-kopf"><span class="plakette">🧩</span><div><span class="st-nr">Kapitel 2</span><h2>Übung: Bring den Brief in Form <span class="zeit">· 15 Min.</span></h2></div></div>
+  <div class="lernziele" data-lz='[["Anwenden","alle Briefteile nach den Maßangaben auf einem A4-Blatt positionieren."],["Verstehen","einer anderen Person erklären, wie sich die Positionen ab dem Betreff ergeben."]]'></div>
+
+  <div class="aufgabe" data-pw="P" data-n="2" data-s="1" data-phase="Anwendung" data-t="Jeder Teil an seinen Platz">
+    <p>In diesem Brief ist alles verrutscht. <b>Zieh jeden Teil an seine richtige Position</b> und klick dann auf „Prüfen“. Mit der Tastatur: Teil anklicken, dann mit den Pfeiltasten verschieben (mit Umschalt in großen Schritten).</p>
+    <p class="stufen"><b>Wähle deine Stufe:</b> <span class="niveau">★☆☆</span> mit beiden Hilfen · <span class="niveau">★★☆</span> ohne Hilfen · <span class="niveau">★★★</span> ohne Hilfen <b>und</b> ohne Namen. Am Ende siehst du, welche Stufe du geschafft hast.</p>
+  </div>
   <div class="knopfreihe">
     <button type="button" id="u-pruefen">✔ Prüfen</button>
     <button type="button" class="hell" id="u-hilfe1" aria-pressed="false">💡 Hilfe 1: Lineal &amp; Leerzeilen</button>
@@ -287,68 +453,87 @@ input[type=text],select,textarea{font:inherit;width:100%;padding:.5rem .7rem;bor
     <div>
       <div class="feedback" id="u-fb" aria-live="polite"></div>
       <ul id="ueb-liste" aria-live="polite"></ul>
-      <div class="profi">Schaffst du es ohne Hilfen und ohne die Namen der Teile? Blende „Namen anzeigen“ aus.</div>
       <div class="tipp"><b>Merke dir drei Zahlen:</b>
         <ul><li>Anschrift ab <b>5,5 cm</b> von oben</li><li>Betreff bei <b>ca. 11 cm</b></li><li>Datum <b>12,5 cm</b> vom linken Rand</li></ul>
         Alles andere ergibt sich durch <b>Leerzeilen</b>.</div>
     </div>
   </div>
+
+  <div class="aufgabe" data-pw="P" data-n="2" data-s="2" data-phase="Sicherung" data-t="Lernen durch Lehren">
+    <p><b>Person A</b> dreht sich vom Bildschirm weg und erklärt, wie man vom Betreff bis zu den Beilagen kommt (wie viele Leerzeilen wo?). <b>Person B</b> kontrolliert mit Hilfe 1 und unterbricht erst am Ende. Dann tauscht ihr: B erklärt den Briefkopf (Absender, Anschrift, Datum) mit allen Maßen.</p>
+    <div class="hilfe">Satzanfang: „Nach dem Betreff kommen …“</div>
+  </div>
 </section>
 
 <!-- ============ 3 ============ -->
 <section id="layout" class="card station" style="--f:var(--lila)">
-  <div class="card-kopf"><span class="plakette">📐</span><div><span class="st-nr">Station 3</span><h2>Professionelles Erscheinungsbild <span class="zeit">· 10 Min.</span></h2></div></div>
-  <p>Der erste Eindruck entsteht, <b>bevor</b> jemand ein Wort liest. Ein sauber gesetzter Brief zeigt: Ich bin sorgfältig.</p>
+  <div class="card-kopf"><span class="plakette">📐</span><div><span class="st-nr">Kapitel 3</span><h2>Professionelles Erscheinungsbild <span class="zeit">· 15 Min.</span></h2></div></div>
+  <div class="lernziele" data-lz='[["Verstehen","erklären, warum ein Tabstopp verlässlicher ist als Leerzeichen."],["Anwenden","Seitenränder, Schrift, Absatzabstand und Tabstopp in Word einstellen."],["Bewerten","Gestaltungsentscheidungen als professionell oder unprofessionell beurteilen und begründen."]]'></div>
+
+  <div class="aufgabe" data-pw="P" data-n="1" data-s="1" data-phase="Einstieg" data-t="Experiment: Leerzeichen oder Tabstopp?">
+    <p><b>Lisa</b> hat das Datum mit vielen Leerzeichen nach rechts geschoben, <b>Tom</b> mit einem Tabstopp bei 12,5 cm. Am Bildschirm sieht beides gleich aus.</p>
+    <p class="frage">Vermute: Was passiert bei Lisa und bei Tom, wenn sie die Schrift ändern?</p>
+    <div class="tab-demo" id="tab-demo" aria-label="Zwei Zeilen auf einem Lineal"></div>
+    <div class="knopfreihe">
+      <button type="button" class="hell" id="td-groesse" aria-pressed="false">Schriftgröße 11 → 12 pt</button>
+      <button type="button" class="hell" id="td-art" aria-pressed="false">Schriftart Arial → Times</button>
+    </div>
+    <div class="feedback" id="td-fb" aria-live="polite"></div>
+  </div>
+
+  <h3>Die Profi-Einstellungen</h3>
   <div class="raster">
     <div class="tipp"><h4>📐 Seitenränder</h4>Links <b>2,5 cm</b>, rechts <b>2 cm</b>.<br><i>Word: Layout → Seitenränder → Benutzerdefinierte Seitenränder</i></div>
     <div class="tipp"><h4>🔤 Schrift</h4><b>Eine</b> gut lesbare Schrift (z. B. Arial oder Calibri), <b>11 oder 12 pt</b>. Nur der Betreff ist fett. Keine Farben, keine Schnörkel.</div>
-    <div class="tipp"><h4>↕️ Zeilen und Abstände</h4>Zeilenabstand <b>einfach</b>, Absatzabstand <b>0 pt</b>. Die Abstände entstehen durch <b>Leerzeilen</b> (¶), wie in Station 1.<br><i>Word: Start → Absatz → Abstand vor/nach: 0 pt</i></div>
+    <div class="tipp"><h4>↕️ Zeilen und Abstände</h4>Zeilenabstand <b>einfach</b>, Absatzabstand <b>0 pt</b>. Die Abstände entstehen durch <b>Leerzeilen</b> (¶), wie in Kapitel 1.<br><i>Word: Start → Absatz → Abstand vor/nach: 0 pt</i></div>
     <div class="tipp"><h4>➡️ Ausrichtung</h4>Text <b>linksbündig</b>. Das Datum setzt du mit einem <b>Tabstopp bei 12,5 cm</b>, nie mit Leerzeichen.<br><i>Word: Lineal → Tabstopp setzen</i></div>
     <div class="tipp"><h4>¶ Formatierungszeichen</h4>Blende ¶ ein (<i>Start → ¶</i>). So siehst du jede Leerzeile und jedes verirrte Leerzeichen.</div>
     <div class="tipp"><h4>📄 Umfang</h4>Genau <b>eine Seite</b>. Lieber kürzer und konkret als lang und allgemein.</div>
   </div>
 
-  <h3>Profi oder Patzer?</h3>
-  <p>Entscheide bei jeder Aussage.</p>
-  <div class="karten" id="patzer"></div>
+  <div class="aufgabe" data-pw="P" data-n="2" data-s="1" data-phase="Sicherung" data-t="Profi oder Patzer?">
+    <p>Entscheide bei jeder Aussage. Ausgewertet wird erst am Schluss.</p>
+    <div class="karten" id="patzer"></div>
+  </div>
+  <div class="aufgabe" data-pw="W" data-n="3" data-s="1" data-phase="Anwendung" data-t="Deine Briefvorlage in Word">
+    <p>Leg in Word ein leeres Dokument an und stell alles ein: Ränder, Schrift, Absatzabstand 0 pt, Tabstopp bei 12,5 cm. Setz die Anschrift mit Leerzeilen so, dass sie bei 5,5 cm beginnt. <b>Kontrolle:</b> Drucke eine Seite aus und halte sie hinter ein Fensterkuvert, oder miss mit dem Lineal nach.</p>
+    <div class="hilfe">Word zeigt die Position des Cursors unten in der Statusleiste an: Rechtsklick auf die Statusleiste → „Vertikale Seitenposition“.</div>
+  </div>
 </section>
 
 <!-- ============ 4 ============ -->
 <section id="inhalt" class="card station" style="--f:var(--blau)">
-  <div class="card-kopf"><span class="plakette">🔎</span><div><span class="st-nr">Station 4</span><h2>Der Inhalt: an wen und was? <span class="zeit">· 10 Min.</span></h2></div></div>
+  <div class="card-kopf"><span class="plakette">🔎</span><div><span class="st-nr">Kapitel 4</span><h2>Der Inhalt: an wen und was? <span class="zeit">· 30 Min.</span></h2></div></div>
+  <div class="lernziele" data-lz='[["Anwenden","für ein selbst gewähltes Unternehmen Anschrift und Ansprechperson recherchieren."],["Anwenden","die korrekte Anrede mit Titel selbst formulieren."],["Analysieren","Form- und Sprachfehler in einem Bewerbungsschreiben finden und mit einer Regel begründen."]]'></div>
 
-  <h3>Recherche: Wer ist der Empfänger?</h3>
-  <ol>
-    <li>Öffne die <b>Homepage</b> des Unternehmens.</li>
-    <li>Suche unter <b>Karriere / Jobs</b>, <b>Kontakt</b>, <b>Team</b> oder im <b>Impressum</b>: die genaue <b>Adresse</b> und die <b>Personalabteilung</b>.</li>
-    <li>Findest du die zuständige Person (Personalchef*in), notiere <b>Namen und Titel</b> genau so, wie sie dort stehen.</li>
-    <li>Nichts gefunden? Ruf an und frag freundlich: <i>„An wen darf ich meine Bewerbung für ein Ferialpraktikum richten?“</i></li>
-  </ol>
-  <div class="profi">Finde für dein Unternehmen die zuständige Person samt Titel heraus und trag sie unten im Anrede-Helfer ein.</div>
+  <div class="aufgabe" data-pw="P" data-n="2" data-s="1" data-phase="Erarbeitung" data-t="Recherche-Steckbrief">
+    <ol>
+      <li>Wähle ein <b>echtes Unternehmen</b>, bei dem du dir ein Praktikum vorstellen kannst, und öffne die <b>Homepage</b>.</li>
+      <li>Suche unter <b>Karriere / Jobs</b>, <b>Kontakt</b>, <b>Team</b> oder im <b>Impressum</b>: die genaue <b>Anschrift</b> und die <b>Personalabteilung</b>.</li>
+      <li>Findest du die zuständige Person, notiere <b>Namen und Titel</b> genau so, wie sie dort stehen.</li>
+      <li>Nichts gefunden? Ruf an und frag freundlich: <i>„An wen darf ich meine Bewerbung für ein Ferialpraktikum richten?“</i></li>
+    </ol>
+    <form class="steckbrief" autocomplete="off" onsubmit="return false">
+      <label>Unternehmen und Anschrift<textarea rows="3" placeholder="Firma&#10;Straße Hausnummer&#10;PLZ Ort"></textarea></label>
+      <label>Ansprechperson mit Titel (oder „keine gefunden“)<input type="text" placeholder="z. B. Mag. Sabine Huber, Leitung Personal"></label>
+      <label>Was macht das Unternehmen? In <b>einem</b> Satz, in deinen eigenen Worten<input type="text" placeholder="nicht von der Homepage kopieren"></label>
+      <label>Was davon hat mit <b>mir</b> zu tun? (Erfahrung, Interesse, Erlebnis)<input type="text" placeholder="Das wird später dein stärkstes Argument."></label>
+      <label>Quelle (Adresse der Seite)<input type="text" placeholder="https://…"></label>
+    </form>
+    <div class="hilfe">Zum Üben darfst du auch das Grafikstudio aus dem Beispielbrief nehmen. Für deine echte Bewerbung brauchst du aber ein echtes Unternehmen.</div>
+    <div class="profi">Finde <b>zwei</b> Unternehmen und entscheide begründet, bei welchem du bessere Chancen hast.</div>
+  </div>
 
   <h3>Die korrekte Anrede</h3>
   <div class="zwei">
-    <div class="tipp"><b>Person bekannt</b><br>„Sehr geehrte Frau Mag. Huber,“<br>„Sehr geehrter Herr Ing. Berger,“<br>Titel vor dem Nachnamen, <b>kein</b> Vorname.</div>
+    <div class="tipp"><b>Person bekannt</b><br>„Sehr geehrte Frau Mag. Huber,“<br>„Sehr geehrter Herr Ing. Berger,“<br>Titel vor dem Nachnamen, <b>kein</b> Vorname. Grade wie BA, BSc, MA, MSc stehen <b>hinter</b> dem Namen und kommen in der Anrede nicht vor.</div>
     <div class="tipp"><b>Person unbekannt</b><br>„Sehr geehrte Damen und Herren,“<br>Nach dem Beistrich geht es <b>klein</b> weiter. Mit Rufzeichen („…Huber!“) geht es groß weiter.</div>
   </div>
 
-  <h4 style="margin:1rem 0 .2rem">Anrede-Helfer</h4>
-  <div class="zwei">
-    <div><label for="a-person">Person</label>
-      <select id="a-person"><option value="f">Frau</option><option value="m">Herr</option><option value="u">unbekannt</option></select></div>
-    <div><label for="a-titel">Titel (wie auf der Homepage)</label>
-      <select id="a-titel">
-        <option value="">kein Titel</option><option>Mag.</option><option>Dr.</option><option>DI</option><option>Ing.</option><option>Prof.</option>
-        <option value="nach">BSc, BA, MSc, MA … (steht hinter dem Namen)</option>
-      </select></div>
+  <div class="aufgabe" data-pw="P" data-n="2" data-s="1" data-phase="Anwendung" data-t="Anrede-Training: Schreib sie selbst">
+    <p>Du siehst, was auf der Homepage steht. <b>Tipp die Anrede selbst</b> und prüf sie. Nach zwei Versuchen kannst du die Lösung ansehen.</p>
+    <div class="karten" id="anrede-training"></div>
   </div>
-  <label for="a-name">Nachname</label>
-  <input type="text" id="a-name" placeholder="z. B. Huber">
-  <div class="anrede-ausgabe" id="a-ausgabe" aria-live="polite"></div>
-  <div class="feedback" id="a-hinweis"></div>
-
-  <h3>Welche Anrede passt?</h3>
-  <div class="karten" id="anrede-quiz"></div>
 
   <h3>Der Aufbau des Brieftextes</h3>
   <table>
@@ -362,39 +547,69 @@ input[type=text],select,textarea{font:inherit;width:100%;padding:.5rem .7rem;bor
     </tbody>
   </table>
   <div class="tipp"><b>Noch nie ein Praktikum gemacht? Kein Problem!</b> Das erwartet niemand. Deine Beispiele kommen aus der <b>Schule</b> (Projekte, Referate, Klassensprecher*in), aus <b>Verein, Sport oder Musik</b>, aus der <b>Familie</b> (auf Geschwister aufpassen, im Haushalt helfen) und aus deinen <b>Hobbys</b>.</div>
+
+  <div class="aufgabe" data-pw="P" data-n="2" data-s="2" data-phase="Sicherung" data-t="Fehlerdetektiv: Was stimmt hier nicht?">
+    <p>Lena hat ihren ersten Entwurf geschrieben. Darin stecken <b>Form- und Sprachfehler</b> aus den Kapiteln 1 bis 4. <b>Klickt auf jede Stelle, die ihr für falsch haltet</b> (nochmal klicken hebt die Markierung auf). Erst wenn ihr euch einig seid: auswerten. Achtung: Falsche Verdächtigungen zählen auch.</p>
+    <div id="detektiv"></div>
+    <div class="profi">Schreibt zu jedem gefundenen Fehler die <b>Regel</b> auf, bevor ihr auswertet. Gibt es Stellen, über die man streiten kann?</div>
+  </div>
 </section>
 
 <!-- ============ 5 ============ -->
 <section id="perspektive" class="card station" style="--f:var(--lachs)">
-  <div class="card-kopf"><span class="plakette">🔄</span><div><span class="st-nr">Station 5</span><h2>Perspektivenwechsel: Du bist Personalchef*in <span class="zeit">· 5 Min.</span></h2></div></div>
-  <div class="ab">
-    <blockquote><b>Variante A</b>Ich bin motiviert, teamfähig, zuverlässig und lernbereit.</blockquote>
-    <blockquote><b>Variante B</b>Bei schulischen Gruppenprojekten übernehme ich gerne organisatorische Aufgaben und achte darauf, dass vereinbarte Termine eingehalten werden.</blockquote>
-  </div>
-  <p class="frage">Welche Aussage überzeugt dich mehr, und warum?</p>
-  <div class="knopfreihe">
-    <button type="button" class="hell" data-ab="A">A überzeugt mich mehr</button>
-    <button type="button" class="hell" data-ab="B">B überzeugt mich mehr</button>
-  </div>
-  <div class="feedback" id="ab-fb" aria-live="polite"></div>
+  <div class="card-kopf"><span class="plakette">🔄</span><div><span class="st-nr">Kapitel 5</span><h2>Perspektivenwechsel: Du bist Personalchef*in <span class="zeit">· 25 Min.</span></h2></div></div>
+  <div class="lernziele" data-lz='[["Analysieren","Floskeln, halbe Belege und Belege unterscheiden."],["Bewerten","drei Bewerbungen nach Kriterien vergleichen und eine Reihung begründen."],["Erschaffen","eine eigene Stärke mit einem konkreten Beleg formulieren."]]'></div>
 
-  <h3>Floskel oder Beleg?</h3>
-  <p>Stell dir vor, 40 Bewerbungen liegen auf deinem Tisch. Welche Sätze bleiben hängen?</p>
-  <div class="karten" id="floskeln"></div>
-
-  <h3>Jetzt du</h3>
-  <p>Nimm <b>eine</b> deiner Stärken und mach daraus einen Beleg.</p>
-  <div class="hilfe">Satzmuster: „Bei/In <i>(wo?)</i> habe ich <i>(was genau?)</i>, dabei <i>(was ist herausgekommen?)</i>.“</div>
-  <div class="zwei">
-    <div><label for="floskel-ich">Meine Stärke (Floskel)</label><input type="text" id="floskel-ich" placeholder="z. B. Ich bin hilfsbereit."></div>
-    <div><label for="beleg-ich">Mein Beleg</label><input type="text" id="beleg-ich" placeholder="z. B. In der Lernbetreuung erkläre ich Jüngeren Mathe."></div>
+  <div class="aufgabe" data-pw="P" data-n="1" data-s="1" data-phase="Einstieg" data-t="Welche Aussage überzeugt dich mehr?">
+    <div class="ab">
+      <blockquote><b>Variante A</b>Ich bin motiviert, teamfähig, zuverlässig und lernbereit.</blockquote>
+      <blockquote><b>Variante B</b>Bei schulischen Gruppenprojekten übernehme ich gerne organisatorische Aufgaben und achte darauf, dass vereinbarte Termine eingehalten werden.</blockquote>
+    </div>
+    <div class="knopfreihe">
+      <button type="button" class="hell" data-ab="A">A überzeugt mich mehr</button>
+      <button type="button" class="hell" data-ab="B">B überzeugt mich mehr</button>
+    </div>
+    <label for="ab-grund">Warum? Schreib deine Begründung, dann siehst du die Auflösung.</label>
+    <input type="text" id="ab-grund" placeholder="Weil …">
+    <div class="knopfreihe"><button type="button" id="ab-aufloesen" disabled>Auflösung zeigen</button></div>
+    <div class="feedback" id="ab-fb" aria-live="polite"></div>
   </div>
-  <div class="profi">Belege <b>drei</b> Stärken und entscheide, welche am besten zu deinem Unternehmen passt.</div>
+
+  <div class="aufgabe" data-pw="P" data-n="2" data-s="1" data-phase="Erarbeitung" data-t="Floskel, halber Beleg oder Beleg?">
+    <p>Stell dir vor, 40 Bewerbungen liegen auf deinem Tisch. Ein <b>Beleg</b> beschreibt eine Situation, in der man die Stärke <b>sehen</b> kann: wo, was genau, mit welchem Ergebnis.</p>
+    <div class="karten" id="floskeln"></div>
+  </div>
+
+  <div class="aufgabe" data-pw="P" data-n="3" data-s="3" data-phase="Bewertung" data-t="Die Personalabteilung entscheidet">
+    <p>Das Grafikstudio Beispiel hat einen Praktikumsplatz. Drei Jugendliche bewerben sich, hier ist jeweils der Hauptteil.</p>
+    <ol class="ablauf">
+      <li><b>Allein (5 Min.):</b> Bewerte jede Bewerbung in der Tabelle und vergib die Plätze 1 bis 3.</li>
+      <li><b>In der Gruppe (5 Min.):</b> Vergleicht eure Tabellen. Einigt euch auf <b>eine</b> Reihung und auf den wichtigsten Grund.</li>
+      <li><b>Dann</b> vergleicht ihr mit der Einschätzung einer Personalchefin.</li>
+    </ol>
+    <div class="bewerbungen" id="bewerbungen"></div>
+    <div class="scroll"><table class="matrix" id="matrix"></table></div>
+    <div class="knopfreihe"><button type="button" id="m-vergleich" disabled>Mit der Personalchefin vergleichen</button></div>
+    <div id="m-fb" aria-live="polite"></div>
+  </div>
+
+  <div class="aufgabe" data-pw="P" data-n="2" data-s="1" data-phase="Transfer" data-t="Jetzt du">
+    <p>Nimm <b>eine</b> deiner Stärken und mach daraus einen Beleg.</p>
+    <div class="hilfe">Satzmuster: „Bei/In <i>(wo?)</i> habe ich <i>(was genau?)</i>, dabei <i>(was ist herausgekommen?)</i>.“</div>
+    <div class="zwei">
+      <div><label for="floskel-ich">Meine Stärke (Floskel)</label><input type="text" id="floskel-ich" placeholder="z. B. Ich bin hilfsbereit."></div>
+      <div><label for="beleg-ich">Mein Beleg</label><input type="text" id="beleg-ich" placeholder="z. B. In der Lernbetreuung erkläre ich Jüngeren Mathe."></div>
+    </div>
+    <p class="muted small">Gib deinen Beleg deiner Sitznachbarin oder deinem Sitznachbarn: Kann sie oder er die Situation <b>vor sich sehen</b>? Wenn nicht: genauer werden.</p>
+    <div class="profi">Belege <b>drei</b> Stärken und entscheide, welche am besten zu deinem Unternehmen aus dem Recherche-Steckbrief passt.</div>
+  </div>
 </section>
 
 <!-- ============ 6 ============ -->
 <section id="ki" class="card station" style="--f:var(--oliv)">
-  <div class="card-kopf"><span class="plakette">🤖</span><div><span class="st-nr">Station 6</span><h2>KI als Unterstützung <span class="zeit">· 5 Min.</span></h2></div></div>
+  <div class="card-kopf"><span class="plakette">🤖</span><div><span class="st-nr">Kapitel 6</span><h2>KI als Unterstützung <span class="zeit">· 40 Min.</span></h2></div></div>
+  <div class="lernziele" data-lz='[["Analysieren","in einem KI-Text Floskeln und erfundene Angaben finden."],["Verstehen","erklären, warum ein Sprachmodell zu Floskeln und Erfindungen neigt."],["Erschaffen","einen Coach-Prompt formulieren, der die KI auf Unterstützung beschränkt."],["Bewerten","entscheiden, welche Daten du einem KI-Tool gibst."]]'></div>
+
   <div class="zwei">
     <div class="tipp"><b>KI darf unterstützen bei</b>
       <ul><li>Ideenfindung</li><li>Formulierungsvorschlägen</li><li>Verbesserung des Ausdrucks</li><li>Rechtschreibung und Grammatik</li><li>Feedback zur eigenen Bewerbung</li></ul></div>
@@ -402,56 +617,90 @@ input[type=text],select,textarea{font:inherit;width:100%;padding:.5rem .7rem;bor
       <ul><li>Keine persönlichen Kontaktdaten in öffentliche KI-Tools eingeben.</li><li>Keine erfundenen Fähigkeiten oder Erfahrungen übernehmen.</li><li>Formulierungen auf Richtigkeit und Glaubwürdigkeit überprüfen.</li><li>Das Schreiben muss zur eigenen Persönlichkeit passen.</li></ul></div>
   </div>
 
-  <h3>Zwei Prompts im Vergleich</h3>
-  <p><b>Ungünstig:</b></p>
-  <pre class="prompt schlecht">Schreibe mir ein Bewerbungsschreiben für ein Ferialpraktikum.</pre>
-  <p><b>Zielführend:</b></p>
-  <pre class="prompt gut">Ich bin Schülerin der 5. Klasse eines BORG und möchte mich für ein einmonatiges Ferialpraktikum bewerben. Stelle mir nacheinander Fragen zu meinen Interessen, Stärken und meiner Motivation. Hilf mir anschließend, meine eigenen Antworten professionell zu formulieren. Erfinde keine Informationen über mich.</pre>
-  <p class="frage">Was macht die KI beim ersten Prompt, was beim zweiten? Wer schreibt beim zweiten Prompt die Bewerbung wirklich?</p>
-
-  <h3>Daten-Ampel: Was gebe ich einer KI?</h3>
-  <p>🟢 kann ich eingeben · 🟡 lieber verallgemeinern · 🔴 gehört nicht in ein KI-Tool</p>
-  <div class="karten ampel" id="ampel"></div>
-
-  <h3>Dein Coach-Prompt</h3>
-  <p>Bau dir deinen eigenen Prompt. <b>Keine Namen, Adressen, Telefonnummern oder E-Mail-Adressen eintragen.</b></p>
-  <div class="zwei">
-    <div><label for="p-ich">Ich bin</label><select id="p-ich"><option>Schülerin</option><option>Schüler</option></select></div>
-    <div><label for="p-dauer">Dauer</label><select id="p-dauer"><option>einmonatiges</option><option>zweiwöchiges</option><option>einwöchiges</option></select></div>
+  <div class="aufgabe" data-pw="P" data-n="2" data-s="2" data-phase="Einstieg" data-t="Lena fragt eine KI">
+    <p>Lena hat einer KI nur Folgendes über sich erzählt und dann geschrieben: <i>„Schreibe mir ein Bewerbungsschreiben für ein Praktikum beim Grafikstudio Beispiel.“</i></p>
+    <div class="steckbrief-lena"><b>Das weiß die KI über Lena:</b> 15 Jahre, 5. Klasse BORG · hat für das Schulfest Plakate gestaltet · spielt Volleyball im Verein · interessiert sich für Gestaltung · <b>hat noch nie ein Praktikum gemacht</b></div>
+    <p><b>Markiert zu zweit:</b> 1× klicken = <span class="m-bsp floskel">Floskel</span>, 2× klicken = <span class="m-bsp erfunden">erfunden</span>, 3× klicken = keine Markierung. Dann auswerten.</p>
+    <div id="ki-text"></div>
   </div>
-  <label for="p-bereich">Bereich des Praktikums</label><input type="text" id="p-bereich" placeholder="z. B. Apotheke, Grafikstudio, Kindergarten">
-  <label for="p-interessen">Was interessiert dich daran? (Stichworte)</label>
-  <input type="text" id="p-interessen" placeholder="z. B. Umgang mit Menschen, Gestalten am Computer">
-  <fieldset style="border:none;padding:0;margin:.6rem 0 0">
-    <legend style="font-weight:600">Regeln für die KI</legend>
-    <label class="check"><input type="checkbox" id="r-fragen" checked> Stell mir zuerst nacheinander Fragen, eine nach der anderen.</label>
-    <label class="check"><input type="checkbox" id="r-nichtsErfinden" checked> Erfinde keine Informationen über mich.</label>
-    <label class="check"><input type="checkbox" id="r-vorschlaege" checked> Gib mir Formulierungsvorschläge für meine eigenen Antworten, keinen fertigen Brief.</label>
-    <label class="check"><input type="checkbox" id="r-ton" checked> Der Ton soll höflich und natürlich sein, passend für eine 15-jährige Person.</label>
-    <label class="check"><input type="checkbox" id="r-floskeln"> Weise mich auf Floskeln hin und frag nach einem konkreten Beispiel.</label>
-  </fieldset>
-  <div class="warnung" id="p-warnung" style="display:none" role="alert">⚠️ Das sieht aus wie eine Telefonnummer, E-Mail-Adresse oder Adresse. Bitte entfernen.</div>
-  <pre class="prompt gut" id="p-ausgabe" aria-live="polite"></pre>
-  <div class="knopfreihe"><button type="button" id="p-kopieren">Prompt kopieren</button></div>
-  <div class="feedback" id="p-fb" aria-live="polite"></div>
-  <div class="profi">Vergleiche einen Vorschlag der KI mit deinem eigenen Satz. Was übernimmst du, was nicht, und warum?</div>
+
+  <div class="aufgabe" data-pw="P" data-n="2" data-s="1" data-phase="Erklärung" data-t="Warum macht die KI das? Die Wort-Maschine">
+    <p>Ein Sprachmodell wie ChatGPT schreibt Wort für Wort. Bei jedem Schritt berechnet es, <b>wie wahrscheinlich</b> jedes mögliche nächste Wort ist, und wählt meist eines der wahrscheinlichsten. Gelernt hat es diese Wahrscheinlichkeiten aus Millionen von Texten, also auch aus Millionen von Bewerbungen.</p>
+    <p><b>Probier es aus:</b> Wähle selbst, oder lass die Maschine wählen.</p>
+    <div class="wortmaschine" id="wortmaschine"></div>
+    <p class="muted small">Vereinfachtes Modell: Echte Sprachmodelle rechnen mit Wortteilen (Tokens) und beziehen den ganzen bisherigen Text ein. Die Zahlen hier sind ausgedacht, das Prinzip stimmt.</p>
+    <div class="aufgabe-frage">
+      <label for="wm-erkl"><b>Erklär in eigenen Worten:</b> Warum klingen KI-Bewerbungen alle ähnlich, und warum hat die KI bei Lena ein Praktikum erfunden?</label>
+      <textarea id="wm-erkl" rows="3" placeholder="Die KI wählt …"></textarea>
+      <div class="knopfreihe"><button type="button" class="hell" id="wm-vergleich" disabled>Mit einer Musterantwort vergleichen</button></div>
+      <div class="tipp" id="wm-muster" hidden><b>Musterantwort:</b> Die KI wählt die wahrscheinlichsten Wörter. Wahrscheinlich ist, was in sehr vielen Bewerbungen steht, also genau die Floskeln. Ein „Praktikum in einer Werbeagentur“ passt statistisch gut zu einer Bewerbung bei einem Grafikstudio, deshalb ergänzt die KI es, obwohl es nicht stimmt. Die KI weiß nicht, was über Lena <b>wahr</b> ist, nur, was <b>typisch</b> ist. Lenas echte Erlebnisse kennt nur Lena.</div>
+    </div>
+    <div class="profi">Der Knopf „🎲 Würfeln“ entspricht einer höheren <b>Temperatur</b>: Die KI wählt öfter unwahrscheinliche Wörter. Warum hilft auch eine sehr hohe Temperatur nicht dabei, dass die KI <b>deine</b> Geschichte erzählt?</div>
+  </div>
+
+  <div class="aufgabe" data-pw="P" data-n="1" data-s="2" data-phase="Erarbeitung" data-t="Zwei Prompts im Vergleich">
+    <p><b>Ungünstig:</b></p>
+    <pre class="prompt schlecht">Schreibe mir ein Bewerbungsschreiben für ein Ferialpraktikum.</pre>
+    <p><b>Zielführend:</b></p>
+    <pre class="prompt gut">Ich bin Schülerin der 5. Klasse eines BORG und möchte mich für ein einmonatiges Ferialpraktikum bewerben. Stelle mir nacheinander Fragen zu meinen Interessen, Stärken und meiner Motivation. Hilf mir anschließend, meine eigenen Antworten professionell zu formulieren. Erfinde keine Informationen über mich.</pre>
+    <p class="frage">Was macht die KI beim ersten Prompt, was beim zweiten? Wer schreibt beim zweiten Prompt die Bewerbung wirklich? Nutzt das, was ihr über die Wort-Maschine wisst.</p>
+  </div>
+
+  <div class="aufgabe" data-pw="P" data-n="2" data-s="1" data-phase="Bewertung" data-t="Daten-Ampel: Was gebe ich einer KI?">
+    <p>🟢 kann ich eingeben · 🟡 lieber verallgemeinern · 🔴 gehört nicht in ein KI-Tool</p>
+    <div class="karten ampel" id="ampel"></div>
+  </div>
+
+  <div class="aufgabe" data-pw="P" data-n="3" data-s="1" data-phase="Anwendung" data-t="Dein Coach-Prompt">
+    <p>Schreib <b>deinen eigenen</b> Prompt, mit dem dich die KI coacht, ohne für dich zu schreiben. <b>Keine Namen, Adressen, Telefonnummern oder E-Mail-Adressen.</b></p>
+    <textarea id="p-eigen" rows="6" placeholder="Ich bin … Du bist … Stelle mir … Erfinde …"></textarea>
+    <div class="knopfreihe"><button type="button" id="p-check">Prompt prüfen</button><button type="button" class="hell" id="p-eigen-kopieren">Prompt kopieren</button></div>
+    <ul class="pcheck" id="p-check-liste" aria-live="polite"></ul>
+    <div class="feedback" id="p-eigen-fb" aria-live="polite"></div>
+    <details class="hilfe-details">
+      <summary>💡 Hilfe: Prompt-Baukasten (wenn du nicht weißt, wie du anfangen sollst)</summary>
+      <div class="zwei">
+        <div><label for="p-ich">Ich bin</label><select id="p-ich"><option>Schülerin</option><option>Schüler</option></select></div>
+        <div><label for="p-dauer">Dauer</label><select id="p-dauer"><option>einmonatiges</option><option>zweiwöchiges</option><option>einwöchiges</option></select></div>
+      </div>
+      <label for="p-bereich">Bereich des Praktikums</label><input type="text" id="p-bereich" placeholder="z. B. Apotheke, Grafikstudio, Kindergarten">
+      <label for="p-interessen">Was interessiert dich daran? (Stichworte)</label>
+      <input type="text" id="p-interessen" placeholder="z. B. Umgang mit Menschen, Gestalten am Computer">
+      <fieldset style="border:none;padding:0;margin:.6rem 0 0">
+        <legend style="font-weight:600">Regeln für die KI</legend>
+        <label class="check"><input type="checkbox" id="r-fragen" checked> Stell mir zuerst nacheinander Fragen, eine nach der anderen.</label>
+        <label class="check"><input type="checkbox" id="r-nichtsErfinden" checked> Erfinde keine Informationen über mich.</label>
+        <label class="check"><input type="checkbox" id="r-vorschlaege" checked> Gib mir Formulierungsvorschläge für meine eigenen Antworten, keinen fertigen Brief.</label>
+        <label class="check"><input type="checkbox" id="r-ton" checked> Der Ton soll höflich und natürlich sein, passend für eine 15-jährige Person.</label>
+        <label class="check"><input type="checkbox" id="r-floskeln"> Weise mich auf Floskeln hin und frag nach einem konkreten Beispiel.</label>
+      </fieldset>
+      <div class="warnung" id="p-warnung" style="display:none" role="alert">⚠️ Das sieht aus wie eine Telefonnummer, E-Mail-Adresse oder Adresse. Bitte entfernen.</div>
+      <pre class="prompt gut" id="p-ausgabe" aria-live="polite"></pre>
+      <div class="knopfreihe"><button type="button" class="hell" id="p-uebernehmen">In mein Prompt-Feld übernehmen</button></div>
+    </details>
+    <div class="profi">Teste deinen Prompt im KI-Tool. Bricht die KI eine deiner Regeln (schreibt sie trotzdem einen ganzen Brief)? Verbessere den Prompt, bis sie sich daran hält, und notiere, welche Formulierung den Unterschied gemacht hat.</div>
+  </div>
 </section>
 
 <!-- ============ 7 ============ -->
 <section id="schreiben" class="card station" style="--f:var(--braun)">
-  <div class="card-kopf"><span class="plakette">✍️</span><div><span class="st-nr">Station 7</span><h2>Dein eigenes Bewerbungsschreiben <span class="zeit">· 40 Min.</span></h2></div></div>
-  <p>Schreib dein Bewerbungsschreiben in Word für eines der Unternehmen, die du schon recherchiert hast.</p>
-  <ol>
-    <li><b>Layout:</b> Seitenränder, Schrift, Absatzabstand 0 pt, ¶ einblenden (Station 3).</li>
-    <li><b>Briefkopf:</b> Absender, Empfänger, Ort und Datum, Betreff an die richtigen Positionen (Station 1 und 2).</li>
-    <li><b>Anrede:</b> mit dem Anrede-Helfer prüfen (Station 4).</li>
-    <li><b>Notizen:</b> Warum dieses Unternehmen? Was kann ich? Welches Beispiel belegt das? (Station 5)</li>
-    <li><b>Mit KI-Coach arbeiten:</b> Prompt aus Station 6, Fragen ehrlich beantworten, selbst schreiben.</li>
-    <li><b>Lebenslauf:</b> als Beilage erstellen (Station 8).</li>
-    <li><b>Feedback holen:</b> Entwurf <i>ohne Namen und Adressen</i> mit dem Feedback-Prompt prüfen lassen.</li>
-  </ol>
-  <div class="hilfe">Schreib zuerst nur drei Sätze: einen für die Einleitung, einen für den Hauptteil, einen für den Schluss. Dann baust du jeden Satz aus.</div>
-  <div class="profi">Lass dir Feedback geben und entscheide selbst: Welche Vorschläge übernimmst du? Begründe zwei Entscheidungen.</div>
+  <div class="card-kopf"><span class="plakette">✍️</span><div><span class="st-nr">Kapitel 7</span><h2>Dein eigenes Bewerbungsschreiben <span class="zeit">· 40 Min.</span></h2></div></div>
+  <div class="lernziele" data-lz='[["Erschaffen","ein vollständiges Bewerbungsschreiben für ein recherchiertes Unternehmen verfassen."],["Bewerten","begründet entscheiden, welche KI-Vorschläge du übernimmst, änderst oder ablehnst."]]'></div>
+  <p>Schreib dein Bewerbungsschreiben in Word für das Unternehmen aus deinem <b>Recherche-Steckbrief</b> (Kapitel 4). Schau dir vorher das <a href="#tuev">Kompetenzraster</a> an: Danach wird beurteilt.</p>
+
+  <div class="aufgabe" data-pw="P" data-n="3" data-s="1" data-phase="Anwendung" data-t="Schritt für Schritt">
+    <ol>
+      <li><b>Layout:</b> deine Vorlage aus Kapitel 3 (Ränder, Schrift, Absatzabstand 0 pt, ¶ einblenden).</li>
+      <li><b>Briefkopf:</b> Absender, Empfänger, Ort und Datum, Betreff an die richtigen Positionen (Kapitel 1 und 2).</li>
+      <li><b>Anrede:</b> nach den Regeln aus Kapitel 4.</li>
+      <li><b>Notizen zuerst, ohne KI:</b> Warum dieses Unternehmen? Was kann ich? Welcher Beleg zeigt das? (Kapitel 5)</li>
+      <li><b>Mit dem KI-Coach arbeiten:</b> dein Prompt aus Kapitel 6. Fragen ehrlich beantworten, selbst schreiben.</li>
+      <li><b>Feedback holen:</b> Entwurf <i>ohne Namen und Adressen</i> mit dem Feedback-Prompt prüfen lassen.</li>
+      <li><b>KI-Protokoll</b> ausfüllen (unten).</li>
+    </ol>
+    <div class="hilfe">Schreib zuerst nur drei Sätze: einen für die Einleitung, einen für den Hauptteil, einen für den Schluss. Dann baust du jeden Satz aus.</div>
+    <div class="profi">Verbinde in der Einleitung etwas <b>Konkretes</b> vom Unternehmen (ein Projekt, ein Produkt) mit einem <b>eigenen Erlebnis</b>. Das kann keine KI für dich erfinden.</div>
+  </div>
 
   <h3>Feedback-Prompt</h3>
   <pre class="prompt gut" id="feedback-prompt">Hier ist der Entwurf meines Bewerbungsschreibens für ein Ferialpraktikum. Namen und Adressen habe ich entfernt.
@@ -463,11 +712,21 @@ Schreib den Text bitte NICHT neu. Gib mir stattdessen:
 [Hier deinen Text einfügen]</pre>
   <div class="knopfreihe"><button type="button" id="f-kopieren">Feedback-Prompt kopieren</button></div>
   <div class="feedback" id="f-fb" aria-live="polite"></div>
+
+  <div class="aufgabe" data-pw="P" data-n="3" data-s="1" data-phase="Bewertung" data-t="KI-Protokoll: Du entscheidest">
+    <p>Trag <b>mindestens zwei</b> Vorschläge der KI ein und entscheide jeweils. Eine Ablehnung ist genauso wertvoll wie eine Übernahme, wenn du sie begründest.</p>
+    <div class="scroll"><table class="protokoll" id="protokoll">
+      <thead><tr><th>Vorschlag der KI</th><th>Meine Entscheidung</th><th>Warum?</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <div class="hilfe">Gute Gründe sind zum Beispiel: „stimmt nicht“, „klingt nicht nach mir“, „ist eine Floskel“, „macht den Satz kürzer und klarer“.</div>
+  </div>
 </section>
 
 <!-- ============ Lebenslauf ============ -->
 <section id="lebenslauf" class="card station" style="--f:var(--rot)">
-  <div class="card-kopf"><span class="plakette">📋</span><div><span class="st-nr">Station 8</span><h2>Tabellarischer Lebenslauf <span class="zeit">· 30 Min.</span></h2></div></div>
+  <div class="card-kopf"><span class="plakette">📋</span><div><span class="st-nr">Kapitel 8</span><h2>Tabellarischer Lebenslauf <span class="zeit">· 35 Min.</span></h2></div></div>
+  <div class="lernziele" data-lz='[["Bewerten","entscheiden, welche Angaben in einen Lebenslauf gehören."],["Erschaffen","einen tabellarischen Lebenslauf erstellen, der zum Bewerbungsschreiben passt."],["Analysieren","Bewerbungsschreiben und Lebenslauf auf Widersprüche prüfen."]]'></div>
   <p>Der Lebenslauf liegt deinem Bewerbungsschreiben bei. Er zeigt auf <b>einen Blick</b>, wer du bist, was du gelernt hast und was du kannst. „Tabellarisch“ heißt: zwei Spalten, keine ganzen Sätze.</p>
   <p class="frage">Was soll eine Personalchefin in 30 Sekunden über dich erfahren?</p>
 
@@ -492,14 +751,16 @@ Schreib den Text bitte NICHT neu. Gib mir stattdessen:
     <div class="tipp"><h4>🎨 Passend zum Brief</h4>Gleiche Schrift, gleicher Absender oben, höchstens <b>eine Seite</b>.</div>
   </div>
 
-  <h3>Gehört das in den Lebenslauf?</h3>
-  <div class="karten ampel" id="ll-quiz"></div>
-  <div class="tipp"><b>Noch nie ein Praktikum gemacht?</b> Dann zählen <b>berufspraktische Tage und Schnuppertage</b>, Mithilfe im <b>Verein</b>, Aufgaben in der <b>Schule</b> (z. B. Klassensprecher*in, Schulfest), <b>Kurse</b> (z. B. Erste-Hilfe-Kurs) und regelmäßige Aufgaben wie <b>Babysitten</b> oder Nachhilfe.</div>
+  <div class="aufgabe" data-pw="P" data-n="1" data-s="1" data-phase="Erarbeitung" data-t="Gehört das in den Lebenslauf?">
+    <div class="karten ampel" id="ll-quiz"></div>
+    <div class="tipp"><b>Noch nie ein Praktikum gemacht?</b> Dann zählen <b>berufspraktische Tage und Schnuppertage</b>, Mithilfe im <b>Verein</b>, Aufgaben in der <b>Schule</b> (z. B. Klassensprecher*in, Schulfest), <b>Kurse</b> (z. B. Erste-Hilfe-Kurs) und regelmäßige Aufgaben wie <b>Babysitten</b> oder Nachhilfe.</div>
+  </div>
 
-  <h3>Dein Lebenslauf-Baukasten</h3>
-  <p>Füll aus, was du schon weißt. Rechts entsteht dein Entwurf. Danach überträgst du ihn in Word.</p>
-  <div class="hilfe">Die grauen Beispiele in den Feldern zeigen dir, wie es aussehen kann. Leere Felder erscheinen nicht im Entwurf.</div>
-  <p class="muted small">🔒 Deine Angaben bleiben nur in diesem Browserfenster. Du kannst auch Platzhalter wie [Telefon] verwenden.</p>
+  <div class="aufgabe" data-pw="P" data-n="2" data-s="1" data-phase="Anwendung" data-t="Dein Lebenslauf-Baukasten">
+    <p>Füll aus, was du schon weißt. Rechts entsteht dein Entwurf. Danach überträgst du ihn in Word.</p>
+    <div class="hilfe">Die grauen Beispiele in den Feldern zeigen dir, wie es aussehen kann. Leere Felder erscheinen nicht im Entwurf.</div>
+    <p class="muted small">🔒 Deine Angaben bleiben nur in diesem Browserfenster. Du kannst auch Platzhalter wie [Telefon] verwenden.</p>
+  </div>
   <div class="ll-wrap">
     <form class="ll-form" id="ll-form" autocomplete="off" onsubmit="return false">
       <fieldset><legend>👤 Persönliche Daten</legend>
@@ -535,22 +796,56 @@ Schreib den Text bitte NICHT neu. Gib mir stattdessen:
     </form>
     <div class="ll-blatt ll-sticky" id="ll-vorschau" aria-live="polite" aria-label="Dein Lebenslauf-Entwurf"></div>
   </div>
-  <div class="profi">Passe deinen Lebenslauf an das Unternehmen an: Welche Erfahrung oder welches Interesse passt am besten zu deinem Praktikum? Das kommt in deinem Abschnitt weiter nach oben.</div>
 
-  <h3>Lebenslauf-Check</h3>
-  <div id="ll-check"></div>
+  <div class="aufgabe" data-pw="P" data-n="1" data-s="1" data-phase="Sicherung" data-t="Lebenslauf-Check">
+    <div id="ll-check"></div>
+  </div>
+  <div class="aufgabe" data-pw="W" data-n="3" data-s="2" data-phase="Transfer" data-t="Passen Brief und Lebenslauf zusammen?">
+    <p>Tauscht Bewerbungsschreiben und Lebenslauf. Unterstreicht im Brief jede Erfahrung und jede Fähigkeit und sucht sie im Lebenslauf.</p>
+    <ul>
+      <li>Steht im Brief etwas, das im Lebenslauf <b>fehlt</b>?</li>
+      <li>Steht im Lebenslauf etwas Wichtiges, das im Brief <b>einen Beleg verdient</b> hätte?</li>
+      <li>Gibt es <b>Widersprüche</b> (Daten, Namen, Schreibweisen)?</li>
+    </ul>
+    <div class="profi">Passe deinen Lebenslauf an das Unternehmen an: Was am besten zum Praktikum passt, kommt in seinem Abschnitt nach oben.</div>
+  </div>
 </section>
 
 <!-- ============ 9 ============ -->
 <section id="tuev" class="card station tuev" style="--f:var(--gruen)">
-  <div class="card-kopf"><span class="plakette">✅</span><div><span class="st-nr">Station 9</span><h2>Bewerbungs-TÜV <span class="zeit">· 10 Min.</span></h2></div></div>
-  <p>Kontrolliere dein Schreiben Punkt für Punkt. Hak nur ab, was wirklich stimmt.</p>
-  <div id="checkliste"></div>
-  <div class="balken" aria-hidden="true"><div id="balken"></div></div>
-  <div id="stand" aria-live="polite"></div>
-  <div id="plakette">✅ TÜV bestanden! Dein Bewerbungsschreiben ist bereit.</div>
-</section>
+  <div class="card-kopf"><span class="plakette">✅</span><div><span class="st-nr">Kapitel 9</span><h2>Bewerbungs-TÜV <span class="zeit">· 20 Min.</span></h2></div></div>
+  <div class="lernziele" data-lz='[["Bewerten","das eigene Bewerbungsschreiben mit einer Checkliste und einem Kompetenzraster einschätzen."],["Bewerten","einer anderen Person ein konkretes, hilfreiches Feedback geben."]]'></div>
 
+  <div class="aufgabe" data-pw="P" data-n="1" data-s="1" data-phase="Kontrolle" data-t="Die Checkliste">
+    <p>Kontrolliere dein Schreiben Punkt für Punkt. Hak nur ab, was wirklich stimmt.</p>
+    <div id="checkliste"></div>
+    <div class="balken" aria-hidden="true"><div id="balken"></div></div>
+    <div id="stand" aria-live="polite"></div>
+    <div id="plakette">✅ TÜV bestanden! Dein Bewerbungsschreiben ist bereit.</div>
+  </div>
+
+  <div class="aufgabe" data-pw="P" data-n="2" data-s="2" data-phase="Bewertung" data-t="Kompetenzraster: ich und du">
+    <ol class="ablauf">
+      <li><b>Allein:</b> Schätz dein Bewerbungsschreiben in der Spalte <b>„Ich“</b> ein.</li>
+      <li><b>Zu zweit:</b> Deine Partnerin oder dein Partner liest dein Schreiben und füllt die Spalte <b>„Du“</b> aus, ohne auf deine Einschätzung zu schauen.</li>
+      <li>Klickt auf „Vergleichen“ und sprecht über die Zeilen, in denen ihr euch nicht einig seid.</li>
+    </ol>
+    <div class="scroll"><table class="raster-tab" id="kompetenzraster"></table></div>
+    <div class="knopfreihe"><button type="button" id="kr-vergleich">Vergleichen</button></div>
+    <div class="feedback" id="kr-fb" aria-live="polite"></div>
+    <div class="zwei">
+      <div><label for="kr-stern">⭐⭐ Zwei Dinge, die richtig gut gelungen sind</label><textarea id="kr-stern" rows="3"></textarea></div>
+      <div><label for="kr-wunsch">🪄 Ein Wunsch: Das würde ich noch verbessern</label><textarea id="kr-wunsch" rows="3"></textarea></div>
+    </div>
+    <div class="hilfe">Gutes Feedback ist <b>konkret</b> („Dein Beleg mit dem Schulfest-Plakat überzeugt mich“) statt allgemein („passt eh“).</div>
+  </div>
+
+  <div class="aufgabe" data-pw="P" data-n="1" data-s="1" data-phase="Reflexion" data-t="Exit-Ticket">
+    <label for="exit1">Das Wichtigste, das ich gelernt habe:</label><input type="text" id="exit1">
+    <label for="exit2">Eine Entscheidung, die <b>ich</b> getroffen habe und nicht die KI:</label><input type="text" id="exit2">
+    <label for="exit3">Das will ich bei meiner Bewerbung noch verbessern:</label><input type="text" id="exit3">
+  </div>
+</section>
 
 </main>
 <footer class="site">
@@ -568,6 +863,27 @@ const el = (tag, attrs = {}, text) => { const e = document.createElement(tag); f
 const sv = (tag, attrs = {}, text) => { const e = document.createElementNS(SVGNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
 const druecke = (gruppe, aktiv) => gruppe.forEach(b => b.setAttribute('aria-pressed', b === aktiv ? 'true' : 'false'));
 const toggle = b => { const an = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', an); return an; };
+const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/* ---------- Lernziele und Aufgabenköpfe (COOL-Prinzip) ---------- */
+$$('.lernziele').forEach(box => {
+  const ziele = JSON.parse(box.dataset.lz);
+  box.innerHTML = '<p class="lz-titel">🎯 Am Ende dieses Kapitels kannst du …</p><ul>' +
+    ziele.map(([stufe, text]) => `<li><span class="bloom">${stufe}</span><span>${text}</span></li>`).join('') + '</ul>';
+});
+const SOZIAL = { 1: ['👤', 'allein'], 2: ['👥', 'zu zweit'], 3: ['👥👥', 'in der Gruppe'] };
+$$('.aufgabe').forEach(a => {
+  const body = el('div', { class: 'a-body' });
+  while (a.firstChild) body.appendChild(a.firstChild);
+  const n = +a.dataset.n, [sym, wort] = SOZIAL[a.dataset.s], p = a.dataset.pw === 'P';
+  const kopf = el('div', { class: 'a-kopf' });
+  kopf.innerHTML = (a.dataset.phase ? `<span class="a-phase">${a.dataset.phase}</span>` : '') +
+    `<span class="pw ${p ? 'p' : ''}" title="${p ? 'Pflichtaufgabe' : 'Wahlaufgabe'}">${a.dataset.pw}</span>` +
+    `<span class="a-titel">${a.dataset.t}</span>` +
+    `<span class="niveau" title="Schwierigkeit ${n} von 3">${'★'.repeat(n)}${'☆'.repeat(3 - n)}</span>` +
+    `<span class="sozial" title="Sozialform">${sym} ${wort}</span>`;
+  a.append(kopf, body);
+});
 
 /* =====================================================================
    POSITIONEN (in mm vom linken bzw. oberen Blattrand, A4 = 210 × 297)
@@ -779,9 +1095,19 @@ function zeigeInfo(id) {
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && infobox) schliesseInfo(); });
 
-const kOeffnen = $('#k-oeffnen'), kZurueck = $('#k-zurueck'), kPos = $('#k-positionen');
+const kOeffnen = $('#k-oeffnen'), kZurueck = $('#k-zurueck'), kPos = $('#k-positionen'), kWas = $('#k-wasWaere');
 let timer = [];
+// Was wäre, wenn die Anschrift 2 cm tiefer steht? Dann fehlt im Fenster die Zeile mit PLZ und Ort.
+function anschriftVerschieben(tiefer) {
+  kWas.setAttribute('aria-pressed', tiefer);
+  kWas.textContent = tiefer ? '↩ Anschrift wieder richtig setzen' : '🔀 Was wäre, wenn …?';
+  erkl.classList.add('animiert-anschrift');
+  platziere(block(erkl, 'empfaenger'), POS.empfaenger.x, POS.empfaenger.y + (tiefer ? 20 : 0));
+  $('#k-wasWaere-fb').hidden = !tiefer;
+}
+kWas.onclick = () => anschriftVerschieben(kWas.getAttribute('aria-pressed') !== 'true');
 kOeffnen.onclick = () => {
+  anschriftVerschieben(false); kWas.disabled = true;
   kOeffnen.disabled = true;
   const schnell = matchMedia('(prefers-reduced-motion: reduce)').matches;
   $('#klappe').classList.add('offen');
@@ -802,8 +1128,22 @@ kZurueck.onclick = () => {
   $$('#etiketten .brief-e').forEach(e => e.tabIndex = -1);
   const k = $('#kuvert-svg'); k.style.visibility = '';
   k.classList.remove('weg'); $('#klappe').classList.remove('offen');
-  kZurueck.disabled = true; kPos.disabled = true; kOeffnen.disabled = false;
+  kZurueck.disabled = true; kPos.disabled = true; kOeffnen.disabled = false; kWas.disabled = false;
 };
+quiz('#k-check', [
+  { text: 'Empfänger (Anschrift)', richtig: 0, erkl: 'Fest: ab 5,5 cm von oben, damit sie im Sichtfenster liegt.' },
+  { text: 'Betreff', richtig: 0, erkl: 'Fest: bei ca. 11 cm.' },
+  { text: 'Ort und Datum', richtig: 0, erkl: 'Fest: 12,5 cm vom linken Rand (Tabstopp), rechts unter der Anschrift.' },
+  { text: 'Anrede', richtig: 1, erkl: 'Relativ: zwei Leerzeilen nach dem Betreff.' },
+  { text: 'Grußformel', richtig: 1, erkl: 'Relativ: eine Leerzeile nach dem Brieftext. Wird der Text länger, rutscht sie mit.' },
+  { text: 'Beilagen', richtig: 1, erkl: 'Relativ: ein bis zwei Leerzeilen nach dem getippten Namen.' }
+], ['📏 feste Position', '¶ ergibt sich durch Leerzeilen']);
+quiz('#k-transfer', [
+  { text: 'Dein Brieftext wird um drei Zeilen länger. Was passiert?', optionen: ['Alle Teile rutschen nach unten.', 'Nur Grußformel, Unterschrift und Beilagen rutschen nach unten.', 'Nichts, der Text wird automatisch kleiner.'], richtig: 1,
+    erkl: 'Alles bis zum Betreff hat eine feste Position. Was nach dem Text kommt, hängt über Leerzeilen am Text und rutscht mit.' },
+  { text: 'Warum erscheint die Anschrift auch im kleinen Langkuvert (DL) im Fenster, obwohl das Blatt zweimal gefaltet ist?', optionen: ['Weil DL-Kuverts ein größeres Fenster haben.', 'Weil das oberste Drittel (0 bis 10,5 cm) beim Falten vorne liegt und die Anschrift darin steht.', 'Weil man die Anschrift für das Langkuvert weiter nach unten setzt.'], richtig: 1,
+    erkl: 'Die erste Falz liegt bei 10,5 cm. Die Anschrift (ca. 5,5 bis 9 cm) liegt im obersten Drittel, das beim Falten vorne bleibt.' }
+]);
 kPos.onclick = () => { const an = toggle(kPos); buehne.classList.toggle('positionen', an); $('#falz-tipp').hidden = !an; };
 
 /* =====================================================================
@@ -816,7 +1156,10 @@ const START = { datum: [25, 12], absender: [135, 14], anrede: [25, 42], gruss: [
   anlagen: [125, 80], betreff: [50, 112], name: [130, 128], brief: [38, 168] };
 const TOL_X = 7, TOL_Y = { standard: [-6, 6], absender: [-8, 12], anlagen: [-4, 9] };
 
+let versuche = 0, hilfeGenutzt = false, loesungGesehen = false;
 function neuStart() {
+  versuche = 0; loesungGesehen = false;
+  hilfeGenutzt = ['#u-hilfe1', '#u-hilfe2'].some(s => $(s).getAttribute('aria-pressed') === 'true');
   ueb.classList.remove('animiert');
   TEILE.forEach(t => { const b = block(ueb, t.id); b.classList.remove('richtig', 'daneben'); platziere(b, ...START[t.id]); });
   $('#u-fb').textContent = ''; $('#ueb-liste').innerHTML = '';
@@ -872,6 +1215,7 @@ TEILE.forEach(t => {
 });
 
 $('#u-pruefen').onclick = () => {
+  versuche++;
   let n = 0; const liste = $('#ueb-liste'); liste.innerHTML = '';
   TEILE.forEach(t => {
     const b = block(ueb, t.id), z = zieleUeb[t.id];
@@ -885,41 +1229,146 @@ $('#u-pruefen').onclick = () => {
     const li = el('li'); li.innerHTML = `<b>${t.name}</b> ist ${richtung}. <span style="color:var(--blautext)">📏 ${t.pos}</span>`;
     liste.appendChild(li);
   });
-  const fb = $('#u-fb');
-  fb.textContent = n === TEILE.length ? '🎉 Perfekt! Alle Teile sitzen an der richtigen Stelle.' : `${n} von ${TEILE.length} Teilen sitzen richtig. Schau dir die roten Teile an:`;
-  fb.className = 'feedback ' + (n === TEILE.length ? 'ok' : 'falsch');
+  const fb = $('#u-fb'), alle = n === TEILE.length;
+  // Ohne Hilfe 1 gibt es nur die Farben, keine Richtungshinweise
+  if (!alle && $('#u-hilfe1').getAttribute('aria-pressed') !== 'true') {
+    liste.innerHTML = '<li class="muted">Tipp: Mit „Hilfe 1“ siehst du hier, in welche Richtung die roten Teile verrutscht sind.</li>';
+  }
+  if (alle) {
+    const ohneNamen = ueb.classList.contains('ohne-namen');
+    const stufe = loesungGesehen ? 0 : hilfeGenutzt ? 1 : ohneNamen ? 3 : 2;
+    fb.textContent = loesungGesehen
+      ? '✅ Alles richtig, aber mit Blick auf die Lösung. Klick auf „Neu starten“ und schaff es allein.'
+      : `🎉 Perfekt! Alle Teile sitzen, nach ${versuche} ${versuche === 1 ? 'Prüfung' : 'Prüfungen'}. Geschafft auf Stufe ${'★'.repeat(stufe)}${'☆'.repeat(3 - stufe)}` +
+        (stufe < 3 ? '. Traust du dir die nächste Stufe zu? Dann „Neu starten“.' : '. Stärker geht es nicht!');
+  } else fb.textContent = `${n} von ${TEILE.length} Teilen sitzen richtig (Prüfung ${versuche}). Schau dir die roten Teile an.`;
+  fb.className = 'feedback ' + (alle ? 'ok' : 'falsch');
 };
 $('#u-loesung').onclick = () => {
   ueb.classList.add('animiert');
   TEILE.forEach(t => { const b = block(ueb, t.id); b.classList.remove('daneben'); b.classList.add('richtig'); platziere(b, zieleUeb[t.id].x, zieleUeb[t.id].y); });
+  loesungGesehen = true;
   $('#u-fb').textContent = 'So sieht der fertige Brief aus. Klick auf „Neu starten“ und probier es selbst.'; $('#u-fb').className = 'feedback';
   $('#ueb-liste').innerHTML = '';
 };
 $('#u-neu').onclick = neuStart;
-$('#u-hilfe1').onclick = e => ueb.classList.toggle('zeige-guides', toggle(e.currentTarget));
-$('#u-hilfe2').onclick = e => ueb.classList.toggle('zeige-ziele', toggle(e.currentTarget));
+$('#u-hilfe1').onclick = e => { const an = toggle(e.currentTarget); ueb.classList.toggle('zeige-guides', an); if (an) hilfeGenutzt = true; };
+$('#u-hilfe2').onclick = e => { const an = toggle(e.currentTarget); ueb.classList.toggle('zeige-ziele', an); if (an) hilfeGenutzt = true; };
 $('#u-namen').onclick = e => ueb.classList.toggle('ohne-namen', !toggle(e.currentTarget));
 
 /* =====================================================================
    Allgemeines Quiz: jede Karte hat eine Aussage und Antwortknöpfe
    ===================================================================== */
+// Erst entscheiden, dann auswerten: Rückmeldung gibt es erst für alle Karten gemeinsam.
 function quiz(ziel, fragen, optionen, klassen = []) {
+  const box = $(ziel), karten = [];
   fragen.forEach(f => {
     const k = el('div', { class: 'karte' }); k.appendChild(el('p', {}, f.text));
     const reihe = el('div', { class: 'knopfreihe' }), fb = el('div', { class: 'feedback', 'aria-live': 'polite' });
     const opts = f.optionen || optionen;
-    const knoepfe = opts.map((o, i) => {
+    const eintrag = { f, fb, wahl: null, knoepfe: [] };
+    eintrag.knoepfe = opts.map((o, i) => {
       const b = el('button', { type: 'button', class: 'hell ' + (klassen[i] || ''), 'aria-pressed': 'false' }, o);
-      b.onclick = () => {
-        druecke(knoepfe, b);
-        const ok = i === f.richtig;
-        fb.textContent = (ok ? '✅ ' : '❌ ' + (f.nichtRichtig ? f.nichtRichtig + ' ' : '')) + f.erkl;
-        fb.className = 'feedback ' + (ok ? 'ok' : 'falsch');
-      };
+      b.onclick = () => { druecke(eintrag.knoepfe, b); eintrag.wahl = i; k.classList.add('entschieden'); };
       return b;
     });
-    reihe.append(...knoepfe); k.append(reihe, fb); $(ziel).appendChild(k);
+    reihe.append(...eintrag.knoepfe); k.append(reihe, fb); box.appendChild(k);
+    karten.push(eintrag);
   });
+  const leiste = el('div', { class: 'auswerten' });
+  const reihe = el('div', { class: 'knopfreihe' });
+  const los = el('button', { type: 'button' }, '✔ Auswerten'), nochmal = el('button', { type: 'button', class: 'hell', hidden: '' }, '↺ Nochmal');
+  const ergebnis = el('div', { class: 'feedback', 'aria-live': 'polite' });
+  reihe.append(los, nochmal); leiste.append(reihe, ergebnis); box.appendChild(leiste);
+  los.onclick = () => {
+    const offen = karten.filter(e => e.wahl === null).length;
+    if (offen) { ergebnis.textContent = `Noch ${offen} offen. Entscheide dich zuerst bei jeder Karte.`; ergebnis.className = 'feedback falsch'; return; }
+    let n = 0;
+    karten.forEach(({ f, fb, wahl, knoepfe }) => {
+      const ok = wahl === f.richtig; if (ok) n++;
+      fb.textContent = (ok ? '✅ ' : '❌ ' + (f.nichtRichtig ? f.nichtRichtig + ' ' : '')) + f.erkl;
+      fb.className = 'feedback ' + (ok ? 'ok' : 'falsch');
+      knoepfe.forEach(b => b.disabled = true);
+    });
+    ergebnis.textContent = n === karten.length ? `🎉 Alle ${n} richtig!` : `${n} von ${karten.length} richtig. Lies bei den roten Karten die Begründung.`;
+    ergebnis.className = 'feedback ' + (n === karten.length ? 'ok' : '');
+    los.hidden = true; nochmal.hidden = false;
+  };
+  nochmal.onclick = () => {
+    karten.forEach(e => { e.wahl = null; e.fb.textContent = ''; e.knoepfe.forEach(b => { b.disabled = false; b.setAttribute('aria-pressed', 'false'); }); });
+    $$(ziel + ' .karte').forEach(k => k.classList.remove('entschieden'));
+    ergebnis.textContent = ''; los.hidden = false; nochmal.hidden = true;
+  };
+}
+
+/* ---------- Markieren: Stellen im Text anklicken, dann auswerten ----------
+   teile: Array aus Absätzen; jeder Absatz ist ein Array aus Segmenten
+   Segment: '↵' (Zeilenumbruch), {x:'…'} (nicht anklickbar) oder {t:'…', k:Kategorie|null, e:Erklärung} */
+function markieren(ziel, teile, kats, meldung) {
+  const box = $(ziel), text = el('div', { class: 'mark-text' }), segs = [];
+  teile.forEach(absatz => {
+    const p = el('p');
+    absatz.forEach(s => {
+      if (s === '↵') return p.appendChild(el('br'));
+      if (s.x != null) { const sp = el('span', { class: s.cls || '' }); sp.innerHTML = s.x; return p.appendChild(sp); }
+      const sp = el('span', { class: 'seg', tabindex: '0', role: 'button', 'aria-pressed': 'false' });
+      sp.innerHTML = s.t;
+      const eintrag = { s, sp, stufe: 0 };
+      const weiter = () => {
+        if (text.classList.contains('ausgewertet')) return;
+        eintrag.stufe = (eintrag.stufe + 1) % (kats.length + 1);
+        sp.className = 'seg' + (eintrag.stufe ? ' m-' + kats[eintrag.stufe - 1].id : '');
+        sp.setAttribute('aria-pressed', eintrag.stufe ? 'true' : 'false');
+        sp.setAttribute('aria-label', eintrag.stufe ? kats[eintrag.stufe - 1].name + ': ' + sp.textContent : sp.textContent);
+      };
+      sp.addEventListener('click', weiter);
+      sp.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); weiter(); } });
+      segs.push(eintrag); p.appendChild(sp);
+      p.appendChild(document.createTextNode(' '));
+    });
+    text.appendChild(p);
+  });
+  const reihe = el('div', { class: 'knopfreihe' });
+  const los = el('button', { type: 'button' }, '✔ Auswerten');
+  const hilfe = el('button', { type: 'button', class: 'hell', 'aria-pressed': 'false' }, '💡 Hilfe');
+  const nochmal = el('button', { type: 'button', class: 'hell', hidden: '' }, '↺ Nochmal');
+  const hilfeText = el('div', { class: 'hilfe', hidden: '' }); hilfeText.innerHTML = meldung.hilfe;
+  const fb = el('div', { class: 'feedback', 'aria-live': 'polite' }), liste = el('ol', { class: 'mark-liste' });
+  reihe.append(los, hilfe, nochmal);
+  box.append(text, reihe, hilfeText, fb, liste);
+  hilfe.onclick = () => { hilfeText.hidden = !toggle(hilfe); };
+  los.onclick = () => {
+    text.classList.add('ausgewertet');
+    let treffer = 0, fehlalarm = 0, nr = 0;
+    const soll = segs.filter(e => e.s.k).length;
+    liste.innerHTML = '';
+    segs.forEach(e => {
+      const gesetzt = e.stufe ? kats[e.stufe - 1].id : null;
+      if (!e.s.k && !gesetzt) return;
+      let klasse, zeichen;
+      if (e.s.k && gesetzt === e.s.k) { klasse = 'e-richtig'; zeichen = '✅'; treffer++; }
+      else if (e.s.k && gesetzt) { klasse = 'e-falsch'; zeichen = '🔁'; }
+      else if (e.s.k) { klasse = 'e-uebersehen'; zeichen = '👀'; }
+      else { klasse = 'e-falsch'; zeichen = '❌'; fehlalarm++; }
+      e.sp.classList.add(klasse);
+      if (!e.s.k) e.sp.className = 'seg e-falsch';
+      nr++; e.sp.appendChild(el('sup', {}, nr));
+      const kat = e.s.k ? kats.find(k => k.id === e.s.k) : null;
+      const li = el('li');
+      const vorne = { '✅': 'Gefunden', '🔁': 'Gefunden, aber falsch eingeordnet', '👀': 'Übersehen', '❌': 'Kein Fehler' }[zeichen];
+      li.innerHTML = `${zeichen} <b>${vorne}${kat && kats.length > 1 ? ' (' + kat.name + ')' : ''}:</b> ${e.s.e}`;
+      liste.appendChild(li);
+    });
+    fb.textContent = `${treffer} von ${soll} gefunden` + (fehlalarm ? `, ${fehlalarm} falsche Verdächtigung${fehlalarm > 1 ? 'en' : ''}.` : '.') +
+      (treffer === soll && !fehlalarm ? ' 🎉 Perfekt!' : ' Die Nummern im Text gehören zur Liste unten.');
+    fb.className = 'feedback ' + (treffer === soll && !fehlalarm ? 'ok' : '');
+    los.hidden = true; nochmal.hidden = false;
+  };
+  nochmal.onclick = () => {
+    text.classList.remove('ausgewertet');
+    segs.forEach(e => { e.stufe = 0; e.sp.className = 'seg'; e.sp.setAttribute('aria-pressed', 'false'); e.sp.querySelector('sup')?.remove(); });
+    liste.innerHTML = ''; fb.textContent = ''; los.hidden = false; nochmal.hidden = true;
+  };
 }
 
 /* ---------- Station 3: Profi oder Patzer ---------- */
@@ -930,45 +1379,228 @@ quiz('#patzer', [
   { text: 'Ich blende ¶ ein und zähle die Leerzeilen nach.', richtig: 0, erkl: 'So siehst du genau, ob die Abstände stimmen.' },
   { text: 'Als Kontakt gebe ich meine E-Mail-Adresse partyqueen2011@… an.', richtig: 1, erkl: 'Für Bewerbungen eine seriöse Adresse verwenden, z. B. vorname.nachname@…' },
   { text: 'Damit alles auf eine Seite passt, nehme ich Schriftgröße 8.', richtig: 1, erkl: '11 oder 12 pt. Wenn es zu lang ist: kürzen, nicht verkleinern.' },
-  { text: 'Ich stelle in Word den Absatzabstand auf 0 pt und setze Leerzeilen.', richtig: 0, erkl: 'Dann stimmen die Abstände genau mit den Positionen aus Station 1 überein.' }
+  { text: 'Ich stelle in Word den Absatzabstand auf 0 pt und setze Leerzeilen.', richtig: 0, erkl: 'Dann stimmen die Abstände genau mit den Positionen aus Kapitel 1 überein.' }
 ], ['👍 Profi', '👎 Patzer']);
 
-/* ---------- Station 4: Anrede-Helfer & Quiz ---------- */
-function anrede() {
-  const p = $('#a-person').value, titel = $('#a-titel').value, name = $('#a-name').value.trim();
-  const hinweis = $('#a-hinweis'); hinweis.textContent = ''; hinweis.className = 'feedback';
-  const t = titel && titel !== 'nach' ? titel + ' ' : '';
-  const text = p === 'u' ? 'Sehr geehrte Damen und Herren,'
-    : (p === 'f' ? 'Sehr geehrte Frau ' : 'Sehr geehrter Herr ') + t + (name || '…') + ',';
-  if (titel === 'nach' && p !== 'u') { hinweis.textContent = 'Bachelor- und Mastergrade (BSc, BA, MSc, MA …) stehen hinter dem Namen und kommen in der Anrede nicht vor.'; hinweis.className = 'feedback ok'; }
-  if (p !== 'u' && name.includes(' ')) { hinweis.textContent = 'Nur den Nachnamen eintragen, der Vorname gehört nicht in die Anrede.'; hinweis.className = 'feedback falsch'; }
-  $('#a-ausgabe').textContent = text;
-  $('#a-titel').disabled = $('#a-name').disabled = p === 'u';
-}
-['#a-person', '#a-titel', '#a-name'].forEach(s => $(s).addEventListener('input', anrede));
-anrede();
-quiz('#anrede-quiz', [
-  { text: 'Auf der Homepage steht: „Mag. Sabine Huber, Leitung Personal“', optionen: ['Liebe Sabine,', 'Sehr geehrte Frau Mag. Huber,', 'Sehr geehrte Frau Sabine Huber,'], richtig: 1, erkl: 'Titel und Nachname, kein Vorname. „Liebe …“ ist für Freund*innen.' },
-  { text: 'Du hast keine Ansprechperson gefunden.', optionen: ['Hallo,', 'Sehr geehrte Damen und Herren,', 'Hallo liebes Team,'], richtig: 1, erkl: '„Sehr geehrte Damen und Herren,“ ist die neutrale, höfliche Anrede.' },
-  { text: 'Auf der Homepage steht: „Ing. Thomas Berger, Werkstattleitung“', optionen: ['Sehr geehrter Herr Ing. Berger,', 'Sehr geehrter Herr Berger Ing.,', 'Sehr geehrter Thomas Berger,'], richtig: 0, erkl: 'Der Titel steht vor dem Nachnamen, „Herr“ gehört dazu.' },
-  { text: 'Auf der Homepage steht: „Dr. Elif Yılmaz, Geschäftsführerin“', optionen: ['Sehr geehrte Frau Elif,', 'Sehr geehrte Frau Dr. Yılmaz,', 'Sehr geehrte Damen und Herren,'], richtig: 1, erkl: 'Wenn du die Person kennst, sprich sie mit Titel und Nachnamen direkt an. Das zeigt, dass du recherchiert hast.' }
-]);
+/* ---------- Kapitel 3: Experiment Leerzeichen oder Tabstopp ---------- */
+(() => {
+  const demo = $('#tab-demo');
+  demo.innerHTML = '<div class="td-lineal" aria-hidden="true"></div><div class="td-tab" style="left:59.52%" aria-hidden="true"><span>Tabstopp 12,5 cm</span></div>' +
+    '<div class="td-zeile lisa"><span class="wer">Lisa</span><span class="vor"></span><span class="datum">Linz, 15. Dezember 2026</span></div>' +
+    '<div class="td-zeile tom"><span class="wer">Tom</span><span class="datum">Linz, 15. Dezember 2026</span></div>';
+  const lisa = demo.querySelector('.lisa'), tom = demo.querySelector('.tom');
+  let gross = false, times = false, leer = 0;
+  const stil = () => {
+    const f = (gross ? 12 : 11) / 11 * 15 + 'px', fam = times ? '"Times New Roman",Times,serif' : 'Arial,sans-serif';
+    [lisa, tom].forEach(z => { z.style.fontSize = f; z.style.fontFamily = fam; });
+  };
+  // So viele Leerzeichen, dass Lisas Datum bei 11 pt Arial genau am Tabstopp beginnt
+  const passeAn = () => {
+    stil();
+    const vor = lisa.querySelector('.vor'), ziel = demo.clientWidth * .5952;
+    vor.textContent = ''; leer = 0;
+    while (lisa.querySelector('.datum').offsetLeft < ziel - 2 && leer < 200) { vor.textContent += ' '; leer++; }
+  };
+  const fb = $('#td-fb');
+  const erklaere = () => {
+    if (!gross && !times) { fb.textContent = ''; return; }
+    fb.innerHTML = `Lisas Datum ist verrutscht, Toms nicht. Ein Leerzeichen ist so breit, wie es die Schrift vorgibt: Ändert sich die Schrift, ändern sich alle ${leer} Leerzeichen mit. Ein <b>Tabstopp</b> ist dagegen eine feste Position auf dem Lineal. Deshalb gilt: <b>Einrücken nie mit Leerzeichen.</b>`;
+    fb.className = 'feedback';
+  };
+  $('#td-groesse').onclick = e => { gross = toggle(e.currentTarget); stil(); erklaere(); };
+  $('#td-art').onclick = e => { times = toggle(e.currentTarget); stil(); erklaere(); };
+  window.tabDemoAnpassen = () => { gross = times = false; $('#td-groesse').setAttribute('aria-pressed', 'false'); $('#td-art').setAttribute('aria-pressed', 'false'); passeAn(); erklaere(); };
+})();
 
-/* ---------- Station 5: A/B und Floskeln ---------- */
-$$('[data-ab]').forEach(b => b.addEventListener('click', () => {
-  druecke($$('[data-ab]'), b);
-  $('#ab-fb').textContent = b.dataset.ab === 'B'
-    ? '👍 Genau. B zeigt eine Situation, in der man die Stärke sehen kann. Das ist glaubwürdig und bleibt hängen.'
-    : '🤔 A klingt gut, aber das schreiben fast alle. Woran erkennt man, dass es stimmt? B liefert einen Beleg.';
-}));
+/* ---------- Kapitel 4: Anrede-Training ---------- */
+const ANREDEN = [
+  { hp: 'Mag. Sabine Huber, Leiterin Personal', soll: 'Sehr geehrte Frau Mag. Huber,', vor: 'Sabine' },
+  { hp: 'Ing. Thomas Berger, Werkstattleiter', soll: 'Sehr geehrter Herr Ing. Berger,', vor: 'Thomas' },
+  { hp: 'Elif Yılmaz, MSc, Leiterin Human Resources', soll: 'Sehr geehrte Frau Yılmaz,', vor: 'Elif' },
+  { hp: 'Auf der Homepage ist keine Ansprechperson zu finden.', soll: 'Sehr geehrte Damen und Herren,' },
+  { hp: 'Dr. Jana Novak, Geschäftsführerin', soll: 'Sehr geehrte Frau Dr. Novak,', vor: 'Jana' }
+];
+const norm = s => s.replace(/[„“"]/g, '').replace(/\s+/g, ' ').trim();
+function anredeTipp(ein, a) {
+  if (!ein) return 'Tipp zuerst deine Anrede ein.';
+  if (/^(hallo|liebe|lieber|hi|servus|grüß)/i.test(ein)) return '„Hallo“ oder „Liebe …“ ist zu persönlich für eine Bewerbung.';
+  if (!a.vor && /\b(Frau|Herr)\b/.test(ein)) return 'Du kennst niemanden mit Namen. Dann sprichst du alle an.';
+  if (!ein.endsWith(',')) return 'Am Ende der Anrede steht ein Beistrich.';
+  if (a.vor && ein.includes(a.vor)) return 'Der Vorname gehört nicht in die Anrede.';
+  if (/\b(msc|bsc|ba|ma)\b/i.test(ein)) return 'MSc, BSc, BA und MA stehen hinter dem Namen. In der Anrede kommen sie nicht vor.';
+  if (/geehrter Frau|geehrte Herr\b/.test(ein)) return 'Achte auf die Endung: „Sehr geehrte Frau …“, aber „Sehr geehrter Herr …“.';
+  const titel = a.soll.match(/Mag\.|Ing\.|Dr\./);
+  if (titel && !ein.includes(titel[0])) return `Der Titel „${titel[0]}“ gehört vor den Nachnamen.`;
+  if (!/^Sehr geehrte/.test(ein)) return 'Beginne mit „Sehr geehrte …“ oder „Sehr geehrter …“.';
+  return 'Fast! Vergleiche genau: Groß- und Kleinschreibung, Punkt nach dem Titel, Leerzeichen.';
+}
+ANREDEN.forEach((a, i) => {
+  const k = el('div', { class: 'karte' });
+  k.innerHTML = `<p>${i === ANREDEN.length - 1 ? '⭐ ' : ''}Auf der Homepage: <i>${a.hp}</i></p>`;
+  const id = 'anr' + i;
+  const feld = el('input', { type: 'text', id, 'aria-label': 'Deine Anrede für: ' + a.hp, placeholder: 'Sehr geehrte …', autocomplete: 'off', spellcheck: 'false' });
+  const reihe = el('div', { class: 'knopfreihe' });
+  const pruef = el('button', { type: 'button' }, 'Prüfen'), loes = el('button', { type: 'button', class: 'hell', disabled: '' }, 'Lösung');
+  const fb = el('div', { class: 'feedback', 'aria-live': 'polite' });
+  let versuche = 0;
+  pruef.onclick = () => {
+    const ein = norm(feld.value);
+    if (!ein) { fb.textContent = 'Tipp zuerst deine Anrede ein.'; fb.className = 'feedback falsch'; return; }
+    versuche++;
+    const ok = ein === a.soll;
+    fb.textContent = ok ? '✅ Genau so.' : '❌ ' + anredeTipp(ein, a);
+    fb.className = 'feedback ' + (ok ? 'ok' : 'falsch');
+    if (versuche >= 2) loes.disabled = false;
+  };
+  feld.addEventListener('keydown', e => { if (e.key === 'Enter') pruef.click(); });
+  loes.onclick = () => { fb.textContent = 'Lösung: ' + a.soll; fb.className = 'feedback'; };
+  reihe.append(pruef, loes);
+  k.append(feld, reihe, fb);
+  $('#anrede-training').appendChild(k);
+});
+
+/* ---------- Kapitel 4: Fehlerdetektiv ---------- */
+markieren('#detektiv', [
+  [{ x: 'Lena Muster' }, '↵', { x: 'Musterstraße 1' }, '↵', { x: '4020 Linz' }, '↵',
+    { t: 'Tel. 0664 1234567', k: null, e: '„Tel. 0664 1234567“ ist in Ordnung.' }, '↵',
+    { t: 'partyqueen2011@example.com', k: 'fehler', e: 'Unseriöse E-Mail-Adresse. Für Bewerbungen: vorname.nachname@…' }],
+  [{ x: 'Grafikstudio Beispiel GmbH' }, '↵',
+    { t: 'Frau Mag. Sabine Huber', k: null, e: '„Frau Mag. Sabine Huber“ ist richtig. In der <b>Anschrift</b> steht der Vorname, in der <b>Anrede</b> nicht.' }, '↵',
+    { x: 'Beispielgasse 5' }, '↵', { x: '4040 Linz' }],
+  [{ x: '', cls: 'einzug' }, { t: 'Linz, am 15.12.2026.', k: 'fehler', e: 'Ort, Beistrich, Datum, ohne „am“ und ohne Punkt am Ende: „Linz, 15. Dezember 2026“.' }],
+  [{ t: '<b>Betreff: Bewerbung</b>', k: 'fehler', e: 'Das Wort „Betreff“ lässt man weg, und „Bewerbung“ allein sagt nicht, wofür. Besser: „Bewerbung um ein Ferialpraktikum im Juli 2027“.' }],
+  [{ t: 'Sehr geehrte Frau Sabine Huber,', k: 'fehler', e: 'In der Anrede steht kein Vorname, aber der Titel: „Sehr geehrte Frau Mag. Huber,“.' }],
+  [{ t: 'Auf Ihrer Homepage habe ich gesehen, dass Sie Plakate und Websites für Vereine in Linz gestalten.', k: 'fehler', e: 'Nach der Anrede mit Beistrich geht es klein weiter: „auf Ihrer Homepage …“.' },
+    { t: 'Weil mich Gestaltung sehr interessiert, bewerbe ich mich um ein einmonatiges Ferialpraktikum im Juli 2027.', k: null, e: 'Dieser Satz passt: Grund und Ziel sind klar.' }],
+  [{ t: 'Zurzeit besuche ich die 5. Klasse eines Oberstufenrealgymnasiums.', k: null, e: 'Korrekt.' },
+    { t: 'Ich finde ihr Unternehmen sehr spannend.', k: 'fehler', e: 'Höflichkeitsform: „Ihr Unternehmen“ schreibt man groß. Außerdem eine Floskel: Was genau ist spannend?' },
+    { t: 'Für unser Schulfest habe ich die Plakate gestaltet und darauf geachtet, dass sie rechtzeitig fertig waren.', k: null, e: 'Ein guter Beleg, kein Fehler.' }],
+  [{ t: 'Ich würde mich riesig freuen, von Ihnen zu hören!!', k: 'fehler', e: 'Zu umgangssprachlich, und zwei Rufzeichen sind in einem Geschäftsbrief nie richtig. Besser: „Über eine Einladung zu einem persönlichen Gespräch freue ich mich sehr.“' }],
+  [{ t: 'Mit freundlichen Grüßen,', k: 'fehler', e: 'Nach der Grußformel steht kein Beistrich.' }, '↵', '↵', { x: 'Lena Muster', cls: 'sig-mark' }, '↵', { x: 'Lena Muster' }],
+  [{ t: 'Beilagen', k: null, e: '„Beilagen“ ohne Doppelpunkt ist korrekt.' }, '↵', { x: 'Lebenslauf' }, '↵', { x: 'Zeugnis der 4. Klasse' }]
+], [{ id: 'fehler', name: 'Fehler' }], { hilfe: 'Es sind <b>8 Fehler</b> versteckt: 2 im Briefkopf, 2 bei Betreff und Anrede, 2 im Brieftext, 2 am Schluss.' });
+
+/* ---------- Kapitel 5: Erst begründen, dann Auflösung ---------- */
+let abWahl = null;
+const abPruefen = () => { $('#ab-aufloesen').disabled = !(abWahl && $('#ab-grund').value.trim().length >= 10); };
+$$('[data-ab]').forEach(b => b.addEventListener('click', () => { druecke($$('[data-ab]'), b); abWahl = b.dataset.ab; abPruefen(); }));
+$('#ab-grund').addEventListener('input', abPruefen);
+$('#ab-aufloesen').onclick = () => {
+  $('#ab-fb').textContent = abWahl === 'B'
+    ? '👍 Die meisten Personalchef*innen sehen es so: B zeigt eine Situation, in der man die Stärke sehen kann. Das ist glaubwürdig und bleibt hängen. Vergleiche mit deiner Begründung.'
+    : '🤔 A klingt gut, aber das schreiben fast alle. Woran erkennt man, dass es stimmt? B liefert einen Beleg. Passt deine Begründung trotzdem? Besprich es mit deiner Sitznachbarin oder deinem Sitznachbarn.';
+  $('#ab-fb').className = 'feedback';
+};
 quiz('#floskeln', [
   { text: '„Ich bin sehr kreativ.“', richtig: 0, erkl: 'Behauptung ohne Beispiel. Kreativ wobei?' },
-  { text: '„Für unser Schulfest habe ich die Plakate und Flyer gestaltet.“', richtig: 1, erkl: 'Konkret: Man sieht, was du gemacht hast.' },
-  { text: '„Ich bin ein echter Teamplayer.“', richtig: 0, erkl: 'Schreibt fast jede Bewerbung. In welchem Team?' },
-  { text: '„Seit drei Jahren helfe ich beim Training der U10-Mannschaft in meinem Volleyballverein.“', richtig: 1, erkl: 'Zeigt Verantwortung, Ausdauer und Teamarbeit, ohne diese Wörter zu verwenden.' },
-  { text: '„Ich arbeite gerne mit Menschen.“', richtig: 0, erkl: 'Wo hast du das schon getan?' },
-  { text: '„Nachmittags passe ich regelmäßig auf meine zwei jüngeren Geschwister auf und helfe ihnen bei der Hausübung.“', richtig: 1, erkl: 'Ein Beispiel aus der Familie zählt auch: Es zeigt Verantwortung und Geduld.' }
-], ['Floskel', 'Beleg']);
+  { text: '„Ich bin kreativ, zum Beispiel zeichne ich gerne.“', richtig: 1, erkl: 'Ein Beispiel, aber vage: Was zeichnest du, wie oft, und was ist daraus entstanden?' },
+  { text: '„Für unser Schulfest habe ich drei Plakate gestaltet, zwei hängen jetzt im Stiegenhaus.“', richtig: 2, erkl: 'Konkret, mit Ergebnis: Man sieht, was du kannst.' },
+  { text: '„Ich bin ein echter Teamplayer, das sagen alle über mich.“', richtig: 0, erkl: 'Wer sind „alle“? Eine zweite Behauptung macht die erste nicht glaubwürdiger.' },
+  { text: '„Im Sommer habe ich im Gasthaus meiner Tante ausgeholfen.“', richtig: 1, erkl: 'Gute Erfahrung, aber was genau hast du gemacht, und was hast du dabei gelernt?' },
+  { text: '„Seit drei Jahren helfe ich beim Training der U10-Mannschaft in meinem Volleyballverein.“', richtig: 2, erkl: 'Zeigt Verantwortung, Ausdauer und Teamarbeit, ohne diese Wörter zu verwenden.' },
+  { text: '„Ich arbeite gerne mit Menschen, weil ich ein offener Mensch bin.“', richtig: 0, erkl: 'Eine Floskel wird mit einer zweiten Floskel begründet. Wo hast du das schon getan?' },
+  { text: '„Nachmittags passe ich regelmäßig auf meine zwei jüngeren Geschwister auf und helfe ihnen bei der Hausübung.“', richtig: 2, erkl: 'Ein Beispiel aus der Familie zählt auch: Es zeigt Verantwortung und Geduld.' }
+], ['Floskel', 'halber Beleg', 'Beleg']);
+
+/* ---------- Kapitel 5: Die Personalabteilung entscheidet ---------- */
+const BEWERBER = [
+  { name: 'Jonas', text: 'Grafik ist meine große Leidenschaft, und ich wollte schon immer in diesem Bereich arbeiten. Ich bin motiviert, kreativ und teamfähig. Außerdem bin ich zuverlässig, lerne schnell und bringe stets vollen Einsatz.' },
+  { name: 'Mira', text: 'Seit zwei Jahren trage ich jeden Samstag um sechs Uhr früh Zeitungen aus und war dabei kein einziges Mal zu spät. In meinem Fußballverein bin ich Kapitänin und sorge dafür, dass alle wissen, wann das Training stattfindet.' },
+  { name: 'Selin', text: 'Für unser Schulfest habe ich mit Canva drei Plakate gemacht. Zwei davon hängen jetzt im Stiegenhaus. Dabei habe ich gemerkt, dass mir Gestalten mehr Spaß macht, wenn es einen Zweck hat. Auf Ihrer Homepage habe ich die Plakate für den Linzer Sportverein gesehen. So etwas möchte ich lernen.' }
+];
+const KRITERIEN = ['Mit Beispiel belegt?', 'Bezug zum Grafikstudio?', 'Glaubwürdig?'];
+const EXPERTIN = { Jonas: ['✗', '~', '~', 3], Mira: ['✓', '✗', '✓', 2], Selin: ['✓', '✓', '✓', 1] };
+$('#bewerbungen').innerHTML = BEWERBER.map(b => `<blockquote><b>${b.name}</b>${b.text}</blockquote>`).join('');
+const WERTE = [['', '–'], ['✓', '✓ ja'], ['~', '~ teilweise'], ['✗', '✗ nein']];
+const auswahl = (opts, label) => `<select aria-label="${label}">${opts.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select>`;
+$('#matrix').innerHTML = '<thead><tr><th>Bewerbung</th>' + KRITERIEN.map(k => `<th>${k}</th>`).join('') + '<th>Platz</th></tr></thead><tbody>' +
+  BEWERBER.map(b => `<tr data-name="${b.name}"><td><b>${b.name}</b></td>` +
+    KRITERIEN.map(k => `<td>${auswahl(WERTE, b.name + ': ' + k)}</td>`).join('') +
+    `<td class="platz">${auswahl([['', '–'], ['1', '1'], ['2', '2'], ['3', '3']], 'Platz für ' + b.name)}</td></tr>`).join('') + '</tbody>';
+const plaetze = () => $$('#matrix td.platz select').map(s => s.value);
+$('#matrix').addEventListener('change', () => {
+  const p = plaetze();
+  $('#m-vergleich').disabled = p.includes('') || new Set(p).size !== 3;
+});
+$('#m-vergleich').onclick = () => {
+  let gleich = 0;
+  $$('#matrix tbody tr').forEach(tr => {
+    const exp = EXPERTIN[tr.dataset.name];
+    [...tr.querySelectorAll('td')].slice(1).forEach((td, i) => {
+      const sel = td.querySelector('select'), wert = i < 3 ? exp[i] : String(exp[3]);
+      if (sel.value === wert) gleich++;
+      td.querySelector('.experte')?.remove();
+      td.appendChild(el('span', { class: 'experte' }, 'Personalchefin: ' + wert));
+    });
+  });
+  $('#m-fb').innerHTML = `<div class="vergleich-text"><p><b>${gleich} von 12</b> Einschätzungen stimmen mit der Personalchefin überein.</p>
+    <ul><li><b>Platz 1: Selin.</b> Einfache Sprache, aber alles stimmt: ein Beleg, ein ehrlicher Gedanke dazu und ein konkreter Bezug zu unserer Arbeit. Sie hat sich unsere Homepage wirklich angesehen.</li>
+    <li><b>Platz 2: Mira.</b> Starke Belege für Zuverlässigkeit und Verantwortung, das ist in jedem Betrieb viel wert. Aber warum gerade Grafik? Der Bezug fehlt.</li>
+    <li><b>Platz 3: Jonas.</b> Klingt am flüssigsten, sagt aber am wenigsten. Jeder Satz könnte in jeder Bewerbung stehen. „Leidenschaft“ ohne ein einziges Beispiel glaubt man nicht.</li></ul>
+    <p>Eure Reihung ist anders? Das ist erlaubt, wenn ihr sie mit den Kriterien begründen könnt. <b>Merke: Gut klingen ist nicht dasselbe wie überzeugen.</b></p></div>`;
+};
+
+/* ---------- Kapitel 6: Lena fragt eine KI ---------- */
+markieren('#ki-text', [
+  [{ x: 'Sehr geehrte Damen und Herren,' }],
+  [{ t: 'mit großer Begeisterung bewerbe ich mich um ein Praktikum in Ihrem renommierten Unternehmen.', k: 'floskel', e: '„Große Begeisterung“ und „renommiert“ stehen in unzähligen Bewerbungen. Woran sieht man die Begeisterung?' },
+    { t: 'Wie Sie auf Ihrer Website betonen, steht bei Ihnen Innovation an erster Stelle.', k: 'erfunden', e: 'Die KI hat die Website nie gesehen. Sie behauptet etwas, das typisch klingt. Das wäre peinlich, wenn es nicht stimmt.' }],
+  [{ t: 'Zurzeit besuche ich die 5. Klasse eines BORG.', k: null, e: 'Stimmt, das hat Lena erzählt.' },
+    { t: 'Durch mein Praktikum in einer Werbeagentur konnte ich bereits erste Berufserfahrung sammeln.', k: 'erfunden', e: 'Lena hat noch nie ein Praktikum gemacht. Die KI hat es ergänzt, weil es gut zu einer Bewerbung bei einem Grafikstudio passt.' },
+    { t: 'Ich beherrsche Adobe Photoshop und Illustrator auf professionellem Niveau.', k: 'erfunden', e: 'Davon war nie die Rede. Lena hat mit Canva gearbeitet. Spätestens beim ersten Arbeitstag fliegt das auf.' },
+    { t: 'Für unser Schulfest habe ich die Plakate gestaltet.', k: null, e: 'Stimmt, und es ist der beste Satz im ganzen Brief. Er kommt von Lena, nicht von der KI.' }],
+  [{ t: 'Ich bin teamfähig, belastbar und zeichne mich durch eine schnelle Auffassungsgabe aus.', k: 'floskel', e: 'Drei Floskeln in einem Satz, ohne einen einzigen Beleg.' },
+    { t: 'Ich bin überzeugt, dass ich Ihr Team bereichern kann, und freue mich darauf, neue Erfahrungen zu sammeln.', k: 'floskel', e: 'Klingt höflich, sagt aber nichts über Lena.' }],
+  [{ t: 'Über eine Einladung zu einem persönlichen Gespräch freue ich mich sehr.', k: null, e: 'Ein üblicher, passender Schlusssatz. Er ist zwar Standard, aber an dieser Stelle erwartet und in Ordnung.' }]
+], [{ id: 'floskel', name: 'Floskel' }, { id: 'erfunden', name: 'erfunden' }],
+{ hilfe: 'Vergleiche jeden Satz mit dem Steckbrief: Steht das dort? Wenn nein: <b>erfunden</b>. Steht dort nichts Falsches, aber auch nichts Konkretes über Lena: <b>Floskel</b>. Es sind 3 Floskeln und 3 Erfindungen.' });
+
+/* ---------- Kapitel 6: Die Wort-Maschine ---------- */
+const WM = [
+  { vor: 'Ich bin sehr', nach: '.', opt: [['motiviert', .41], ['zuverlässig', .22], ['teamfähig', .17], ['kreativ', .12], ['lernbereit', .07], ['pingelig bei Schriftarten', .01]] },
+  { vor: 'In meiner Freizeit', nach: '.', opt: [['treffe ich mich gerne mit Freunden', .36], ['mache ich gerne Sport', .29], ['lese ich gerne', .19], ['höre ich gerne Musik', .15], ['gestalte ich die Plakate für unseren Volleyballverein', .01]] },
+  { vor: 'Besonders stolz bin ich auf', nach: '.', opt: [['meine guten Noten', .34], ['meine Teamfähigkeit', .27], ['meine Zuverlässigkeit', .21], ['mein Engagement', .17], ['das Plakat, das jetzt im Stiegenhaus unserer Schule hängt', .01]] },
+  { vor: 'Im Praktikum möchte ich', nach: '.', opt: [['neue Erfahrungen sammeln', .44], ['mein Wissen erweitern', .28], ['Einblicke in die Arbeitswelt gewinnen', .20], ['Teil Ihres Teams werden', .07], ['lernen, wie aus einem Entwurf ein gedrucktes Plakat wird', .01]] }
+];
+const prozent = p => (p * 100).toLocaleString('de-AT', { maximumSignificantDigits: 2 }) + ' %';
+let wmWahl = [];
+function wortmaschine() {
+  const box = $('#wortmaschine'), schritt = wmWahl.length;
+  const satz = WM.map((s, i) => {
+    if (i < schritt) { const [w, p] = s.opt[wmWahl[i]]; return `${s.vor} <span class="gewaehlt${p < .05 ? ' selten' : ''}">${w}</span>${s.nach}`; }
+    return `${s.vor} <span class="luecke${i === schritt ? ' aktuell' : ''}">${i === schritt ? '?' : '…'}</span>${s.nach}`;
+  }).join(' ');
+  let html = `<div class="wm-satz" aria-live="polite">${satz}</div>`;
+  if (schritt < WM.length) {
+    html += `<p class="small" style="margin:.7rem 0 0"><b>Schritt ${schritt + 1} von ${WM.length}:</b> Welches Wort kommt nach „${WM[schritt].vor}“? Die Balken zeigen, wie wahrscheinlich die Maschine es findet.</p>`;
+    html += '<div class="wm-optionen">' + WM[schritt].opt.map(([w, p], i) =>
+      `<button type="button" class="wm-opt" data-i="${i}"><span class="bar" style="width:${p * 100}%"></span><span>${w}</span><span class="pz">${prozent(p)}</span></button>`).join('') + '</div>';
+    html += '<div class="knopfreihe"><button type="button" id="wm-max">🤖 Wahrscheinlichstes Wort (wie die KI meistens)</button><button type="button" class="hell" id="wm-wuerfel">🎲 Würfeln</button></div>';
+  } else {
+    const p = wmWahl.reduce((a, w, i) => a * WM[i].opt[w][1], 1);
+    const max = WM.reduce((a, s) => a * s.opt[0][1], 1);
+    const lauterMax = wmWahl.every(w => w === 0), lauterSelten = wmWahl.every((w, i) => w === WM[i].opt.length - 1);
+    html += `<p class="wm-ergebnis">Wahrscheinlichkeit dieses ganzen Textes: ${wmWahl.map((w, i) => prozent(WM[i].opt[w][1])).join(' · ')} = <b>${prozent(p)}</b></p>`;
+    if (lauterMax) html += `<p>So schreibt eine KI, wenn sie immer das wahrscheinlichste Wort nimmt. Erkennst du die Bewerbung wieder? <b>Genau diese Sätze stehen in Tausenden Bewerbungen.</b> Darum klingen sie wahrscheinlich.</p>`;
+    else if (lauterSelten) html += `<p>Dieser Text ist für die Maschine rund <b>${Math.round(max / p).toLocaleString('de-AT')}-mal unwahrscheinlicher</b> als der KI-typische. Für eine Personalchefin ist genau er interessant: <b>Unwahrscheinlich heißt hier einzigartig.</b> Nur wer diese Erlebnisse hat, kann sie schreiben.</p>`;
+    else html += `<p>Vergleiche: Der Text aus lauter wahrscheinlichsten Wörtern hätte ${prozent(max)}. Probier auch einmal, <b>immer das unwahrscheinlichste</b> Wort zu wählen.</p>`;
+    html += '<div class="knopfreihe"><button type="button" class="hell" id="wm-neu">↺ Neu starten</button></div>';
+  }
+  box.innerHTML = html;
+  box.querySelectorAll('.wm-opt').forEach(b => b.onclick = () => { wmWahl.push(+b.dataset.i); wortmaschine(); box.querySelector('.wm-satz').focus?.(); });
+  const max = box.querySelector('#wm-max'), wuerfel = box.querySelector('#wm-wuerfel'), neu = box.querySelector('#wm-neu');
+  if (max) max.onclick = () => { wmWahl.push(0); wortmaschine(); };
+  if (wuerfel) wuerfel.onclick = () => {
+    let r = Math.random(), i = 0; const o = WM[wmWahl.length].opt;
+    while (i < o.length - 1 && (r -= o[i][1]) > 0) i++;
+    wmWahl.push(i); wortmaschine();
+  };
+  if (neu) neu.onclick = () => { wmWahl = []; wortmaschine(); };
+}
+wortmaschine();
+$('#wm-erkl').addEventListener('input', e => { $('#wm-vergleich').disabled = e.target.value.trim().length < 30; });
+$('#wm-vergleich').onclick = () => { $('#wm-muster').hidden = false; };
+
 
 /* ---------- Station 6: Daten-Ampel ---------- */
 quiz('#ampel', [
@@ -1005,7 +1637,33 @@ async function kopiere(text, fb) {
   try { await navigator.clipboard.writeText(text); fb.textContent = '📋 Kopiert! Jetzt im KI-Tool einfügen.'; fb.className = 'feedback ok'; }
   catch { fb.textContent = 'Kopieren hat nicht geklappt. Bitte Text markieren und mit Strg+C kopieren.'; fb.className = 'feedback falsch'; }
 }
-$('#p-kopieren').onclick = () => kopiere($('#p-ausgabe').textContent, $('#p-fb'));
+$('#p-uebernehmen').onclick = () => {
+  $('#p-eigen').value = $('#p-ausgabe').textContent;
+  $('#p-eigen').focus();
+  $('#p-check-liste').innerHTML = ''; $('#p-eigen-fb').textContent = 'Übernommen. Jetzt anpassen: Was fehlt noch, was würdest du anders sagen?'; $('#p-eigen-fb').className = 'feedback';
+};
+// Prompt-Check: sucht nach Stichworten für die Bausteine eines Coach-Prompts
+const PCHECK = [
+  ['Kontext: Wer bist du, wofür bewirbst du dich?', t => /(klasse|schüler|jahre|praktikum)/i.test(t)],
+  ['Rolle: Was soll die KI sein?', t => /(coach|rolle|du bist|tritt auf als|als (mein|meine))/i.test(t)],
+  ['Vorgehen: Die KI soll zuerst Fragen stellen.', t => /frag/i.test(t)],
+  ['Regel: Die KI soll nichts erfinden.', t => /(erfind|ausdenk|nur (das|was|informationen|angaben)[^.]*ich)/i.test(t)],
+  ['Grenze: kein fertiger Brief, nur Vorschläge oder Feedback.', t => /(kein|nicht)[^.]{0,40}(brief|bewerbung|text|schreiben)|vorschl|feedback|rückmeld/i.test(t)],
+  ['Datenschutz: keine Namen, Adressen, Telefonnummern, E-Mails.', t => t.trim() && !privat(t)]
+];
+$('#p-check').onclick = () => {
+  const t = $('#p-eigen').value, liste = $('#p-check-liste'), fb = $('#p-eigen-fb');
+  if (t.trim().length < 20) { liste.innerHTML = ''; fb.textContent = 'Schreib zuerst deinen Prompt (mindestens einen ganzen Satz).'; fb.className = 'feedback falsch'; return; }
+  let n = 0;
+  liste.innerHTML = PCHECK.map(([text, test]) => { const ok = test(t); if (ok) n++; return `<li>${ok ? '✅' : '⬜'} ${text}</li>`; }).join('');
+  fb.textContent = n === PCHECK.length ? '🎉 Alle Bausteine gefunden. Teste den Prompt jetzt im KI-Tool.' : `${n} von ${PCHECK.length} Bausteinen gefunden. Ergänze, was noch fehlt.`;
+  fb.className = 'feedback ' + (n === PCHECK.length ? 'ok' : '');
+  liste.insertAdjacentHTML('beforeend', '<li class="muted small">Der Check sucht nur nach Stichworten. Ob die KI sich wirklich daran hält, zeigt erst der Test.</li>');
+};
+$('#p-eigen-kopieren').onclick = () => {
+  if (privat($('#p-eigen').value)) { $('#p-eigen-fb').textContent = '⚠️ Dein Prompt enthält etwas, das wie eine Telefonnummer, E-Mail-Adresse oder Adresse aussieht. Bitte zuerst entfernen.'; $('#p-eigen-fb').className = 'feedback falsch'; return; }
+  kopiere($('#p-eigen').value, $('#p-eigen-fb'));
+};
 $('#f-kopieren').onclick = () => kopiere($('#feedback-prompt').textContent, $('#f-fb'));
 
 /* =====================================================================
@@ -1091,21 +1749,60 @@ function tuev() {
 }
 tuev();
 
+/* ---------- Kapitel 7: KI-Protokoll ---------- */
+for (let i = 1; i <= 3; i++) {
+  const tr = el('tr');
+  tr.innerHTML = `<td><input type="text" aria-label="Vorschlag ${i} der KI" placeholder="${i === 1 ? 'z. B. „Ich bin hochmotiviert …“' : ''}"></td>
+    <td><select aria-label="Entscheidung zu Vorschlag ${i}"><option value="">–</option><option>übernommen</option><option>geändert</option><option>abgelehnt</option></select></td>
+    <td><input type="text" aria-label="Begründung zu Vorschlag ${i}" placeholder="${i === 1 ? 'z. B. abgelehnt: Floskel, klingt nicht nach mir' : ''}"></td>`;
+  $('#protokoll tbody').appendChild(tr);
+}
+
+/* ---------- Kapitel 9: Kompetenzraster (Selbst- und Partnereinschätzung) ---------- */
+const RASTER = [
+  ['Form und Positionen', 'Teile fehlen oder sind verrutscht.', 'Alle Teile vorhanden, Anschrift im Fenster.', 'Alle Positionen und Leerzeilen exakt, mit Tabstopp und ¶ geprüft.'],
+  ['Layout', 'Mehrere Schriften oder Größen, unregelmäßige Abstände.', 'Ränder, eine Schrift in 11 bis 12 pt, einheitlich.', 'Ruhiges Gesamtbild auf einer Seite, keine Leerzeichen-Tricks.'],
+  ['Empfänger und Anrede', 'Fehler in Anschrift oder Anrede.', 'Anschrift und Anrede korrekt.', 'Zuständige Person recherchiert, Titel korrekt.'],
+  ['Bezug zum Unternehmen', 'Der Brief könnte an jede Firma gehen.', 'Nennt, was das Unternehmen macht.', 'Verbindet etwas Konkretes vom Unternehmen mit einem eigenen Erlebnis.'],
+  ['Belege statt Floskeln', 'Stärken werden nur behauptet.', 'Mindestens eine Stärke mit Beispiel belegt.', 'Jede Stärke belegt, keine Floskel.'],
+  ['Sprache', 'Viele Fehler oder umgangssprachlich.', 'Höflich, nur wenige Fehler.', 'Fehlerfrei, natürlich, klingt nach mir.'],
+  ['Umgang mit KI', 'KI-Text übernommen oder Erfundenes enthalten.', 'KI nur als Coach genutzt, alles ist wahr.', 'KI-Protokoll zeigt begründete Entscheidungen.']
+];
+const STUFEN = ['noch nicht', 'erreicht', 'übertroffen'];
+$('#kompetenzraster').innerHTML = '<thead><tr><th>Kriterium</th>' + STUFEN.map(s => `<th>${s}</th>`).join('') + '<th>Ich</th><th>Du</th></tr></thead><tbody>' +
+  RASTER.map(([krit, ...stufen], i) => `<tr data-i="${i}"><td><b>${krit}</b></td>` + stufen.map(s => `<td class="stufe">${s}</td>`).join('') +
+    ['ich', 'du'].map(wer => `<td class="wahl" role="radiogroup" aria-label="${krit}: ${wer === 'ich' ? 'meine' : 'Partner-'}Einschätzung">` +
+      STUFEN.map((s, j) => `<label title="${s}"><input type="radio" name="kr-${wer}-${i}" value="${j}">${['○', '◐', '●'][j]}</label>`).join('') + '</td>').join('') +
+    '</tr>').join('') + '</tbody>';
+$('#kr-vergleich').onclick = () => {
+  const fb = $('#kr-fb'); let fehlt = 0; const uneinig = [];
+  $$('#kompetenzraster tbody tr').forEach(tr => {
+    const i = tr.dataset.i, w = wer => $(`input[name="kr-${wer}-${i}"]:checked`)?.value;
+    tr.classList.remove('uneinig');
+    if (w('ich') == null || w('du') == null) { fehlt++; return; }
+    if (w('ich') !== w('du')) { tr.classList.add('uneinig'); uneinig.push(RASTER[i][0]); }
+  });
+  if (fehlt) { fb.textContent = `In ${fehlt} Zeile${fehlt > 1 ? 'n' : ''} fehlt noch eine Einschätzung (Ich oder Du).`; fb.className = 'feedback falsch'; return; }
+  fb.textContent = uneinig.length ? `Ihr seid euch in ${uneinig.length} Punkt${uneinig.length > 1 ? 'en' : ''} nicht einig: ${uneinig.join(', ')}. Sprecht genau darüber: Woran macht ihr eure Einschätzung fest?`
+    : 'Ihr seid euch überall einig. Prüft trotzdem: Gibt es einen Punkt, bei dem „übertroffen“ noch möglich wäre?';
+  fb.className = 'feedback ' + (uneinig.length ? '' : 'ok');
+};
+
 /* ---------- Start (Höhen erst nach dem Laden der Schriften messen) ---------- */
 /* =====================================================================
    Navigation: immer nur ein Kapitel sichtbar
    ===================================================================== */
 const KAP = $$('section.station');
 const KURZ = {
-  kuvert: 'Kuvert öffnen, Briefteile entdecken und ihre Positionen kennenlernen.',
-  ueben: 'Verrutschte Briefteile an die richtige Stelle ziehen und prüfen.',
-  layout: 'Seitenränder, Schrift, Abstände und Tabstopps wie die Profis.',
-  inhalt: 'Empfänger recherchieren, richtig anreden, Brieftext aufbauen.',
-  perspektive: 'Floskel oder Beleg? Lies Bewerbungen mit den Augen der Firma.',
-  ki: 'Wobei KI helfen darf, was du nie eingibst und dein Coach-Prompt.',
-  schreiben: 'Jetzt schreibst du dein eigenes Bewerbungsschreiben.',
-  lebenslauf: 'Musterlebenslauf, was hineingehört und dein eigener Entwurf.',
-  tuev: 'Die Checkliste vor dem Abschicken.'
+  kuvert: 'Warum steht die Anschrift genau dort? Kuvert öffnen, Briefteile entdecken.',
+  ueben: 'Verrutschte Briefteile positionieren, in drei Schwierigkeitsstufen.',
+  layout: 'Experiment Leerzeichen gegen Tabstopp und die Profi-Einstellungen.',
+  inhalt: 'Recherche, Anrede selbst formulieren, Fehlerdetektiv.',
+  perspektive: 'Floskel oder Beleg? Als Personalabteilung drei Bewerbungen reihen.',
+  ki: 'Was eine KI erfindet, warum sie das tut, und dein eigener Coach-Prompt.',
+  schreiben: 'Dein Bewerbungsschreiben, mit KI-Protokoll.',
+  lebenslauf: 'Was hineingehört, dein Entwurf und der Abgleich mit dem Brief.',
+  tuev: 'Checkliste, Kompetenzraster mit Partner-Feedback, Exit-Ticket.'
 };
 const titel = sec => sec.querySelector('.card-kopf h2').firstChild.textContent.trim();
 const farbe = sec => sec.style.getPropertyValue('--f');
@@ -1133,7 +1830,7 @@ const gebaut = {};
 function zeige() {
   const id = decodeURIComponent(location.hash.slice(1));
   const sec = KAP.find(s => s.id === id);
-  $('.hero').hidden = $('#kacheln').hidden = !!sec;
+  $('.hero').hidden = $('#kacheln').hidden = $('#organizer').hidden = !!sec;
   KAP.forEach(s => s.hidden = s !== sec);
   $$('.topbar nav a').forEach(a => a.getAttribute('href') === '#' + id && sec ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   const aktiv = $('.topbar nav a[aria-current]');
@@ -1145,6 +1842,7 @@ function zeige() {
   requestAnimationFrame(() => {
     if (sec.id === 'kuvert' && !gebaut.kuvert) { baueStation1(); gebaut.kuvert = true; }
     if (sec.id === 'ueben' && !gebaut.ueben) { baueStation2(); gebaut.ueben = true; }
+    if (sec.id === 'layout' && !gebaut.layout) { window.tabDemoAnpassen(); gebaut.layout = true; }
   });
   const h = sec.querySelector('h2'); h.tabIndex = -1; h.focus({ preventScroll: true });
 }
