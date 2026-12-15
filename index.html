@@ -122,7 +122,16 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus
 #ueb-liste li{margin:.3rem 0}
 
 /* ---------- Karten / Quiz ---------- */
-.karten{display:grid;gap:12px}
+.karten{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));align-items:start}
+.karten>.auswerten,.karten>.karte.breit{grid-column:1/-1}
+.karte{padding:9px 12px!important}
+.karte p{margin:0 0 .4rem!important}
+.karte .knopfreihe{gap:6px}
+.tipps-paar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin:14px 0}
+.tipps-paar>.hilfe,.tipps-paar>.profi{margin:0}
+.auswerten .feedback:empty{display:none}
+.auswerten .knopfreihe{margin:0}
+.aufgabe .karten{margin-top:6px}
 .karte{border:2px solid var(--tinte);border-radius:14px;padding:12px 14px;background:#fff;box-shadow:3px 3px 0 var(--f,var(--tinte))}
 .karte p{margin:0 0 .5rem;font-weight:600}
 .karte .knopfreihe{margin:0}
@@ -865,6 +874,11 @@ const druecke = (gruppe, aktiv) => gruppe.forEach(b => b.setAttribute('aria-pres
 const toggle = b => { const an = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', an); return an; };
 const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+/* ---------- Hilfe und Profi-Aufgabe nebeneinander ---------- */
+$$('.hilfe + .profi').forEach(profi => {
+  const hilfe = profi.previousElementSibling, paar = el('div', { class: 'tipps-paar' });
+  hilfe.before(paar); paar.append(hilfe, profi);
+});
 /* ---------- Lernziele und Aufgabenköpfe (COOL-Prinzip) ---------- */
 $$('.lernziele').forEach(box => {
   const ziele = JSON.parse(box.dataset.lz);
@@ -1137,7 +1151,7 @@ quiz('#k-check', [
   { text: 'Anrede', richtig: 1, erkl: 'Relativ: zwei Leerzeilen nach dem Betreff.' },
   { text: 'Grußformel', richtig: 1, erkl: 'Relativ: eine Leerzeile nach dem Brieftext. Wird der Text länger, rutscht sie mit.' },
   { text: 'Beilagen', richtig: 1, erkl: 'Relativ: ein bis zwei Leerzeilen nach dem getippten Namen.' }
-], ['📏 feste Position', '¶ ergibt sich durch Leerzeilen']);
+], ['📏 fest', '¶ durch Leerzeilen']);
 quiz('#k-transfer', [
   { text: 'Dein Brieftext wird um drei Zeilen länger. Was passiert?', optionen: ['Alle Teile rutschen nach unten.', 'Nur Grußformel, Unterschrift und Beilagen rutschen nach unten.', 'Nichts, der Text wird automatisch kleiner.'], richtig: 1,
     erkl: 'Alles bis zum Betreff hat eine feste Position. Was nach dem Text kommt, hängt über Leerzeilen am Text und rutscht mit.' },
@@ -1263,9 +1277,9 @@ $('#u-namen').onclick = e => ueb.classList.toggle('ohne-namen', !toggle(e.curren
 function quiz(ziel, fragen, optionen, klassen = []) {
   const box = $(ziel), karten = [];
   fragen.forEach(f => {
-    const k = el('div', { class: 'karte' }); k.appendChild(el('p', {}, f.text));
-    const reihe = el('div', { class: 'knopfreihe' }), fb = el('div', { class: 'feedback', 'aria-live': 'polite' });
     const opts = f.optionen || optionen;
+    const k = el('div', { class: 'karte' + (opts.some(o => o.length > 35) ? ' breit' : '') }); k.appendChild(el('p', {}, f.text));
+    const reihe = el('div', { class: 'knopfreihe' }), fb = el('div', { class: 'feedback', 'aria-live': 'polite' });
     const eintrag = { f, fb, wahl: null, knoepfe: [] };
     eintrag.knoepfe = opts.map((o, i) => {
       const b = el('button', { type: 'button', class: 'hell ' + (klassen[i] || ''), 'aria-pressed': 'false' }, o);
@@ -1612,7 +1626,7 @@ quiz('#ampel', [
   { text: 'Meine Zeugnisnoten', richtig: 1, nichtRichtig: 'Eher 🟡.', erkl: 'Lieber allgemein: „In Biologie bin ich gut“ statt einer Liste aller Noten.' },
   { text: 'Name meiner Schule und Klasse', richtig: 1, nichtRichtig: 'Eher 🟡.', erkl: 'Verallgemeinern reicht: „5. Klasse eines Oberstufenrealgymnasiums“.' },
   { text: 'Eine Krankheit oder Allergie', richtig: 2, nichtRichtig: 'Eher 🔴.', erkl: 'Gesundheitsdaten sind besonders schützenswert. Sie gehören weder in die KI noch in die Bewerbung.' }
-], ['🟢 eingeben', '🟡 verallgemeinern', '🔴 nicht eingeben'], ['gruen', 'gelb', 'rot']);
+], ['🟢 ja', '🟡 nur allgemein', '🔴 nein'], ['gruen', 'gelb', 'rot']);
 
 /* ---------- Station 6: Prompt-Baukasten ---------- */
 const privat = t => /@|\+?\d[\d\s/-]{5,}|\b\d{4}\s+[A-ZÄÖÜ]|(straße|strasse|gasse|weg|platz)\s*\d/i.test(t);
@@ -1712,7 +1726,7 @@ quiz('#ll-quiz', [
   { text: 'Deine Noten aus dem letzten Zeugnis', richtig: 2, nichtRichtig: 'Lieber weglassen.', erkl: 'Das Zeugnis liegt als Beilage bei. Im Lebenslauf stehen keine Noten.' },
   { text: 'Die Berufe deiner Eltern', richtig: 2, nichtRichtig: 'Lieber weglassen.', erkl: 'Früher üblich, heute nicht mehr. Es geht um dich.' },
   { text: 'Eine Krankheit oder Allergie', richtig: 2, nichtRichtig: 'Lieber weglassen.', erkl: 'Gesundheitsdaten sind privat und gehören nicht in eine Bewerbung.' }
-], ['✅ hinein', '➖ freiwillig', '❌ weglassen'], ['gruen', 'gelb', 'rot']);
+], ['✅ ja', '➖ freiwillig', '❌ nein'], ['gruen', 'gelb', 'rot']);
 [
   'Höchstens eine Seite, übersichtlich in zwei Spalten.',
   'In jedem Abschnitt steht das Neueste oben.',
