@@ -259,7 +259,10 @@ input[type=text],select,textarea{font:inherit;width:100%;padding:.5rem .7rem;bor
 .ll-blatt .ll-sig{font-family:"Segoe Script","Brush Script MT","Lucida Handwriting",cursive;color:#1d3f8f;font-size:20px;margin:6px 0 0}
 #erkl.animiert-anschrift .block[data-id="empfaenger"]{transition:top .6s ease}
 .mark-text .einzug{display:inline-block;width:60.6%} /* Tabstopp bei 10 cm von 16,5 cm Textbreite */
-#detektiv .mark-text>p:first-child{margin-bottom:3.2em} /* Abstand Absender – Empfänger: Anschrift beginnt bei 5,5 cm */
+#detektiv .mark-text>p:first-child{margin-bottom:3.2em}
+/* Fehlerdetektiv als maßstabgetreues Blatt: Rand links 2,5 cm, rechts 2 cm von 21 cm → Datum genau bei 12,5 cm */
+#detektiv{max-width:720px;container-type:inline-size}
+#detektiv .mark-text{max-width:none;padding-left:calc(100cqw * 2.5 / 21);padding-right:calc(100cqw * 2 / 21)} /* Abstand Absender – Empfänger: Anschrift beginnt bei 5,5 cm */
 /* ---------- Überblick (Advance Organizer) ---------- */
 .organizer{margin:0 0 34px}
 .kernfrage{text-align:center;margin:0 auto 22px;max-width:780px}
@@ -2254,7 +2257,7 @@ markieren('#detektiv', [
   [{ x: 'Grafikstudio Beispiel GmbH' }, '↵',
     { t: 'Frau Mag. Sabine Huber', k: null, e: '„Frau Mag. Sabine Huber“ ist richtig. In der <b>Anschrift</b> steht der Vorname, in der <b>Anrede</b> nicht.' }, '↵',
     { x: 'Beispielgasse 5' }, '↵', { x: '4040 Linz' }],
-  [{ x: '', cls: 'einzug' }, { t: 'Linz, am 15.12.2026.', k: 'fehler', e: 'Ort, Beistrich, Datum, ohne „am“ und ohne Punkt am Ende: „Linz, 15. Dezember 2026“.' }],
+  [{ x: '', cls: 'einzug' }, { t: 'Linz, am 15.12.2026', k: 'fehler', e: 'Ort, Beistrich, Datum, ohne „am“. Den Monat ausschreiben: „Linz, 15. Dezember 2026“. Nach dem Datum steht kein Punkt.' }],
   [{ t: '<b>Betreff: Bewerbung</b>', k: 'fehler', e: 'Das Wort „Betreff“ lässt man weg, und „Bewerbung“ allein sagt nicht, wofür. Besser: „Bewerbung um ein Ferialpraktikum im Juli 2027“.' }],
   [{ t: 'Sehr geehrte Frau Sabine Huber,', k: 'fehler', e: 'In der Anrede steht kein Vorname, aber der Titel: „Sehr geehrte Frau Mag. Huber,“.' }],
   [{ t: 'Auf Ihrer Homepage habe ich gesehen, dass Sie Plakate und Websites für Vereine in Linz gestalten.', k: 'fehler', e: 'Nach der Anrede mit Beistrich geht es klein weiter: „auf Ihrer Homepage …“. Nur nach einem Rufzeichen ginge es groß weiter.' },
@@ -2264,8 +2267,8 @@ markieren('#detektiv', [
     { t: 'Für unser Schulfest habe ich die Plakate gestaltet und darauf geachtet, dass sie rechtzeitig fertig waren.', k: null, e: 'Ein guter Beleg, kein Fehler.' }],
   [{ t: 'Ich würde mich riesig freuen, von Ihnen zu hören!!', k: 'fehler', e: 'Zu umgangssprachlich, und zwei Rufzeichen sind in einem Geschäftsbrief nie richtig. Besser: „Über eine Einladung zu einem persönlichen Gespräch freue ich mich sehr.“' }],
   [{ t: 'Mit freundlichen Grüßen,', k: 'fehler', e: 'Nach der Grußformel steht kein Beistrich.' }, '↵', '↵', { x: 'Lena Muster', cls: 'sig-mark' }, '↵', { x: 'Lena Muster' }],
-  [{ t: 'Beilagen', k: 'fehler', e: 'Richtig ist „<u>Beilagen:</u>“: mit Doppelpunkt und unterstrichen. Darunter jede Beilage in einer eigenen Zeile (Lebenslauf, Zeugnis).' }, '↵', { x: 'Lebenslauf' }, '↵', { x: 'Zeugnis' }]
-], [{ id: 'fehler', name: 'Fehler' }], { hilfe: 'Es sind <b>9 Fehler</b> versteckt: 2 im Briefkopf, 2 bei Betreff und Anrede, 2 im Brieftext, 3 am Schluss.' });
+  [{ t: '<u>Beilagen:</u>', k: null, e: 'Richtig: „Beilagen:“ mit Doppelpunkt und unterstrichen, darunter jede Beilage in einer eigenen Zeile.' }, '↵', { x: 'Lebenslauf' }, '↵', { x: 'Zeugnis' }]
+], [{ id: 'fehler', name: 'Fehler' }], { hilfe: 'Es sind <b>8 Fehler</b> versteckt: 2 im Briefkopf, 2 bei Betreff und Anrede, 2 im Brieftext, 2 am Schluss.' });
 
 /* ---------- Kapitel 5: Erst begründen, dann Auflösung ---------- */
 let abWahl = null;
