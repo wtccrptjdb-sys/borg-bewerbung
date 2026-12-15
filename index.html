@@ -282,6 +282,8 @@ input[type=text],select,textarea{font:inherit;width:100%;padding:.5rem .7rem;bor
 .niveau{letter-spacing:.05em;color:#8a5a00}
 .ablauf{padding-left:1.3rem}
 .ablauf li{margin:.25rem 0}
+details.word-pos summary{font-weight:800;cursor:pointer;font-size:1.02rem}
+details.word-pos[open] summary{margin-bottom:.6rem}
 .hilfe-details{margin:14px 0;border:var(--rand);border-radius:14px;background:var(--warn-soft);padding:8px 14px}
 .hilfe-details summary{font-weight:800;cursor:pointer}
 .hilfe-details[open] summary{margin-bottom:.4rem}
@@ -458,6 +460,27 @@ input[type=text],select,textarea{font:inherit;width:100%;padding:.5rem .7rem;bor
 .raster-saeulen .tipp:nth-child(6){--c:var(--petrol);--h:72%;--d:.4s;--v:-2s}
 @keyframes saeule-auf{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.raster-saeulen .tipp,.raster-saeulen .tipp::after{animation:none}}
+/* Was aufs Deckblatt gehört: Schema mit nummerierten Zonen */
+.db-aufbau{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:24px;align-items:center;margin:.6rem 0 1rem}
+@media (max-width:700px){.db-aufbau{grid-template-columns:1fr}.db-schema-w{max-width:250px;margin:0 auto}}
+.db-aufbau .t1,.db-schema .z1{--c:var(--gelb)}.db-aufbau .t2,.db-schema .z2{--c:var(--petrol)}.db-aufbau .t3,.db-schema .z3{--c:var(--lila)}
+.db-aufbau .t4,.db-schema .z4{--c:var(--blau)}.db-aufbau .t5,.db-schema .z5{--c:var(--lachs)}
+.db-schema-w{container-type:inline-size;width:100%}
+.db-schema{aspect-ratio:210/297;background:#fff;border:2px solid var(--tinte);box-shadow:5px 5px 0 rgba(21,21,21,.85);display:flex;flex-direction:column;gap:2.5cqw;padding:6cqw 8cqw}
+.db-schema .z{position:relative;background:color-mix(in srgb,var(--c) 28%,#fff);border:2px dashed var(--c);border-radius:3cqw;padding:3cqw 4cqw;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1cqw;font-size:5cqw;line-height:1.2}
+.db-schema .z>span{position:absolute;left:-5cqw;top:-4cqw;width:10cqw;height:10cqw;border-radius:50%;background:var(--c);border:2px solid var(--tinte);display:grid;place-items:center;font:800 5.5cqw/1 var(--font)}
+.db-schema .z b{font-size:9cqw}
+.db-schema .z4 b{font-size:7cqw}
+.db-schema .z small{font-size:4.6cqw;color:#444}
+.db-schema .logo{font:700 4.4cqw/1 Arial,sans-serif;font-style:normal;border:1.5px dashed #666;padding:1.2cqw 3cqw;letter-spacing:.1em}
+.db-schema .z2{flex-direction:row;justify-content:center;gap:2cqw}
+.db-schema .z2 em{font-style:normal;font-size:4.4cqw;background:#fff;border:1.5px solid #777;padding:1cqw 2cqw}
+.db-schema .z3{flex:1;justify-content:center}
+.db-schema .foto{font-style:normal;width:26cqw;aspect-ratio:3/4;background:#f1f1f1;border:1.5px solid #999;display:grid;place-items:center;font-size:4.4cqw;color:#777}
+.db-teile{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:teil}
+.db-teile li{counter-increment:teil;position:relative;background:color-mix(in srgb,var(--c) 20%,#fff);border:var(--rand);border-radius:14px;box-shadow:var(--schatten-klein);padding:9px 14px 9px 52px}
+.db-teile li::before{content:counter(teil);position:absolute;left:12px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:var(--c);border:2px solid var(--tinte);display:grid;place-items:center;font-weight:800}
+.db-teile li>b:first-child{display:block}
 @media print{.knopfreihe{display:none}.station{break-inside:avoid}}
 </style>
 </head>
@@ -626,8 +649,8 @@ input[type=text],select,textarea{font:inherit;width:100%;padding:.5rem .7rem;bor
     </div>
   </div>
 
-  <div class="tipp word-pos">
-    <h4>📏 So siehst du in Word, wo eine Zeile steht</h4>
+  <details class="tipp word-pos">
+    <summary>📏 So siehst du in Word, wo eine Zeile steht</summary>
     <div class="word-pos-raster">
       <ol>
         <li>Klick mit der <b>rechten Maustaste</b> auf die <b>Statusleiste</b> ganz unten im Word-Fenster.</li>
@@ -640,8 +663,8 @@ input[type=text],select,textarea{font:inherit;width:100%;padding:.5rem .7rem;bor
         <figure><img src="assets/img/word-statusleiste-position.webp" width="577" height="118" loading="lazy" alt="Word-Statusleiste mit der Angabe „Position: 2,5 cm“."><figcaption>Die Statusleiste zeigt jetzt die Position.</figcaption></figure>
       </div>
     </div>
-    <p>Die dunkle Leiste über dem Blatt in dieser Übung funktioniert genauso. So kannst du in Word kontrollieren: Beginnt die Anschrift bei 5,5 cm? Steht der Betreff bei ca. 11 cm?</p>
-  </div>
+    <p>Die Statusleiste unter dem Blatt in dieser Übung funktioniert genauso. So kannst du in Word kontrollieren: Beginnt die Anschrift bei 5,5 cm? Steht der Betreff bei ca. 11 cm?</p>
+  </details>
 
   <div class="aufgabe" data-pw="P" data-n="2" data-s="2" data-phase="Sicherung" data-t="Lernen durch Lehren">
     <p><b>Person A</b> dreht sich vom Bildschirm weg und erklärt, wie man vom Betreff bis zu den Beilagen kommt (wie viele Leerzeilen wo?). <b>Person B</b> kontrolliert mit der Positionsanzeige in der Statusleiste und unterbricht erst am Ende. Dann tauscht ihr: B erklärt den Briefkopf (Absender, Anschrift, Datum) mit allen Maßen.</p>
@@ -1020,7 +1043,7 @@ Schreib den Text bitte NICHT neu. Gib mir stattdessen:
   </div>
 
   <h3>So gestaltest du ihn</h3>
-  <div class="raster">
+  <div class="raster raster-saeulen">
     <div class="tipp"><h4>📊 Zwei Spalten</h4>Links Zeitraum oder Bezeichnung (ca. 4–5 cm breit), rechts die Angaben.<br><i>Word: Einfügen → Tabelle, 2 Spalten, dann Rahmenlinien: Kein Rahmen</i></div>
     <div class="tipp"><h4>⬆️ Neuestes zuerst</h4>In jedem Abschnitt steht das Aktuellste oben (umgekehrt chronologisch).</div>
     <div class="tipp"><h4>📅 Einheitliche Daten</h4>Immer gleich schreiben, z. B. <b>09/2026</b> oder „seit 09/2026“.</div>
@@ -1056,12 +1079,21 @@ Schreib den Text bitte NICHT neu. Gib mir stattdessen:
   <p class="frage">Woran erkennst du ein Unternehmen, wenn du sein Logo zuhältst?</p>
 
   <h3>Was aufs Deckblatt gehört</h3>
-  <div class="raster">
-    <div class="tipp"><h4>🏷️ Worum geht es?</h4>„Bewerbung“, darunter „um ein Ferialpraktikum bei …“, das <b>Logo</b> des Unternehmens.</div>
-    <div class="tipp"><h4>📅 Die Eckdaten</h4><b>Zeitraum</b> (z. B. Juli 2027), gewünschter <b>Bereich</b>, eine <b>Referenznummer</b>, falls die Ausschreibung eine hat.</div>
-    <div class="tipp"><h4>📷 Foto (freiwillig)</h4>Professionelles Bewerbungsfoto, ca. <b>4,5 × 6 cm</b>, kein Selfie, ruhiger Hintergrund.</div>
-    <div class="tipp"><h4>👤 Du</h4>Vor- und Nachname (groß), Adresse, Telefonnummer, seriöse E-Mail-Adresse.</div>
-    <div class="tipp"><h4>📎 Anlagen</h4>Was in der Mappe folgt: Bewerbungsschreiben · Lebenslauf · Zeugnis.</div>
+  <div class="db-aufbau">
+    <div class="db-schema-w"><div class="db-schema" aria-hidden="true">
+      <div class="z z1"><span>1</span><i class="logo">LOGO</i><b>Bewerbung</b><small>um ein Ferialpraktikum bei …</small></div>
+      <div class="z z2"><span>2</span><em>Zeitraum</em><em>Bereich</em><em>Ref.-Nr.</em></div>
+      <div class="z z3"><span>3</span><i class="foto">Foto</i></div>
+      <div class="z z4"><span>4</span><b>Vorname Nachname</b><small>Adresse · Telefon · E-Mail</small></div>
+      <div class="z z5"><span>5</span><small>Anlagen: …</small></div>
+    </div></div>
+    <ol class="db-teile">
+      <li class="t1"><b>🏷️ Worum geht es?</b>„Bewerbung“, darunter „um ein Ferialpraktikum bei …“ und das <b>Logo</b> des Unternehmens.</li>
+      <li class="t2"><b>📅 Die Eckdaten</b><b class="nb">Zeitraum</b> (z. B. Juli 2027), gewünschter <b class="nb">Bereich</b>, <b class="nb">Referenznummer</b>, falls die Ausschreibung eine hat.</li>
+      <li class="t3"><b>📷 Foto (freiwillig)</b>Professionelles Bewerbungsfoto, ca. <b class="nb">4,5 × 6 cm</b>, kein Selfie, ruhiger Hintergrund.</li>
+      <li class="t4"><b>👤 Du</b>Vor- und Nachname (groß), Adresse, Telefonnummer, seriöse E-Mail-Adresse.</li>
+      <li class="t5"><b>📎 Anlagen</b>Was in der Mappe folgt: Bewerbungsschreiben · Lebenslauf · Zeugnis.</li>
+    </ol>
   </div>
   <div class="warnung"><b>Achtung Foto:</b> Ist dein Foto am Deckblatt, kommt es <b>nicht noch einmal</b> in den Lebenslauf. Jede Information steht in der Mappe nur einmal.</div>
 
