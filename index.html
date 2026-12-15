@@ -479,6 +479,22 @@ details.word-pos[open] summary{margin-bottom:.6rem}
 .fr-weg{background:#fff;border:2px solid var(--tinte);border-radius:12px;padding:8px 12px;display:flex;flex-direction:column;gap:.2rem}
 .fr-weg>b{font-size:1.02rem;border-bottom:3px solid var(--c);padding-bottom:.2rem;margin-bottom:.15rem}
 .fr-mit{--c:var(--orange)}.fr-ohne{--c:var(--blau)}
+/* Kapitel 7: vom PDF zum Brief */
+.pdf-karten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:.6rem 0}
+@media (max-width:700px){.pdf-karten{grid-template-columns:1fr}}
+.pdf-karte{display:flex;align-items:center;gap:12px;background:#fff;border:var(--rand);border-radius:14px;box-shadow:var(--schatten-klein);padding:10px 14px;cursor:pointer}
+.pdf-karte input{width:20px;height:20px;flex:none}
+.pdf-karte:has(input:checked){background:color-mix(in srgb,var(--gruen) 18%,#fff)}
+.pdf-symbol{flex:none;width:38px;height:46px;border:2px solid var(--tinte);border-radius:4px 12px 4px 4px;background:var(--rot);color:#fff;font:800 .75rem/46px var(--font);text-align:center}
+.pdf-karte small{display:block;color:var(--grau);margin-top:.15rem}
+.pdf-weg{display:grid;gap:8px;margin:.5rem 0 1rem}
+.pw-zeile{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1.4fr);border:var(--rand);border-radius:14px;overflow:hidden;background:#fff;box-shadow:var(--schatten-klein)}
+.pw-zeile>div{padding:9px 12px}
+.pw-teil{background:color-mix(in srgb,var(--c) 35%,#fff);border-right:2px solid var(--tinte)}
+.pw-teil small{display:block;color:#444}
+.pw-quelle{background:color-mix(in srgb,var(--c) 12%,#fff);border-right:2px dashed color-mix(in srgb,var(--c) 70%,#000)}
+.pw-satz u{text-decoration-color:var(--c);text-decoration-thickness:2px;text-underline-offset:3px}
+@media (max-width:800px){.pw-zeile{grid-template-columns:1fr}.pw-teil,.pw-quelle{border-right:none;border-bottom:2px solid var(--tinte)}}
 /* Was aufs Deckblatt gehört: Schema mit nummerierten Zonen */
 .db-aufbau{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:24px;align-items:center;margin:.6rem 0 1rem}
 @media (max-width:700px){.db-aufbau{grid-template-columns:1fr}.db-schema-w{max-width:250px;margin:0 auto}}
@@ -1033,12 +1049,65 @@ details.word-pos[open] summary{margin-bottom:.6rem}
   <div class="lernziele" data-lz='[["Erschaffen","ein vollständiges Bewerbungsschreiben für ein recherchiertes Unternehmen verfassen."],["Bewerten","begründet entscheiden, welche KI-Vorschläge du übernimmst, änderst oder ablehnst."]]'></div>
   <p>Schreib dein Bewerbungsschreiben in Word für das Unternehmen aus deinem <b>Recherche-Steckbrief</b> (Kapitel 4). Schau dir vorher das <a href="#tuev">Kompetenzraster</a> an: Danach wird beurteilt.</p>
 
+  <div class="aufgabe" data-pw="P" data-n="3" data-s="1" data-phase="Vorbereitung" data-t="Deine PDFs: Du hast schon fast alles">
+    <p>Den Inhalt für deinen Brief hast du schon erarbeitet. Öffne deine zwei PDFs aus dem Ordner <b>Downloads</b> und leg sie neben das Word-Fenster.</p>
+    <div class="pdf-karten">
+      <label class="pdf-karte"><input type="checkbox"> <span class="pdf-symbol" aria-hidden="true">PDF</span><span><b>Steckbrief_<i>Name</i>.pdf</b><small>aus Kapitel 4: Anschrift, Anrede, Betreff, was dich am Unternehmen anspricht</small></span></label>
+      <label class="pdf-karte"><input type="checkbox"> <span class="pdf-symbol" aria-hidden="true">PDF</span><span><b>Belege_<i>Name</i>.pdf</b><small>aus Kapitel 5: drei Belege und dein Absatz für den Hauptteil</small></span></label>
+    </div>
+    <div class="hilfe">Ein PDF fehlt? Geh zurück zu <a href="#inhalt">Kapitel 4</a> oder <a href="#perspektive">Kapitel 5</a>, füll die Felder aus und speichere es neu.</div>
+
+    <h4>Vom PDF zum Brief: Was kommt wohin?</h4>
+    <div class="pdf-weg">
+      <div class="pw-zeile" style="--c:var(--gelb)">
+        <div class="pw-teil"><b>Empfänger, Anrede</b></div>
+        <div class="pw-quelle">📄 Steckbrief → <i>Für den Brief</i>: Anschrift, Anrede</div>
+        <div class="pw-satz">Übernimm beides <b>genau so</b>. Kontrolliere Titel und Schreibweise des Namens.</div>
+      </div>
+      <div class="pw-zeile" style="--c:var(--braun)">
+        <div class="pw-teil"><b>Betreff</b></div>
+        <div class="pw-quelle">📄 Steckbrief → <i>Wofür bewerbe ich mich?</i></div>
+        <div class="pw-satz">„Bewerbung um ein Ferialpraktikum im <u>Juli 2027</u> im Bereich <u>…</u>“</div>
+      </div>
+      <div class="pw-zeile" style="--c:var(--lila)">
+        <div class="pw-teil"><b>Einleitung</b><small>Warum gerade ihr?</small></div>
+        <div class="pw-quelle">📄 Steckbrief → <i>Das hat mich angesprochen</i> und <i>Das hat mit mir zu tun</i></div>
+        <div class="pw-satz">„Auf Ihrer Homepage habe ich gelesen, dass Sie <u>…</u>. Das hat mich angesprochen, weil ich <u>…</u>.“<br>„Seit <u>…</u> interessiere ich mich für <u>…</u>. Deshalb bewerbe ich mich bei Ihnen um …“</div>
+      </div>
+      <div class="pw-zeile" style="--c:var(--blau)">
+        <div class="pw-teil"><b>Hauptteil</b><small>Was kann ich?</small></div>
+        <div class="pw-quelle">📄 Belege → <i>Mein Absatz für den Hauptteil</i>, dazu <i>Mein Beleg als Satz</i> und <i>Das passt zum Unternehmen, weil …</i></div>
+        <div class="pw-satz">„Zurzeit besuche ich die 5. Klasse <u>…</u>.“<br>„Bei <u>…</u> habe ich <u>…</u>. Dabei <u>…</u>.“<br>„Das möchte ich bei Ihnen im Bereich <u>…</u> einbringen.“</div>
+      </div>
+      <div class="pw-zeile" style="--c:var(--petrol)">
+        <div class="pw-teil"><b>Schluss</b></div>
+        <div class="pw-quelle">📄 Steckbrief → Zeitraum aus dem Betreff</div>
+        <div class="pw-satz">„Im <u>Juli 2027</u> habe ich vier Wochen Zeit.“<br>„Über eine Einladung zu einem persönlichen Gespräch freue ich mich.“</div>
+      </div>
+      <div class="pw-zeile" style="--c:var(--lachs)">
+        <div class="pw-teil"><b>Beilagen</b></div>
+        <div class="pw-quelle">📁 deine Mappe</div>
+        <div class="pw-satz"><u>Beilagen:</u> Lebenslauf, Zeugnis, jeweils in einer eigenen Zeile</div>
+      </div>
+    </div>
+
+    <div class="tipp"><h4>✍️ So wird aus Notizen ein Text</h4>
+      <ul>
+        <li><b>Nicht abschreiben, umformulieren:</b> Im PDF stehen Stichworte. Mach daraus ganze Sätze, die nach dir klingen.</li>
+        <li><b>Nicht jeder Satz beginnt mit „Ich“:</b> Starte auch mit „Bei …“, „Seit …“, „Deshalb …“, „Dabei …“ oder „Besonders …“.</li>
+        <li><b>Ein Gedanke, ein Absatz:</b> Einleitung, Hauptteil und Schluss bekommen je einen eigenen Absatz.</li>
+        <li><b>Sicher statt vorsichtig:</b> „Ich freue mich“ statt „Ich würde mich freuen“.</li>
+        <li><b>Beleg statt Floskel:</b> Wenn ein Satz nur „Ich bin …“ sagt, such im Belege-PDF das passende Beispiel dazu.</li>
+      </ul>
+    </div>
+  </div>
+
   <div class="aufgabe" data-pw="P" data-n="3" data-s="1" data-phase="Anwendung" data-t="Schritt für Schritt">
     <ol>
       <li><b>Layout:</b> deine Vorlage aus Kapitel 3 (Ränder, Schrift, Absatzabstand 0 pt, ¶ einblenden).</li>
       <li><b>Briefkopf:</b> Absender, Empfänger, Ort und Datum, Betreff an die richtigen Positionen (Kapitel 1 und 2).</li>
       <li><b>Anrede:</b> nach den Regeln aus Kapitel 4.</li>
-      <li><b>Notizen zuerst, ohne KI:</b> Warum dieses Unternehmen? Was kann ich? Welcher Beleg zeigt das? (Kapitel 5)</li>
+      <li><b>Text aus deinen PDFs, ohne KI:</b> Einleitung aus dem Steckbrief, Hauptteil aus deinen Belegen, Schluss (siehe oben).</li>
       <li><b>Mit dem KI-Coach arbeiten:</b> dein Prompt aus Kapitel 6. Fragen ehrlich beantworten, selbst schreiben.</li>
       <li><b>Feedback holen:</b> Entwurf <i>ohne Namen und Adressen</i> mit dem Feedback-Prompt prüfen lassen.</li>
       <li><b>KI-Protokoll</b> ausfüllen (unten).</li>
