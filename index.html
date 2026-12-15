@@ -1051,11 +1051,10 @@ Schreib den Text bitte NICHT neu. Gib mir stattdessen:
   </div>
   <div class="warnung"><b>Achtung Foto:</b> Ist dein Foto am Deckblatt, kommt es <b>nicht noch einmal</b> in den Lebenslauf. Jede Information steht in der Mappe nur einmal.</div>
 
-  <div class="aufgabe" data-pw="P" data-n="2" data-s="1" data-phase="Erarbeitung" data-t="Beispiele analysieren: Was hat das Design mit dem Unternehmen zu tun?">
-    <p>Diese sechs Deckblätter sind für echte Unternehmen gestaltet. Keines sieht aus wie das andere, denn jedes nimmt den Stil <b>seines</b> Unternehmens auf. Entscheide bei jeder Frage, dann auswerten.</p>
+  <div class="aufgabe" data-pw="P" data-n="1" data-s="1" data-phase="Erarbeitung" data-t="Beispiele: Was hat das Design mit dem Unternehmen zu tun?">
+    <p>Diese sechs Deckblätter sind für echte Unternehmen gestaltet. Keines sieht aus wie das andere, denn jedes nimmt den Stil <b>seines</b> Unternehmens auf: Farben, Schrift und Formen. Vergleiche die Deckblätter mit den Websites der Unternehmen: Was wurde übernommen?</p>
     <div class="db-galerie" id="db-galerie"></div>
     <p class="muted small">Die Logos gehören den jeweiligen Unternehmen. Die Deckblätter sind Unterrichtsbeispiele und keine Vorlagen der Unternehmen.</p>
-    <div class="karten" id="db-quiz"></div>
   </div>
 
   <div class="aufgabe" data-pw="P" data-n="2" data-s="1" data-phase="Analyse" data-t="Design-Detektiv: Analysiere dein Unternehmen">
@@ -2311,18 +2310,6 @@ const DB_BEISPIELE = [
     stil: 'Rot aus dem Logo, Überschrift in einer Serifenschrift: traditionell, seriös, vertrauenswürdig.' }
 ];
 $('#db-galerie').innerHTML = DB_BEISPIELE.map((b, i) => `<figure class="db-bsp"><a href="${b.bild}" target="_blank" rel="noopener" title="Groß anzeigen"><img src="${b.bild}" width="560" height="794" loading="lazy" alt="Beispiel-Deckblatt für ${esc(b.name)}"></a><span class="db-nr">${i + 1}</span></figure>`).join('');
-quiz('#db-quiz', [
-  { text: 'Warum sind auf dem Deckblatt für die Johannes Kepler Universität (3) Ellipsen zu sehen?', optionen: ['Ellipsen sind gerade modern.', 'Kepler hat entdeckt, dass Planeten auf Ellipsen kreisen.', 'Das ist das Logo der Universität.'], richtig: 1,
-    erkl: 'Ein Gestaltungselement mit Geschichte: Es passt nur zu dieser Universität. Genau so etwas suchst du auf deiner Website.' },
-  { text: 'Warum zeigt das Deckblatt für ANDRITZ (4) oben Wald und eine Straße?', optionen: ['Das Bild greift den Slogan „Technik, die Zukunft nachhaltig gestaltet“ auf.', 'Ein großes Foto füllt die Seite.', 'ANDRITZ baut Straßen.'], richtig: 0,
-    erkl: 'Das Bild übersetzt die Botschaft der Website: Technik und Natur gehören zusammen.' },
-  { text: 'Warum wirkt das Deckblatt für das Klinikum (2) so ruhig und hell?', optionen: ['Weil man für ein Krankenhaus keine Farben verwenden darf.', 'Weil die Website mit viel Weiß, Grau und wenig Rot arbeitet und Ruhe und Vertrauen ausstrahlt.', 'Weil Hellgrau billiger zu drucken ist.'], richtig: 1,
-    erkl: 'Der Stil passt zur Branche und zur Website. Ein knallbuntes Deckblatt würde dort fehl am Platz wirken.' },
-  { text: 'Die Fußballschule (5) und die Bank (6) verwenden beide Rot. Warum wirken sie trotzdem ganz anders?', optionen: ['Weil die Rottöne verschieden sind.', 'Weil Schrift und Formen verschieden sind: kräftige Großbuchstaben und Schwarz gegenüber einer ruhigen Serifenschrift.', 'Sie wirken gleich.'], richtig: 1,
-    erkl: 'Farbe allein reicht nicht. Erst Farbe, Schrift und Formen zusammen ergeben den Stil.' },
-  { text: 'Darf man das Logo für das Deckblatt etwas breiter ziehen, damit es besser passt?', optionen: ['Ja, wenn es dann besser passt.', 'Nein, ein Logo wird nie verzerrt, umgefärbt oder abgeschnitten.'], richtig: 1,
-    erkl: 'Das Logo ist das Markenzeichen des Unternehmens. Größe nur an einer Ecke ändern, dann bleibt das Seitenverhältnis gleich.' }
-]);
 
 const dbFeld = k => $(`#db-form [data-db="${k}"]`);
 const dbZeigen = () => ['f1', 'f2', 'f3'].forEach(k => { $(`[data-hex="${k}"]`).textContent = dbFeld(k).value.toUpperCase(); });
