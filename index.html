@@ -460,6 +460,14 @@ details.word-pos[open] summary{margin-bottom:.6rem}
 .raster-saeulen .tipp:nth-child(6){--c:var(--petrol);--h:72%;--d:.4s;--v:-2s}
 @keyframes saeule-auf{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.raster-saeulen .tipp,.raster-saeulen .tipp::after{animation:none}}
+.foto-regel{border:var(--rand);border-radius:16px;box-shadow:var(--schatten-klein);background:color-mix(in srgb,var(--orange) 14%,#fff);padding:12px 16px;margin:1rem 0}
+.foto-regel h4{margin:0 0 .3rem}
+.foto-regel p{margin:0 0 .6rem}
+.fr-wege{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.fr-wege{grid-template-columns:1fr}}
+.fr-weg{background:#fff;border:2px solid var(--tinte);border-radius:12px;padding:8px 12px;display:flex;flex-direction:column;gap:.2rem}
+.fr-weg>b{font-size:1.02rem;border-bottom:3px solid var(--c);padding-bottom:.2rem;margin-bottom:.15rem}
+.fr-mit{--c:var(--orange)}.fr-ohne{--c:var(--blau)}
 /* Was aufs Deckblatt gehört: Schema mit nummerierten Zonen */
 .db-aufbau{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:24px;align-items:center;margin:.6rem 0 1rem}
 @media (max-width:700px){.db-aufbau{grid-template-columns:1fr}.db-schema-w{max-width:250px;margin:0 auto}}
@@ -1068,7 +1076,7 @@ Schreib den Text bitte NICHT neu. Gib mir stattdessen:
   <div class="ll-wrap">
     <div class="ll-blatt" id="ll-muster" aria-label="Musterlebenslauf"></div>
     <div class="ll-bausteine">
-      <div class="karte" style="--f:var(--rot)"><p>👤 Persönliche Daten</p>Name, Adresse, Telefon, E-Mail. Geburtsdatum und Foto sind freiwillig. <b>Ist dein Foto schon am Deckblatt, kommt es nicht noch einmal in den Lebenslauf.</b></div>
+      <div class="karte" style="--f:var(--rot)"><p>👤 Persönliche Daten</p>Name, Adresse, Telefon, E-Mail. Das Geburtsdatum ist freiwillig. <b>Foto:</b> Hast du <b>kein Deckblatt</b>, kommt dein Foto hierher (oben rechts). Ist es schon <b>am Deckblatt</b>, kommt es <b>nicht noch einmal</b> in den Lebenslauf.</div>
       <div class="karte" style="--f:var(--rot)"><p>🏫 Schulbildung</p><b>Neueste Schule zuerst</b>, dann zurück bis zur Volksschule. Links der Zeitraum, rechts die Schule.</div>
       <div class="karte" style="--f:var(--rot)"><p>🛠️ Praktische Erfahrung</p>Berufspraktische Tage, Schnuppertage, Ferialjobs, Mithilfe im Verein. Noch nichts davon? Dann lass den Abschnitt weg.</div>
       <div class="karte" style="--f:var(--rot)"><p>🗣️ Kenntnisse</p>Sprachen mit Niveau (Muttersprache, gute Kenntnisse, Grundkenntnisse) und Computerkenntnisse.</div>
@@ -1113,6 +1121,15 @@ Schreib den Text bitte NICHT neu. Gib mir stattdessen:
   <p>Das Deckblatt ist das Erste, was das Unternehmen von deiner Bewerbungsmappe sieht. Ein gutes Deckblatt zeigt auf einen Blick: <b>Diese Person hat sich mit uns beschäftigt.</b> Dafür brauchst du keine KI und kein Grafikprogramm, nur einen genauen Blick auf die Website und Word.</p>
   <p class="frage">Woran erkennst du ein Unternehmen, wenn du sein Logo zuhältst?</p>
 
+  <div class="foto-regel">
+    <h4>📁 Deckblatt: freiwillig, aber professionell</h4>
+    <p>Ein Deckblatt ist <b>keine Pflicht</b>. Zu einer <b>professionellen Bewerbungsmappe</b> gehört es aber dazu. Für dein Foto gilt: <b>Es kommt genau einmal in die Mappe.</b></p>
+    <div class="fr-wege">
+      <div class="fr-weg fr-mit"><b>Mit Deckblatt</b><span>📷 Foto aufs <b>Deckblatt</b></span><span>➜ im Lebenslauf <b>kein Foto</b></span></div>
+      <div class="fr-weg fr-ohne"><b>Ohne Deckblatt</b><span>📷 Foto in den <b>Lebenslauf</b></span><span>➜ oben rechts neben deinen persönlichen Daten</span></div>
+    </div>
+  </div>
+
   <h3>Was aufs Deckblatt gehört</h3>
   <div class="db-aufbau">
     <div class="db-schema-w"><div class="db-schema" aria-hidden="true">
@@ -1125,12 +1142,12 @@ Schreib den Text bitte NICHT neu. Gib mir stattdessen:
     <ol class="db-teile">
       <li class="t1"><b>🏷️ Worum geht es?</b>„Bewerbung“, darunter „um ein Ferialpraktikum bei …“ und das <b>Logo</b> des Unternehmens.</li>
       <li class="t2"><b>📅 Die Eckdaten</b><b class="nb">Zeitraum</b> (z. B. Juli 2027), gewünschter <b class="nb">Bereich</b>, <b class="nb">Referenznummer</b>, falls die Ausschreibung eine hat.</li>
-      <li class="t3"><b>📷 Foto (freiwillig)</b>Professionelles Bewerbungsfoto, ca. <b class="nb">4,5 × 6 cm</b>, kein Selfie, ruhiger Hintergrund.</li>
+      <li class="t3"><b>📷 Foto</b>Professionelles Bewerbungsfoto, ca. <b class="nb">4,5 × 6 cm</b>, kein Selfie, ruhiger Hintergrund. Ist es hier, kommt es <b>nicht</b> in den Lebenslauf.</li>
       <li class="t4"><b>👤 Du</b>Vor- und Nachname (groß), Adresse, Telefonnummer, seriöse E-Mail-Adresse.</li>
       <li class="t5"><b>📎 Anlagen</b>Was in der Mappe folgt: Bewerbungsschreiben · Lebenslauf · Zeugnis.</li>
     </ol>
   </div>
-  <div class="warnung"><b>Achtung Foto:</b> Ist dein Foto am Deckblatt, kommt es <b>nicht noch einmal</b> in den Lebenslauf. Jede Information steht in der Mappe nur einmal.</div>
+
 
   <div class="aufgabe" data-pw="P" data-n="1" data-s="1" data-phase="Erarbeitung" data-t="Beispiele: Was hat das Design mit dem Unternehmen zu tun?">
     <p>Diese sechs Deckblätter sind für echte Unternehmen gestaltet. Keines sieht aus wie das andere, denn jedes nimmt den Stil <b>seines</b> Unternehmens auf: Farben, Schrift und Formen. Vergleiche die Deckblätter mit den Websites der Unternehmen: Was wurde übernommen?</p>
@@ -1213,7 +1230,7 @@ Schreib den Text bitte NICHT neu. Gib mir stattdessen:
       <li><b>Farbflächen und Linien:</b> <i>Einfügen → Formen → Rechteck</i> (oder Linie, Ellipse). Danach <i>Formformat → Textumbruch → Hinter den Text</i> und <i>Formkontur → Kein Rahmen</i>.</li>
       <li><b>Genau die Farbe des Unternehmens:</b> <i>Formfüllung → Weitere Füllfarben → Benutzerdefiniert</i> und dort den <b>Hex-Code</b> aus deiner Analyse eintragen. In neueren Word-Versionen gibt es unter <i>Formfüllung</i> auch eine <b>Pipette</b>: Damit nimmst du die Farbe direkt aus dem eingefügten Logo auf.</li>
       <li><b>Text:</b> „Bewerbung“, Untertitel, Zeitraum und Bereich in <i>Textfelder</i> (<i>Einfügen → Textfeld</i>) oder in eine Tabelle ohne Rahmenlinien. Schrift und Farben wie in deiner Analyse.</li>
-      <li><b>Foto (freiwillig):</b> <i>Einfügen → Bilder</i>, dann <i>Bildformat → Zuschneiden → Seitenverhältnis → 3:4</i> und unter <i>Größe</i> die Höhe auf 6 cm stellen. Danach kommt das Foto nicht mehr in den Lebenslauf.</li>
+      <li><b>Foto:</b> <i>Einfügen → Bilder</i>, dann <i>Bildformat → Zuschneiden → Seitenverhältnis → 3:4</i> und unter <i>Größe</i> die Höhe auf 6 cm stellen. Danach kommt das Foto nicht mehr in den Lebenslauf.</li>
       <li><b>Dein Name und deine Daten:</b> Name groß, darunter Adresse, Telefon, E-Mail. Dann die Anlagen: Bewerbungsschreiben · Lebenslauf · Zeugnis.</li>
       <li><b>Exakt ausrichten:</b> Mehrere Elemente markieren (<i>Umschalt</i> gedrückt halten), dann <i>Formformat → Ausrichten → Horizontal zentrieren</i> oder <i>Linksbündig ausrichten</i>.</li>
       <li><b>Als PDF speichern:</b> <i>Datei → Speichern unter → Dateityp PDF</i>. Nur so sieht das Deckblatt bei allen genau gleich aus.</li>
@@ -2354,7 +2371,7 @@ quiz('#ll-quiz', [
   { text: 'Telefonnummer und E-Mail-Adresse', richtig: 0, nichtRichtig: 'Gehört hinein.', erkl: 'Sonst kann dich die Firma nicht erreichen.' },
   { text: 'Berufspraktische Tage oder Schnuppertage', richtig: 0, nichtRichtig: 'Gehört hinein.', erkl: 'Das ist deine erste praktische Erfahrung. Mit Betrieb und Dauer angeben.' },
   { text: 'Hobbys und Interessen', richtig: 0, nichtRichtig: 'Gehört hinein.', erkl: 'Konkret und ehrlich, am besten passend zum Praktikum.' },
-  { text: 'Ein Bewerbungsfoto', richtig: 1, nichtRichtig: 'Das ist freiwillig.', erkl: 'In Österreich häufig, aber keine Pflicht. Wenn, dann ein ordentliches Foto, kein Selfie. Und nur einmal: Ist es am Deckblatt, kommt es nicht mehr in den Lebenslauf.' },
+  { text: 'Ein Bewerbungsfoto, wenn deine Mappe kein Deckblatt hat', richtig: 0, nichtRichtig: 'Gehört hinein.', erkl: 'Ohne Deckblatt kommt das Foto in den Lebenslauf, oben rechts. Ein ordentliches Foto, kein Selfie. Ist es am Deckblatt, kommt es nicht mehr in den Lebenslauf.' },
   { text: 'Dein Geburtsdatum', richtig: 1, nichtRichtig: 'Das ist freiwillig.', erkl: 'Oft angegeben, aber nicht verpflichtend.' },
   { text: 'Dein Religionsbekenntnis', richtig: 2, nichtRichtig: 'Lieber weglassen.', erkl: 'Hat mit der Bewerbung nichts zu tun.' },
   { text: 'Deine Noten aus dem letzten Zeugnis', richtig: 2, nichtRichtig: 'Lieber weglassen.', erkl: 'Das Zeugnis liegt als Beilage bei. Im Lebenslauf stehen keine Noten.' },
@@ -2369,7 +2386,7 @@ quiz('#ll-quiz', [
   'Keine unnötigen Angaben (Noten, Religion, Gesundheit).',
   'Gleiche Schrift und gleicher Absender wie im Bewerbungsschreiben.',
   'Ort, Datum und Unterschrift stehen am Ende.',
-  'Das Foto ist nur einmal in der Mappe: am Deckblatt oder im Lebenslauf.'
+  'Foto: ohne Deckblatt im Lebenslauf, mit Deckblatt nur am Deckblatt.'
 ].forEach(t => {
   const l = el('label', { class: 'check' }); l.append(el('input', { type: 'checkbox' }), document.createTextNode(t));
   $('#ll-check').appendChild(l);
