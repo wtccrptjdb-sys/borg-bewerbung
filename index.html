@@ -1314,7 +1314,7 @@ Schreib den Text bitte NICHT neu. Gib mir stattdessen:
 </main>
 <footer class="site">
   <div class="saeulen" aria-hidden="true"></div>
-  Informatik · BORG Linz · <a href="impressum.html">Impressum</a>
+  Informatik · <a href="impressum.html">Impressum</a>
 </footer>
 <script src="assets/saeulen.js"></script>
 <script src="assets/vendor/jspdf.umd.min.js"></script>
@@ -2797,7 +2797,7 @@ function zeige() {
   $$('.topbar nav a').forEach(a => a.getAttribute('href') === '#' + id && sec ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   const aktiv = $('.topbar nav a[aria-current]');
   if (aktiv) aktiv.scrollIntoView({ block: 'nearest', inline: 'center' });
-  document.title = (sec ? titel(sec) + ' · ' : '') + 'Dein Bewerbungsschreiben · BORG Linz';
+  document.title = (sec ? titel(sec) + ' · ' : '') + 'Deine Bewerbungsmappe · BORG Linz';
   window.scrollTo(0, 0);
   if (!sec) return;
   // Station 1 und 2 messen ihre Briefteile, das geht nur, wenn sie sichtbar sind
