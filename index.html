@@ -596,6 +596,15 @@ details[open].klapp>summary{margin-bottom:.4rem}
 .word-wege ul{margin:0;padding-left:1.2rem}
 .word-wege li{margin:.2rem 0}
 .ww-warum{margin:.5rem 0 0;font-size:.92rem;color:var(--grau)}
+details.aufklapp .sum-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+details.aufklapp .vorschau{font-weight:500;font-size:.88rem;color:#4a5560;line-height:1.35}
+details[open].aufklapp .vorschau{display:none}
+/* Mehr Weißraum zwischen den Unterkapiteln */
+.station>.aufgabe{margin:44px 0}
+.station>h3{margin-top:3rem;margin-bottom:.8rem}
+.station>.tipp,.station>details.aufklapp,.station>.warnung,.station>.zwei,.station>.raster,.station>.foto-regel,.station>.db-aufbau{margin-top:26px;margin-bottom:26px}
+.station>details.aufklapp+details.aufklapp{margin-top:-12px}
+.aufgabe details.aufklapp{margin:20px 0}
 /* Kapitel 7: vom PDF zum Brief */
 .pdf-karten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:.6rem 0}
 @media (max-width:700px){.pdf-karten{grid-template-columns:1fr}}
@@ -839,7 +848,7 @@ details[open].klapp>summary{margin-bottom:.4rem}
   </div>
 
   <details class="tipp word-pos aufklapp">
-    <summary>📏 So siehst du in Word, wo eine Zeile steht</summary>
+    <summary><span class="sum-text"><span class="sum-titel">📏 So siehst du in Word, wo eine Zeile steht</span><small class="vorschau">Statusleiste anpassen: So zeigt Word an, wie viele cm vom oberen Blattrand eine Zeile steht. Mit Bildern.</small></span></summary>
     <div class="word-pos-raster">
       <ol>
         <li>Klick mit der <b>rechten Maustaste</b> auf die <b>Statusleiste</b> ganz unten im Word-Fenster.</li>
@@ -868,7 +877,7 @@ details[open].klapp>summary{margin-bottom:.4rem}
 
   <div class="aufgabe" data-pw="P" data-n="1" data-s="1" data-phase="Einstieg" data-t="Experiment: Leerzeichen oder Tabstopp?">
     <p><b>Lisa</b> hat das Datum mit vielen Leerzeichen nach rechts geschoben, <b>Tom</b> mit einem Tabstopp bei 10 cm. Am Bildschirm sieht beides gleich aus: Das Datum beginnt 12,5 cm vom linken Blattrand.</p>
-    <details class="tipp aufklapp"><summary>📐 Warum 10 cm und nicht 12,5 cm?</summary>Das Lineal in Word zählt <b>ab dem Seitenrand</b>, nicht ab der Blattkante. Bei 2,5 cm Rand links setzt du den Tabstopp deshalb bei <b>10 cm</b>: 2,5 cm + 10 cm = 12,5 cm vom Blattrand.<br><i>Word: Start → Absatz (Pfeil rechts unten) → Tabstopps → Tabstoppposition 10 cm, Ausrichtung links → Festlegen</i></details>
+    <details class="tipp aufklapp"><summary><span class="sum-text"><span class="sum-titel">📐 Warum 10 cm und nicht 12,5 cm?</span><small class="vorschau">Das Lineal in Word zählt ab dem Seitenrand. Dazu der Weg zum Tabstopp in Word.</small></span></summary>Das Lineal in Word zählt <b>ab dem Seitenrand</b>, nicht ab der Blattkante. Bei 2,5 cm Rand links setzt du den Tabstopp deshalb bei <b>10 cm</b>: 2,5 cm + 10 cm = 12,5 cm vom Blattrand.<br><i>Word: Start → Absatz (Pfeil rechts unten) → Tabstopps → Tabstoppposition 10 cm, Ausrichtung links → Festlegen</i></details>
     <p class="frage">Vermute: Was passiert bei Lisa und bei Tom, wenn sie die Schrift ändern?</p>
     <div class="tab-demo" id="tab-demo" aria-label="Zwei Zeilen auf einem Lineal"></div>
     <div class="knopfreihe">
@@ -988,7 +997,7 @@ details[open].klapp>summary{margin-bottom:.4rem}
       <div><b>Mit Rufzeichen</b> (in Österreich üblich)<br>„Sehr geehrte Frau Mag. Huber<b>!</b>“<br><i>Auf Ihrer Homepage habe ich …</i><br>→ Es geht <b>groß</b> weiter.</div>
     </div>
   </div>
-  <details class="tipp titel-box aufklapp"><summary>🎓 Titel richtig verwenden (nach ÖNORM A 1080)</summary>
+  <details class="tipp titel-box aufklapp"><summary><span class="sum-text"><span class="sum-titel">🎓 Titel richtig verwenden (nach ÖNORM A 1080)</span><small class="vorschau">Akademische Titel und Berufstitel: Was kommt in die Anschrift, was in die Anrede?</small></span></summary>
     <div class="zwei">
       <div><b>Akademische Titel</b> (akademische Grade) bekommt man für ein abgeschlossenes Studium an einer Universität, Fachhochschule oder Pädagogischen Hochschule.
         <ul>
@@ -1015,7 +1024,7 @@ details[open].klapp>summary{margin-bottom:.4rem}
     <div class="karten anrede-gleich" id="anrede-training"></div>
   </div>
 
-  <details class="tipp aufklapp"><summary>📋 Der Aufbau des Brieftextes: Leitfragen und Satzanfänge</summary>
+  <details class="tipp aufklapp"><summary><span class="sum-text"><span class="sum-titel">📋 Der Aufbau des Brieftextes: Leitfragen und Satzanfänge</span><small class="vorschau">Einleitung, Hauptteil, Schluss, Grußformel und Unterschrift auf einen Blick, mit Satzanfängen.</small></span></summary>
   <div class="scroll"><table>
     <thead><tr><th>Teil</th><th>Leitfrage</th><th>💡 Satzanfänge</th></tr></thead>
     <tbody>
@@ -1027,11 +1036,11 @@ details[open].klapp>summary{margin-bottom:.4rem}
     </tbody>
   </table></div>
   </details>
-  <details class="tipp aufklapp"><summary>💬 Was ist eine Floskel?</summary>
+  <details class="tipp aufklapp"><summary><span class="sum-text"><span class="sum-titel">💬 Was ist eine Floskel?</span><small class="vorschau">Woran du eine Floskel erkennst, typische Beispiele und ein einfacher Test.</small></span></summary>
     Eine <b>Floskel</b> ist eine abgenutzte Redewendung: Sie klingt höflich oder gut, sagt aber <b>nichts Konkretes über dich</b>. Sie passt in jede Bewerbung und könnte von jeder Person stammen.<br>
     <b>Typisch:</b> „Ich bin teamfähig, motiviert und belastbar.“ · „Mit großem Interesse habe ich …“ · „Ich bin überzeugt, Ihr Team zu bereichern.“ · „Ihr Unternehmen finde ich sehr spannend.“<br>
     <b>Der Test:</b> Könnte diesen Satz auch jede andere Person aus deiner Klasse schreiben? Dann ist es eine Floskel. <b>Das Gegenmittel</b> ist ein konkretes Beispiel aus deinem Leben, ein <b>Beleg</b>. Mehr dazu in Kapitel 5.</details>
-  <details class="tipp aufklapp"><summary>🌱 Noch nie ein Praktikum gemacht? Kein Problem!</summary>Das erwartet niemand. Deine Beispiele kommen aus der <b>Schule</b> (Projekte, Referate, Klassensprecher*in), aus <b>Verein, Sport oder Musik</b>, aus der <b>Familie</b> (auf Geschwister aufpassen, im Haushalt helfen) und aus deinen <b>Hobbys</b>.</details>
+  <details class="tipp aufklapp"><summary><span class="sum-text"><span class="sum-titel">🌱 Noch nie ein Praktikum gemacht? Kein Problem!</span><small class="vorschau">Woher deine Beispiele kommen können: Schule, Verein, Familie und Hobbys.</small></span></summary>Das erwartet niemand. Deine Beispiele kommen aus der <b>Schule</b> (Projekte, Referate, Klassensprecher*in), aus <b>Verein, Sport oder Musik</b>, aus der <b>Familie</b> (auf Geschwister aufpassen, im Haushalt helfen) und aus deinen <b>Hobbys</b>.</details>
 
   <div class="aufgabe" data-pw="P" data-n="2" data-s="2" data-phase="Sicherung" data-t="Fehlerdetektiv: Was stimmt hier nicht?">
     <p>Lena hat ihren ersten Entwurf geschrieben. Darin stecken <b>Form- und Sprachfehler</b> und Floskeln aus den Kapiteln 1 bis 4. <b>Klickt auf jede Stelle, die ihr für falsch haltet</b> (nochmal klicken hebt die Markierung auf). Erst wenn ihr euch einig seid: auswerten. Achtung: Falsche Verdächtigungen zählen auch.</p>
@@ -1240,7 +1249,7 @@ details[open].klapp>summary{margin-bottom:.4rem}
       </div>
     </div>
 
-    <details class="tipp aufklapp"><summary>✍️ So wird aus Notizen ein Text</summary>
+    <details class="tipp aufklapp"><summary><span class="sum-text"><span class="sum-titel">✍️ So wird aus Notizen ein Text</span><small class="vorschau">Fünf Tipps, wie aus den Stichworten in deinen PDFs ein Text wird, der nach dir klingt.</small></span></summary>
       <ul>
         <li><b>Nicht abschreiben, umformulieren:</b> Im PDF stehen Stichworte. Mach daraus ganze Sätze, die nach dir klingen.</li>
         <li><b>Nicht jeder Satz beginnt mit „Ich“:</b> Starte auch mit „Bei …“, „Seit …“, „Deshalb …“, „Dabei …“ oder „Besonders …“.</li>
@@ -1328,7 +1337,7 @@ Schreib den Text bitte NICHT neu. Gib mir stattdessen:
 
   <div class="aufgabe" data-pw="P" data-n="1" data-s="1" data-phase="Erarbeitung" data-t="Gehört das in den Lebenslauf?">
     <div class="karten ampel" id="ll-quiz"></div>
-    <details class="tipp aufklapp"><summary>🌱 Noch nie ein Praktikum gemacht?</summary>Dann zählen <b>berufspraktische Tage und Schnuppertage</b>, Mithilfe im <b>Verein</b>, Aufgaben in der <b>Schule</b> (z. B. Klassensprecher*in, Schulfest), <b>Kurse</b> (z. B. Erste-Hilfe-Kurs) und regelmäßige Aufgaben wie <b>Babysitten</b> oder Nachhilfe.</details>
+    <details class="tipp aufklapp"><summary><span class="sum-text"><span class="sum-titel">🌱 Noch nie ein Praktikum gemacht?</span><small class="vorschau">Was du stattdessen unter Erfahrungen in den Lebenslauf schreiben kannst.</small></span></summary>Dann zählen <b>berufspraktische Tage und Schnuppertage</b>, Mithilfe im <b>Verein</b>, Aufgaben in der <b>Schule</b> (z. B. Klassensprecher*in, Schulfest), <b>Kurse</b> (z. B. Erste-Hilfe-Kurs) und regelmäßige Aufgaben wie <b>Babysitten</b> oder Nachhilfe.</details>
   </div>
 
   <div class="aufgabe" data-pw="P" data-n="2" data-s="1" data-phase="Anwendung" data-t="Dein Lebenslauf in Word">
