@@ -119,6 +119,12 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus
 .ziele{display:none}
 .zeige-ziele .ziele{display:inline}
 #ueb-liste{padding-left:1.1rem;margin:.4rem 0}
+.statusleiste{min-width:480px;max-width:640px;margin:0 0 10px;padding:6px 12px;background:#2b2f33;color:#fff;border:2px solid var(--tinte);border-radius:10px;font-size:.9rem;font-variant-numeric:tabular-nums}
+.statusleiste b{color:var(--gelb)}
+.posmass{z-index:25}
+.posmass .pm-linie{stroke:var(--orange);stroke-width:.45;stroke-dasharray:1.4 .9}
+.posmass .pm-schild{fill:var(--orange);stroke:var(--tinte);stroke-width:.3}
+.posmass .pm-text{fill:#fff;font:700 3.1px "Segoe UI",sans-serif}
 #ueb-liste li{margin:.3rem 0}
 
 /* ---------- Karten / Quiz ---------- */
@@ -471,9 +477,12 @@ input[type=text],select,textarea{font:inherit;width:100%;padding:.5rem .7rem;bor
     <button type="button" class="hell" id="u-neu">Neu starten</button>
   </div>
   <div class="ueb-wrap">
-    <div class="scroll"><div class="a4 ueb-blatt" id="ueb">
+    <div class="scroll">
+      <div class="statusleiste" id="ueb-status" aria-live="polite">📏 Zieh einen Briefteil: Hier steht seine Position, wie in der Word-Statusleiste.</div>
+      <div class="a4 ueb-blatt" id="ueb">
       <svg class="overlay guides" id="ueb-guides" viewBox="0 0 210 297" preserveAspectRatio="none" aria-hidden="true"></svg>
       <svg class="overlay ziele" id="ueb-ziele" viewBox="0 0 210 297" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <svg class="overlay posmass" id="ueb-pos" viewBox="0 0 210 297" preserveAspectRatio="none" aria-hidden="true"></svg>
     </div></div>
     <div>
       <div class="feedback" id="u-fb" aria-live="polite"></div>
@@ -1221,11 +1230,31 @@ const START = { datum: [25, 12], absender: [135, 14], anrede: [25, 42], gruss: [
   anlagen: [125, 80], betreff: [50, 112], name: [130, 128], brief: [38, 168] };
 const TOL_X = 7, TOL_Y = { standard: [-6, 6], absender: [-8, 12], anlagen: [-4, 9] };
 
+const cm = mm => (Math.round(mm) / 10).toLocaleString('de-AT', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+function zeigePosition(b) {
+  const svg = $('#ueb-pos'), x = +b.dataset.x, y = +b.dataset.y, t = teil(b.dataset.id);
+  svg.innerHTML = '';
+  const g = (tag, a, txt) => svg.appendChild(sv(tag, a, txt));
+  // waagrecht: Abstand von oben
+  g('line', { x1: 0, x2: x, y1: y, y2: y, class: 'pm-linie' });
+  g('rect', { x: .8, y: y - 2.6, width: 20, height: 5.2, rx: 1.2, class: 'pm-schild' });
+  g('text', { x: 10.8, y: y + 1.2, 'text-anchor': 'middle', class: 'pm-text' }, cm(y) + ' cm');
+  // senkrecht: Abstand von links
+  g('line', { x1: x, x2: x, y1: 0, y2: y, class: 'pm-linie' });
+  const lx = Math.min(Math.max(x, 11), 199);
+  g('rect', { x: lx - 10, y: .8, width: 20, height: 5.2, rx: 1.2, class: 'pm-schild' });
+  g('text', { x: lx, y: 4.6, 'text-anchor': 'middle', class: 'pm-text' }, cm(x) + ' cm');
+  $('#ueb-status').innerHTML = `📏 <b>${t.name}</b> · Vertikale Seitenposition <b>${cm(y)} cm</b> · vom linken Rand <b>${cm(x)} cm</b>`;
+}
+function versteckePosition() {
+  $('#ueb-pos').innerHTML = '';
+  $('#ueb-status').textContent = '📏 Zieh einen Briefteil: Hier steht seine Position, wie in der Word-Statusleiste.';
+}
 let versuche = 0, hilfeGenutzt = false, loesungGesehen = false;
 function neuStart() {
   versuche = 0; loesungGesehen = false;
   hilfeGenutzt = ['#u-hilfe1', '#u-hilfe2'].some(s => $(s).getAttribute('aria-pressed') === 'true');
-  ueb.classList.remove('animiert');
+  ueb.classList.remove('animiert'); versteckePosition();
   TEILE.forEach(t => { const b = block(ueb, t.id); b.classList.remove('richtig', 'daneben'); platziere(b, ...START[t.id]); });
   $('#u-fb').textContent = ''; $('#ueb-liste').innerHTML = '';
 }
@@ -1250,7 +1279,7 @@ ueb.addEventListener('pointerdown', e => {
   const r = ueb.getBoundingClientRect(), s = 210 / r.width;
   zug = { b, r, s, dx: (e.clientX - r.left) * s - +b.dataset.x, dy: (e.clientY - r.top) * s - +b.dataset.y };
   ueb.classList.remove('animiert');
-  b.classList.add('zieht'); b.classList.remove('richtig', 'daneben');
+  b.classList.add('zieht'); b.classList.remove('richtig', 'daneben'); zeigePosition(b);
   b.setPointerCapture(e.pointerId);
 });
 ueb.addEventListener('pointermove', e => {
@@ -1258,7 +1287,7 @@ ueb.addEventListener('pointermove', e => {
   const { b, r, s } = zug, t = teil(b.dataset.id);
   let x = (e.clientX - r.left) * s - zug.dx, y = (e.clientY - r.top) * s - zug.dy;
   x = Math.max(0, Math.min(210 - t.w, x)); y = Math.max(0, Math.min(297 - b.offsetHeight * s, y));
-  platziere(b, Math.round(x * 2) / 2, Math.round(y * 2) / 2);
+  platziere(b, Math.round(x * 2) / 2, Math.round(y * 2) / 2); zeigePosition(b);
 });
 const loslassen = () => { if (zug) { zug.b.classList.remove('zieht'); zug = null; } };
 ueb.addEventListener('pointerup', loslassen); ueb.addEventListener('pointercancel', loslassen);
@@ -1275,7 +1304,7 @@ TEILE.forEach(t => {
     const x = Math.max(0, Math.min(210 - t.w, +b.dataset.x + d[0] * st));
     const y = Math.max(0, Math.min(297 - b.offsetHeight * s, +b.dataset.y + d[1] * st));
     ueb.classList.remove('animiert');
-    b.classList.remove('richtig', 'daneben'); platziere(b, x, y);
+    b.classList.remove('richtig', 'daneben'); platziere(b, x, y); zeigePosition(b);
   });
 });
 
@@ -1310,6 +1339,7 @@ $('#u-pruefen').onclick = () => {
   fb.className = 'feedback ' + (alle ? 'ok' : 'falsch');
 };
 $('#u-loesung').onclick = () => {
+  versteckePosition();
   ueb.classList.add('animiert');
   TEILE.forEach(t => { const b = block(ueb, t.id); b.classList.remove('daneben'); b.classList.add('richtig'); platziere(b, zieleUeb[t.id].x, zieleUeb[t.id].y); });
   loesungGesehen = true;
