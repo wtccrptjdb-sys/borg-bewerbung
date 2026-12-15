@@ -576,12 +576,47 @@ details.word-pos[open] summary{margin-bottom:.6rem}
         <svg class="overlay linien" id="erkl-linien" viewBox="0 0 210 297" preserveAspectRatio="none" aria-hidden="true"></svg>
         <svg class="overlay guides" id="erkl-guides" viewBox="0 0 210 297" preserveAspectRatio="none" aria-hidden="true"></svg>
         <svg class="kuvert" id="kuvert-svg" viewBox="-9.5 -13.5 229 324" preserveAspectRatio="none" role="img" aria-label="Fensterkuvert C4: die Empfängeranschrift ist im Sichtfenster zu sehen">
-          <path fill="#eadfc8" stroke="#a89470" stroke-width=".8" fill-rule="evenodd" d="M-9.5 -13.5H219.5V310.5H-9.5Z M20 45H110V90H20Z"/>
-          <rect x="20" y="45" width="90" height="45" fill="rgba(255,255,255,.12)" stroke="#a89470" stroke-width=".6" rx="1"/>
-          <rect x="183" y="40" width="24" height="29" fill="#fff" stroke="#b33" stroke-width=".6" stroke-dasharray="1.2 .8"/>
-          <text x="195" y="57" text-anchor="middle" font-size="5" fill="#b33">0,95 €</text>
-          <text x="105" y="290" text-anchor="middle" font-size="6" fill="#8a7650" font-family="Segoe UI,sans-serif">Fensterkuvert C4 · A4-Blatt passt ungefaltet hinein</text>
-          <polygon class="klappe" id="klappe" points="-9.5,-13.5 219.5,-13.5 105,30" fill="#ddcfae" stroke="#a89470" stroke-width=".8"/>
+          <defs>
+            <linearGradient id="kv-papier" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf8f1"/><stop offset=".55" stop-color="#f3eee2"/><stop offset="1" stop-color="#e9e2d1"/></linearGradient>
+            <linearGradient id="kv-klappe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe8d8"/><stop offset="1" stop-color="#e2d9c4"/></linearGradient>
+            <linearGradient id="kv-folie" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dfeef7" stop-opacity=".38"/><stop offset=".38" stop-color="#ffffff" stop-opacity=".05"/><stop offset=".46" stop-color="#ffffff" stop-opacity=".28"/><stop offset=".52" stop-color="#ffffff" stop-opacity=".06"/><stop offset="1" stop-color="#cfe2ee" stop-opacity=".3"/></linearGradient>
+            <linearGradient id="kv-marke" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc1e4"/><stop offset=".62" stop-color="#bfe3f2"/><stop offset=".63" stop-color="#5b8f3c"/><stop offset="1" stop-color="#3f6f2a"/></linearGradient>
+            <filter id="kv-struktur" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .45  0 0 0 0 .4  0 0 0 0 .3  0 0 0 .07 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+            <filter id="kv-schatten" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="2.2" stdDeviation="2.4" flood-color="#3b2f1a" flood-opacity=".28"/></filter>
+            <filter id="kv-klappe-schatten" x="-5%" y="-10%" width="110%" height="140%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.3" flood-color="#3b2f1a" flood-opacity=".3"/></filter>
+            <mask id="kv-perf"><rect x="179" y="34" width="30" height="36" fill="#fff"/><g fill="#000"><circle cx="181.00" cy="36" r="0.9"/><circle cx="181.00" cy="68" r="0.9"/><circle cx="183.60" cy="36" r="0.9"/><circle cx="183.60" cy="68" r="0.9"/><circle cx="186.20" cy="36" r="0.9"/><circle cx="186.20" cy="68" r="0.9"/><circle cx="188.80" cy="36" r="0.9"/><circle cx="188.80" cy="68" r="0.9"/><circle cx="191.40" cy="36" r="0.9"/><circle cx="191.40" cy="68" r="0.9"/><circle cx="194.00" cy="36" r="0.9"/><circle cx="194.00" cy="68" r="0.9"/><circle cx="196.60" cy="36" r="0.9"/><circle cx="196.60" cy="68" r="0.9"/><circle cx="199.20" cy="36" r="0.9"/><circle cx="199.20" cy="68" r="0.9"/><circle cx="201.80" cy="36" r="0.9"/><circle cx="201.80" cy="68" r="0.9"/><circle cx="204.40" cy="36" r="0.9"/><circle cx="204.40" cy="68" r="0.9"/><circle cx="207.00" cy="36" r="0.9"/><circle cx="207.00" cy="68" r="0.9"/><circle cx="181" cy="36.00" r="0.9"/><circle cx="207" cy="36.00" r="0.9"/><circle cx="181" cy="38.67" r="0.9"/><circle cx="207" cy="38.67" r="0.9"/><circle cx="181" cy="41.33" r="0.9"/><circle cx="207" cy="41.33" r="0.9"/><circle cx="181" cy="44.00" r="0.9"/><circle cx="207" cy="44.00" r="0.9"/><circle cx="181" cy="46.67" r="0.9"/><circle cx="207" cy="46.67" r="0.9"/><circle cx="181" cy="49.33" r="0.9"/><circle cx="207" cy="49.33" r="0.9"/><circle cx="181" cy="52.00" r="0.9"/><circle cx="207" cy="52.00" r="0.9"/><circle cx="181" cy="54.67" r="0.9"/><circle cx="207" cy="54.67" r="0.9"/><circle cx="181" cy="57.33" r="0.9"/><circle cx="207" cy="57.33" r="0.9"/><circle cx="181" cy="60.00" r="0.9"/><circle cx="207" cy="60.00" r="0.9"/><circle cx="181" cy="62.67" r="0.9"/><circle cx="207" cy="62.67" r="0.9"/><circle cx="181" cy="65.33" r="0.9"/><circle cx="207" cy="65.33" r="0.9"/><circle cx="181" cy="68.00" r="0.9"/><circle cx="207" cy="68.00" r="0.9"/></g></mask>
+          </defs>
+          <g filter="url(#kv-schatten)">
+            <path fill="url(#kv-papier)" stroke="#cfc4ab" stroke-width=".5" fill-rule="evenodd" d="M-9.5 -13.5H219.5V310.5H-9.5Z M22 45H108A2 2 0 0 1 110 47V88A2 2 0 0 1 108 90H22A2 2 0 0 1 20 88V47A2 2 0 0 1 22 45Z"/>
+          </g>
+          <path filter="url(#kv-struktur)" fill="#fff" fill-rule="evenodd" d="M-9.5 -13.5H219.5V310.5H-9.5Z M20 45H110V90H20Z"/>
+          <!-- Sichtfenster mit Folie, Klebekante und Lichtreflex -->
+          <rect x="19.2" y="44.2" width="91.6" height="46.6" rx="2.6" fill="none" stroke="#e3dccb" stroke-width="1.4"/>
+          <rect x="20" y="45" width="90" height="45" rx="2" fill="url(#kv-folie)" stroke="#b9c9d2" stroke-width=".35"/>
+          <path d="M28 45 L44 45 L22 90 L20 90 L20 63 Z" fill="#fff" opacity=".1"/>
+          <!-- Briefmarke mit Zähnung -->
+          <g filter="url(#kv-klappe-schatten)"><g mask="url(#kv-perf)">
+            <rect x="180" y="35" width="28" height="34" fill="#fffdf8"/>
+          </g></g>
+          <rect x="183" y="38" width="22" height="28" fill="url(#kv-marke)"/>
+          <path d="M183 57 L189 49 L193 53 L198 46 L205 56 V58 H183Z" fill="#e9f3f7" opacity=".9"/>
+          <path d="M193 53 L198 46 L200.5 49.5 L197.5 51 Z" fill="#fff"/>
+          <circle cx="187.5" cy="43" r="2.2" fill="#ffd34d"/>
+          <text x="194.0" y="64.2" text-anchor="middle" font-size="2.6" font-weight="700" fill="#fff" font-family="Segoe UI,Arial,sans-serif" letter-spacing=".25">ÖSTERREICH</text>
+          <text x="204" y="42.3" text-anchor="end" font-size="3.6" font-weight="800" fill="#173a55" font-family="Segoe UI,Arial,sans-serif">0,95 €</text>
+          <!-- Poststempel -->
+          <g fill="none" stroke="#2c3e63" stroke-opacity=".55" stroke-width=".55">
+            <circle cx="172" cy="58" r="10"/><circle cx="172" cy="58" r="7"/>
+            <path d="M184 52q3 -2 6 0t6 0t6 0t6 0 M184 56q3 -2 6 0t6 0t6 0t6 0 M184 60q3 -2 6 0t6 0t6 0t6 0 M184 64q3 -2 6 0t6 0t6 0t6 0"/>
+          </g>
+          <text x="172" y="57.2" text-anchor="middle" font-size="2.4" fill="#2c3e63" fill-opacity=".6" font-family="Arial,sans-serif" font-weight="700">4020 LINZ</text>
+          <text x="172" y="60.6" text-anchor="middle" font-size="2" fill="#2c3e63" fill-opacity=".6" font-family="Arial,sans-serif">15.12.26</text>
+          <text x="105" y="303" text-anchor="middle" font-size="4" fill="#a49880" font-family="Segoe UI,sans-serif">Fensterkuvert C4 · A4-Blatt passt ungefaltet hinein</text>
+          <!-- Verschlussklappe mit Gummierung -->
+          <g class="klappe" id="klappe" filter="url(#kv-klappe-schatten)">
+            <path d="M-9.5 -13.5H219.5V-9 Q219.5 -5 215.5 -3.5 L113 26 Q105 28.4 97 26 L-5.5 -3.5 Q-9.5 -5 -9.5 -9Z" fill="url(#kv-klappe)" stroke="#cfc4ab" stroke-width=".5"/>
+            <path d="M8 -2.5 L100 23 Q105 24.4 110 23 L202 -2.5" fill="none" stroke="#d8cdb2" stroke-width="2.2" stroke-linecap="round" opacity=".8"/>
+          </g>
         </svg>
       </div>
     </div>
