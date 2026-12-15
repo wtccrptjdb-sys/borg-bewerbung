@@ -163,6 +163,15 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus
 /* ---------- Karten / Quiz ---------- */
 .karten{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));align-items:start}
 .karten>.auswerten,.karten>.karte.breit{grid-column:1/-1}
+/* Quiz-Karten: alle gleich groß, Knöpfe auf einer Linie */
+.karten-gleich{grid-column:1/-1;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));grid-auto-rows:1fr}
+.karten-gleich>.karte{display:flex;flex-direction:column}
+.karten-gleich>.karte.breit{grid-column:1/-1}
+.karten-gleich>.karte>.feedback{order:1}
+.karten-gleich>.karte>.feedback:not(:empty){margin-bottom:.5rem}
+.karten-gleich>.karte>.knopfreihe{order:2;margin-top:auto}
+.karten-gleich.zwei{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:700px){.karten-gleich.zwei{grid-template-columns:1fr}}
 .karte{padding:9px 12px!important}
 .karte p{margin:0 0 .4rem!important}
 .karte .knopfreihe{gap:6px}
@@ -1778,6 +1787,8 @@ $('#u-namen').onclick = e => ueb.classList.toggle('ohne-namen', !toggle(e.curren
 // Erst entscheiden, dann auswerten: Rückmeldung gibt es erst für alle Karten gemeinsam.
 function quiz(ziel, fragen, optionen, klassen = []) {
   const box = $(ziel), karten = [];
+  const gitter = el('div', { class: 'karten-gleich' }); box.appendChild(gitter);
+  if (fragen.length % 3 && fragen.length % 2 === 0) gitter.classList.add('zwei');
   fragen.forEach(f => {
     const opts = f.optionen || optionen;
     const k = el('div', { class: 'karte' + (opts.some(o => o.length > 35) ? ' breit' : '') }); k.appendChild(el('p', {}, f.text));
@@ -1788,7 +1799,7 @@ function quiz(ziel, fragen, optionen, klassen = []) {
       b.onclick = () => { druecke(eintrag.knoepfe, b); eintrag.wahl = i; k.classList.add('entschieden'); };
       return b;
     });
-    reihe.append(...eintrag.knoepfe); k.append(reihe, fb); box.appendChild(k);
+    reihe.append(...eintrag.knoepfe); k.append(reihe, fb); gitter.appendChild(k);
     karten.push(eintrag);
   });
   const leiste = el('div', { class: 'auswerten' });
