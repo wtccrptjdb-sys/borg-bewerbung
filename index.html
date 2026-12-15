@@ -236,7 +236,11 @@ input[type=text],select,textarea{font:inherit;width:100%;padding:.5rem .7rem;bor
 .topbar nav a[aria-current="page"]{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--tinte);border-width:3px;padding:3px 10px}
 .topbar nav a[aria-current="page"]::before{content:"▶ ";font-size:.7em;vertical-align:.1em}
 .grid.cols-4{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
-.kacheln{margin:0 0 40px}
+.kacheln{margin:0 0 40px;display:flex;flex-wrap:wrap;justify-content:center}
+.kacheln>*{flex:0 1 calc((100% - 66px) / 4);min-width:230px}
+@media (max-width:1100px){.kacheln>*{flex-basis:calc((100% - 44px) / 3)}}
+@media (max-width:820px){.kacheln>*{flex-basis:calc((100% - 22px) / 2)}}
+@media (max-width:540px){.kacheln>*{flex-basis:100%}}
 .kacheln .tile .tile-kopf{min-height:84px}
 .kacheln .tile h2{font-size:1.2rem}
 .kacheln .tile p{font-size:.95rem}
@@ -493,6 +497,64 @@ details.word-pos[open] summary{margin-bottom:.6rem}
 .anrede-gleich>.karte>.feedback{order:1}
 .anrede-gleich>.karte>input{order:2;margin-top:auto}
 .anrede-gleich>.karte>.knopfreihe{order:3}
+/* ---------- Kapitel 5: Perspektivenwechsel ---------- */
+.schreibtisch{background:color-mix(in srgb,var(--braun) 22%,#fff);border:var(--rand);border-radius:18px;padding:14px 18px 22px;margin:.3rem 0 1rem;box-shadow:inset 0 -6px 0 color-mix(in srgb,var(--braun) 35%,#fff)}
+.rollenschild{display:inline-block;background:var(--tinte);color:#fff;border-radius:99px;padding:6px 16px;font-weight:600;margin-bottom:16px;transform:rotate(-1deg)}
+.rollenschild b{color:var(--gelb)}
+.schreibtisch .ab blockquote{position:relative;background:#fff;border:2px solid var(--tinte);border-radius:4px;padding:22px 18px 50px;box-shadow:4px 5px 0 rgba(21,21,21,.25);transition:transform .3s}
+.schreibtisch .ab blockquote:first-child{transform:rotate(-1.6deg)}
+.schreibtisch .ab blockquote:last-child{transform:rotate(1.2deg)}
+.schreibtisch .ab blockquote:hover{transform:rotate(0) translateY(-3px)}
+.bueroklammer{position:absolute;top:-14px;left:16px;font-size:1.6rem;font-style:normal;transform:rotate(-20deg)}
+.stempel{position:absolute;right:14px;bottom:10px;font:800 1.15rem/1 var(--font);font-style:normal;text-transform:uppercase;letter-spacing:.06em;border:3px solid currentColor;border-radius:8px;padding:5px 10px;opacity:0;transform:rotate(-12deg) scale(2.2);pointer-events:none;background:rgba(255,255,255,.75)}
+.stempel.st-rot{color:#d22a4a}.stempel.st-gruen{color:#2f8a52}
+.gestempelt .stempel{animation:stempeln .45s cubic-bezier(.3,1.6,.5,1) forwards}
+.gestempelt blockquote:last-child .stempel{animation-delay:.35s}
+@keyframes stempeln{to{opacity:.92;transform:rotate(-12deg) scale(1)}}
+.pruef-fragen{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:.4rem 0 1rem}
+.pruef-fragen>div{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:170px;gap:4px}
+.pruef-fragen>div span{width:58px;height:58px;border-radius:50%;border:2px solid var(--tinte);background:color-mix(in srgb,var(--lachs) 35%,#fff);display:grid;place-items:center;font-size:1.6rem;box-shadow:var(--schatten-klein)}
+.pruef-fragen>i{font-style:normal;font-size:1.4rem;color:var(--grau)}
+.beleg-stufen{align-items:end}
+.beleg-stufen>div{--c:var(--rot);background:color-mix(in srgb,var(--c) 18%,#fff);border:var(--rand);border-radius:14px;box-shadow:var(--schatten-klein);animation:saeule-auf .6s cubic-bezier(.2,.8,.3,1.2) both}
+.beleg-stufen>.stufe-0{min-height:120px}
+.beleg-stufen>.stufe-1{--c:var(--gelb);min-height:150px;animation-delay:.1s}
+.beleg-stufen>.stufe-2{--c:var(--gruen);min-height:180px;animation-delay:.2s}
+.beleg-stufen b{font-size:1.08rem}
+.punkte{display:flex;gap:5px;margin-bottom:6px}
+.punkte i{width:14px;height:14px;border-radius:50%;border:2px solid var(--tinte);background:#fff}
+.punkte i.an{background:var(--c)}
+.punkte i.halb{background:linear-gradient(90deg,var(--c) 50%,#fff 50%)}
+@media (max-width:700px){.beleg-stufen>div{min-height:0!important}}
+#floskeln .knopfreihe button.rot[aria-pressed="true"]{background:var(--rot);color:#fff}
+#floskeln .knopfreihe button.gelb[aria-pressed="true"]{background:var(--gelb)}
+#floskeln .knopfreihe button.gruen[aria-pressed="true"]{background:var(--gruen);color:#fff}
+.bewerbungen{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:800px){.bewerbungen{grid-template-columns:1fr}}
+.mappe{background:color-mix(in srgb,var(--c) 22%,#fff);border:var(--rand);border-radius:6px 18px 6px 6px;box-shadow:var(--schatten-klein);padding:10px 12px 12px;animation:saeule-auf .6s cubic-bezier(.2,.8,.3,1.2) both}
+.mappe:nth-child(2){animation-delay:.1s}.mappe:nth-child(3){animation-delay:.2s}
+.mappe-kopf{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.mappe-kopf b{display:block;font-size:1.05rem;margin:0}
+.mappe-kopf small{color:#555}
+.mappe blockquote{margin:0;background:#fff;border:2px solid var(--tinte);border-radius:4px;padding:10px 12px;font-size:.93rem;box-shadow:none}
+.avatar{flex:none;width:38px;height:38px;border-radius:50%;background:var(--c);border:2px solid var(--tinte);display:inline-grid;place-items:center;font:800 1.05rem/1 var(--font);color:var(--tinte)}
+.m-name{white-space:nowrap}.m-name .avatar{width:28px;height:28px;font-size:.85rem;margin-right:8px;vertical-align:middle}
+.podest{margin-top:14px;text-align:center}
+.podest-titel{font-weight:800;margin:0 0 8px}
+.podest-reihe{display:flex;justify-content:center;align-items:flex-end;gap:10px}
+.podest-platz{display:flex;flex-direction:column;align-items:center;gap:4px;width:130px;animation:saeule-auf .6s cubic-bezier(.2,.8,.3,1.2) both}
+.podest-platz.p1{animation-delay:.3s}.podest-platz.p3{animation-delay:.15s}
+.podest-stufe{width:100%;border:var(--rand);border-radius:10px 10px 0 0;background:color-mix(in srgb,var(--c) 45%,#fff);display:grid;place-items:center;font:800 1.6rem/1 var(--font)}
+.p1 .podest-stufe{height:96px}.p2 .podest-stufe{height:68px}.p3 .podest-stufe{height:46px}
+.podest-platz small{font-size:.8rem;color:#444}
+.beleg-farbe{position:relative;background:color-mix(in srgb,var(--c) 20%,#fff);box-shadow:var(--schatten-klein);padding-top:14px}
+.beleg-farbe legend{background:var(--c);border:2px solid var(--tinte);border-radius:99px;padding:2px 12px}
+.beleg-farbe .beleg-stand{position:absolute;top:-16px;right:12px;margin:0;font:800 .78rem/1 var(--font);text-transform:uppercase;letter-spacing:.05em;border:2.5px solid currentColor;border-radius:6px;padding:5px 8px;transform:rotate(6deg);background:#fff;color:#d22a4a}
+.beleg-farbe .beleg-stand.s1{color:#a8770a;background:#fff}
+.beleg-farbe .beleg-stand.s2{color:#2f8a52;background:#fff}
+.beleg-stand.neu{animation:stempel-neu .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes stempel-neu{from{transform:rotate(6deg) scale(1.8);opacity:0}to{transform:rotate(6deg) scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.gestempelt .stempel{animation:none;opacity:.92;transform:rotate(-12deg)}.beleg-stufen>div,.mappe,.podest-platz,.beleg-stand.neu{animation:none}}
 /* Kapitel 7: vom PDF zum Brief */
 .pdf-karten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:.6rem 0}
 @media (max-width:700px){.pdf-karten{grid-template-columns:1fr}}
@@ -925,9 +987,12 @@ details.word-pos[open] summary{margin-bottom:.6rem}
   <div class="lernziele" data-lz='[["Analysieren","Floskeln, halbe Belege und Belege unterscheiden."],["Bewerten","drei Bewerbungen nach Kriterien vergleichen und eine Reihung begründen."],["Erschaffen","drei eigene Stärken mit konkreten Belegen formulieren und als Material für die Bewerbung sichern."]]'></div>
 
   <div class="aufgabe" data-pw="P" data-n="1" data-s="1" data-phase="Einstieg" data-t="Welche Aussage überzeugt dich mehr?">
-    <div class="ab">
-      <blockquote><b>Variante A</b>Ich bin motiviert, teamfähig, zuverlässig und lernbereit.</blockquote>
-      <blockquote><b>Variante B</b>Bei schulischen Gruppenprojekten übernehme ich gerne organisatorische Aufgaben und achte darauf, dass vereinbarte Termine eingehalten werden.</blockquote>
+    <div class="schreibtisch">
+      <div class="rollenschild"><span aria-hidden="true">🧑‍💼</span> Du bist jetzt <b>Personalchef*in</b>. Zwei Sätze aus zwei Bewerbungen liegen vor dir.</div>
+      <div class="ab" id="ab-zettel">
+        <blockquote><span class="bueroklammer" aria-hidden="true">📎</span><b>Variante A</b>Ich bin motiviert, teamfähig, zuverlässig und lernbereit.<span class="stempel st-rot" aria-hidden="true">Floskel</span></blockquote>
+        <blockquote><span class="bueroklammer" aria-hidden="true">📎</span><b>Variante B</b>Bei schulischen Gruppenprojekten übernehme ich gerne organisatorische Aufgaben und achte darauf, dass vereinbarte Termine eingehalten werden.<span class="stempel st-gruen" aria-hidden="true">Überzeugt!</span></blockquote>
+      </div>
     </div>
     <div class="knopfreihe">
       <button type="button" class="hell" data-ab="A">A überzeugt mich mehr</button>
@@ -940,11 +1005,16 @@ details.word-pos[open] summary{margin-bottom:.6rem}
   </div>
 
   <div class="aufgabe" data-pw="P" data-n="2" data-s="1" data-phase="Erarbeitung" data-t="Floskel, halber Beleg oder Beleg?">
-    <p>Stell dir vor, 40 Bewerbungen liegen auf deinem Tisch. Prüfe jede Aussage mit drei Fragen: <b>Wo?</b> · <b>Was genau habe ich getan?</b> · <b>Was ist dabei herausgekommen?</b></p>
+    <p>Stell dir vor, 40 Bewerbungen liegen auf deinem Tisch. Prüfe jede Aussage mit drei Fragen:</p>
+    <div class="pruef-fragen">
+      <div><span aria-hidden="true">📍</span><b>Wo?</b></div><i aria-hidden="true">→</i>
+      <div><span aria-hidden="true">🛠️</span><b>Was genau habe ich getan?</b></div><i aria-hidden="true">→</i>
+      <div><span aria-hidden="true">🏁</span><b>Was ist dabei herausgekommen?</b></div>
+    </div>
     <div class="beleg-stufen">
-      <div><b>Floskel</b>Nur eine Behauptung. Keine der drei Fragen wird beantwortet.</div>
-      <div><b>halber Beleg</b>Eine Situation wird genannt, aber offen bleibt, was du genau getan hast oder was herausgekommen ist.</div>
-      <div><b>Beleg</b>Alle drei Fragen sind beantwortet. Man kann die Situation vor sich sehen.</div>
+      <div class="stufe-0"><span class="punkte" aria-label="0 von 3 Fragen beantwortet"><i></i><i></i><i></i></span><b>Floskel</b>Nur eine Behauptung. Keine der drei Fragen wird beantwortet.</div>
+      <div class="stufe-1"><span class="punkte" aria-label="1 bis 2 von 3 Fragen beantwortet"><i class="an"></i><i class="halb"></i><i></i></span><b>halber Beleg</b>Eine Situation wird genannt, aber offen bleibt, was du genau getan hast oder was herausgekommen ist.</div>
+      <div class="stufe-2"><span class="punkte" aria-label="3 von 3 Fragen beantwortet"><i class="an"></i><i class="an"></i><i class="an"></i></span><b>Beleg</b>Alle drei Fragen sind beantwortet. Man kann die Situation vor sich sehen.</div>
     </div>
     <div class="karten" id="floskeln"></div>
   </div>
@@ -2276,6 +2346,7 @@ const abPruefen = () => { $('#ab-aufloesen').disabled = !(abWahl && $('#ab-grund
 $$('[data-ab]').forEach(b => b.addEventListener('click', () => { druecke($$('[data-ab]'), b); abWahl = b.dataset.ab; abPruefen(); }));
 $('#ab-grund').addEventListener('input', abPruefen);
 $('#ab-aufloesen').onclick = () => {
+  $('#ab-zettel').classList.add('gestempelt');
   $('#ab-fb').textContent = abWahl === 'B'
     ? '👍 Die meisten Personalchef*innen sehen es so: B zeigt eine Situation, in der man die Stärke sehen kann. Das ist glaubwürdig und bleibt hängen. Vergleiche mit deiner Begründung.'
     : '🤔 A klingt gut, aber das schreiben fast alle. Woran erkennt man, dass es stimmt? B liefert einen Beleg. Passt deine Begründung trotzdem? Besprich es mit deiner Sitznachbarin oder deinem Sitznachbarn.';
@@ -2291,21 +2362,22 @@ quiz('#floskeln', [
   { text: '„Ich arbeite gerne mit Menschen, weil ich ein offener Mensch bin.“', richtig: 0, erkl: 'Eine Floskel wird mit einer zweiten Floskel begründet. Keine Situation, kein Ergebnis.' },
   { text: '„Ich bin verantwortungsbewusst, das zeigt sich bei meinen Aufgaben in der Klasse.“', richtig: 1, erkl: 'Die Situation ist angedeutet (Klasse), aber welche Aufgaben genau, und was ist dabei herausgekommen?' },
   { text: '„Als stellvertretende Klassensprecherin habe ich das Geld für den Wandertag eingesammelt, eine Liste geführt und alles vollständig abgegeben.“', richtig: 2, erkl: 'Wo, was genau und Ergebnis: Verantwortung wird gezeigt, ohne dass das Wort vorkommt.' }
-], ['Floskel', 'halber Beleg', 'Beleg']);
+], ['Floskel', 'halber Beleg', 'Beleg'], ['rot', 'gelb', 'gruen']);
 
 /* ---------- Kapitel 5: Die Personalabteilung entscheidet ---------- */
 const BEWERBER = [
-  { name: 'Jonas', text: 'Grafik ist meine große Leidenschaft, und ich wollte schon immer in diesem Bereich arbeiten. Ich bin motiviert, kreativ und teamfähig. Außerdem bin ich zuverlässig, lerne schnell und bringe stets vollen Einsatz.' },
-  { name: 'Mira', text: 'Seit zwei Jahren trage ich jeden Samstag um sechs Uhr früh Zeitungen aus und war dabei kein einziges Mal zu spät. In meinem Fußballverein bin ich Kapitänin und sorge dafür, dass alle wissen, wann das Training stattfindet.' },
-  { name: 'Selin', text: 'Für unser Schulfest habe ich mit Canva drei Plakate gemacht. Zwei davon hängen jetzt im Stiegenhaus. Dabei habe ich gemerkt, dass mir Gestalten mehr Spaß macht, wenn es einen Zweck hat. Auf Ihrer Homepage habe ich die Plakate für den Linzer Sportverein gesehen. So etwas möchte ich lernen.' }
+  { name: 'Jonas', farbe: 'var(--gelb)', text: 'Grafik ist meine große Leidenschaft, und ich wollte schon immer in diesem Bereich arbeiten. Ich bin motiviert, kreativ und teamfähig. Außerdem bin ich zuverlässig, lerne schnell und bringe stets vollen Einsatz.' },
+  { name: 'Mira', farbe: 'var(--blau)', text: 'Seit zwei Jahren trage ich jeden Samstag um sechs Uhr früh Zeitungen aus und war dabei kein einziges Mal zu spät. In meinem Fußballverein bin ich Kapitänin und sorge dafür, dass alle wissen, wann das Training stattfindet.' },
+  { name: 'Selin', farbe: 'var(--lila)', text: 'Für unser Schulfest habe ich mit Canva drei Plakate gemacht. Zwei davon hängen jetzt im Stiegenhaus. Dabei habe ich gemerkt, dass mir Gestalten mehr Spaß macht, wenn es einen Zweck hat. Auf Ihrer Homepage habe ich die Plakate für den Linzer Sportverein gesehen. So etwas möchte ich lernen.' }
 ];
 const KRITERIEN = ['Mit Beispiel belegt?', 'Bezug zum Grafikstudio?', 'Glaubwürdig?'];
 const EXPERTIN = { Jonas: ['✗', '~', '~', 3], Mira: ['✓', '✗', '✓', 2], Selin: ['✓', '✓', '✓', 1] };
-$('#bewerbungen').innerHTML = BEWERBER.map(b => `<blockquote><b>${b.name}</b>${b.text}</blockquote>`).join('');
+const avatar = b => `<span class="avatar" style="--c:${b.farbe}" aria-hidden="true">${b.name[0]}</span>`;
+$('#bewerbungen').innerHTML = BEWERBER.map(b => `<div class="mappe" style="--c:${b.farbe}"><div class="mappe-kopf">${avatar(b)}<span><b>${b.name}</b><small>Bewerbung · Hauptteil</small></span></div><blockquote>${b.text}</blockquote></div>`).join('');
 const WERTE = [['', '–'], ['✓', '✓ ja'], ['~', '~ teilweise'], ['✗', '✗ nein']];
 const auswahl = (opts, label) => `<select aria-label="${label}">${opts.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select>`;
 $('#matrix').innerHTML = '<thead><tr><th>Bewerbung</th>' + KRITERIEN.map(k => `<th>${k}</th>`).join('') + '<th>Platz</th></tr></thead><tbody>' +
-  BEWERBER.map(b => `<tr data-name="${b.name}"><td><b>${b.name}</b></td>` +
+  BEWERBER.map(b => `<tr data-name="${b.name}"><td class="m-name">${avatar(b)}<b>${b.name}</b></td>` +
     KRITERIEN.map(k => `<td>${auswahl(WERTE, b.name + ': ' + k)}</td>`).join('') +
     `<td class="platz">${auswahl([['', '–'], ['1', '1'], ['2', '2'], ['3', '3']], 'Platz für ' + b.name)}</td></tr>`).join('') + '</tbody>';
 const plaetze = () => $$('#matrix td.platz select').map(s => s.value);
@@ -2324,7 +2396,9 @@ $('#m-vergleich').onclick = () => {
       td.appendChild(el('span', { class: 'experte' }, 'Personalchefin: ' + wert));
     });
   });
-  $('#m-fb').innerHTML = `<div class="vergleich-text"><p><b>${gleich} von 12</b> Einschätzungen stimmen mit der Personalchefin überein.</p>
+  const eigen = Object.fromEntries($$('#matrix tbody tr').map(tr => [tr.dataset.name, tr.querySelector('td.platz select').value]));
+  const stufe = n => { const b = BEWERBER.find(x => x.name === n), pl = EXPERTIN[n][3]; return `<div class="podest-platz p${pl}" style="--c:${b.farbe}">${avatar(b)}<b>${n}</b><div class="podest-stufe">${pl}</div><small>${eigen[n] === String(pl) ? '✅ wie du' : 'du: Platz ' + eigen[n]}</small></div>`; };
+  $('#m-fb').innerHTML = `<div class="podest" aria-label="Reihung der Personalchefin"><p class="podest-titel">🏆 So reiht die Personalchefin</p><div class="podest-reihe">${['Mira', 'Selin', 'Jonas'].map(stufe).join('')}</div></div><div class="vergleich-text"><p><b>${gleich} von 12</b> Einschätzungen stimmen mit der Personalchefin überein.</p>
     <ul><li><b>Platz 1: Selin.</b> Einfache Sprache, aber alles stimmt: ein Beleg, ein ehrlicher Gedanke dazu und ein konkreter Bezug zu unserer Arbeit. Sie hat sich unsere Homepage wirklich angesehen.</li>
     <li><b>Platz 2: Mira.</b> Starke Belege für Zuverlässigkeit und Verantwortung, das ist in jedem Betrieb viel wert. Aber warum gerade Grafik? Der Bezug fehlt.</li>
     <li><b>Platz 3: Jonas.</b> Klingt am flüssigsten, sagt aber am wenigsten. Jeder Satz könnte in jeder Bewerbung stehen. „Leidenschaft“ ohne ein einziges Beispiel glaubt man nicht.</li></ul>
@@ -2778,8 +2852,8 @@ const BELEG_FELDER = [
   ['satz', 'Mein Beleg als Satz für den Brief', ['', '', '']]
 ];
 for (let i = 0; i < 3; i++) {
-  const f = el('fieldset', { class: 'beleg' });
-  f.innerHTML = `<legend>Beleg ${i + 1} <span class="beleg-stand" data-stand="${i}">Floskel</span></legend>` + BELEG_FELDER.map(([k, l, ph]) =>
+  const f = el('fieldset', { class: 'beleg beleg-farbe', style: `--c:var(--${['gelb', 'lila', 'blau'][i]})` });
+  f.innerHTML = `<legend>Beleg ${i + 1}</legend><span class="beleg-stand s0" data-stand="${i}" aria-live="polite">Floskel</span>` + BELEG_FELDER.map(([k, l, ph]) =>
     k === 'satz' ? `<label>${l}<textarea rows="2" data-bl="${k}" data-i="${i}" placeholder="Bei/In … habe ich …, dabei …"></textarea></label>`
       : `<label>${l}<input type="text" data-bl="${k}" data-i="${i}" placeholder="${ph[i]}" autocomplete="off"></label>`).join('');
   $('#belege').appendChild(f);
@@ -2792,8 +2866,8 @@ function belegStufe(i) {
 $('#belege').addEventListener('input', e => {
   const i = e.target.dataset.i; if (i == null) return;
   const st = belegStufe(i), m = $(`[data-stand="${i}"]`);
-  m.textContent = ['Floskel', 'halber Beleg', 'Beleg ✅'][st];
-  m.className = 'beleg-stand s' + st;
+  const neu = ['Floskel', 'halber Beleg', 'Beleg ✅'][st];
+  if (m.textContent !== neu) { m.textContent = neu; m.className = 'beleg-stand s' + st; void m.offsetWidth; m.classList.add('neu'); }
 });
 
 /* ---------- PDF für Steckbrief und Belege ---------- */
