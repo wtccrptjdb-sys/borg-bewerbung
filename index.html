@@ -219,7 +219,12 @@ input[type=text],select,textarea{font:inherit;width:100%;padding:.5rem .7rem;bor
 .pfad{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .pfad li{border:2px solid var(--tinte);border-left:12px solid var(--f);border-radius:12px;padding:6px 10px;font-size:.95rem}
 .pfad li b{display:block}
-.legende{list-style:none;padding:0;margin:0;display:grid;gap:9px;font-size:.95rem}
+.legende{display:grid;grid-template-columns:auto 1fr;gap:12px 10px;margin:0;font-size:.92rem;align-items:center}
+.legende dt{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--grau)}
+.legende dd{margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.legende dd>span{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:.8rem;font-weight:600;white-space:nowrap}
+.legende dt{align-self:center}
+.legende-regel{margin:14px 0 0;padding:8px 12px;background:var(--warn-soft);border:2px solid var(--tinte);border-radius:12px;font-size:.92rem}
 
 /* ---------- Lernziele, Aufgaben ---------- */
 .lernziele{border:var(--rand);border-radius:16px;background:#fff;box-shadow:var(--schatten-klein);padding:12px 16px;margin:0 0 20px}
@@ -374,12 +379,15 @@ input[type=text],select,textarea{font:inherit;width:100%;padding:.5rem .7rem;bor
     </div>
     <div class="org-karte">
       <h3>🔣 So liest du die Aufgaben</h3>
-      <ul class="legende">
-        <li><span class="pw p">P</span> Pflichtaufgabe <span class="pw">W</span> Wahlaufgabe</li>
-        <li><span class="niveau">★☆☆</span> Einstieg · <span class="niveau">★★☆</span> Standard · <span class="niveau">★★★</span> Profi</li>
-        <li><span class="sozial">👤</span> allein · <span class="sozial">👥</span> zu zweit · <span class="sozial">👥👥</span> in der Gruppe</li>
-        <li>Erst <b>entscheiden</b>, dann <b>auswerten</b>: Die Lösung siehst du erst, wenn du dich festgelegt hast.</li>
-      </ul>
+      <dl class="legende">
+        <dt>Aufgabe</dt>
+        <dd><span><span class="pw p">P</span> Pflicht</span><span><span class="pw">W</span> Wahl</span></dd>
+        <dt>Niveau</dt>
+        <dd><span><span class="niveau">★☆☆</span> leicht</span><span><span class="niveau">★★☆</span> mittel</span><span><span class="niveau">★★★</span> Profi</span></dd>
+        <dt>Arbeitsform</dt>
+        <dd><span><span class="sozial">👤</span> allein</span><span><span class="sozial">👥</span> zu zweit</span><span><span class="sozial">👥👥</span> Gruppe</span></dd>
+      </dl>
+      <p class="legende-regel">☝️ <b>Erst entscheiden, dann auswerten.</b> Die Lösung siehst du erst, wenn du dich festgelegt hast.</p>
     </div>
   </div>
 </section>
