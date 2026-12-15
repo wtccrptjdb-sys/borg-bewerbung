@@ -187,6 +187,8 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus
 .ab blockquote:last-child{background:#e3f4e8}
 .ab b{display:block;font-style:normal;margin-bottom:.3rem}
 .raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.raster.raster-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:800px){.raster.raster-3{grid-template-columns:1fr}}
 .raster .tipp{margin:0;background:#fff}
 .raster h4{margin:0 0 .4rem}
 table{border-collapse:separate;border-spacing:0;width:100%;font-size:.95rem;border:var(--rand);border-radius:14px;overflow:hidden;box-shadow:var(--schatten-klein)}
@@ -426,47 +428,12 @@ input[type=text],select,textarea{font:inherit;width:100%;padding:.5rem .7rem;bor
 .word-pos img{display:block;width:100%;height:auto;border:2px solid var(--tinte);border-radius:10px;background:#fff}
 .word-pos figcaption{font-size:.85rem;color:var(--grau);margin-top:.2rem}
 /* ---------- Kapitel 9: Deckblatt ---------- */
-.db-galerie{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:16px;margin:.6rem 0 1rem}
+.db-galerie{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:.6rem 0 1rem;max-width:760px}
+@media (max-width:560px){.db-galerie{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.db-bsp{position:relative}
+.db-nr{position:absolute;top:-10px;left:-10px;width:30px;height:30px;border-radius:50%;background:var(--orange);color:#fff;border:2px solid var(--tinte);display:grid;place-items:center;font-weight:800}
 .db-bsp{margin:0}
 .db-bsp img{display:block;width:100%;height:auto;border:2px solid var(--tinte);box-shadow:4px 4px 0 rgba(21,21,21,.8);background:#fff}
-.db-bsp figcaption{font-size:.86rem;margin-top:.4rem;line-height:1.35}
-.db-bsp figcaption b{display:block}
-.db-mock{position:relative;aspect-ratio:210/297;background:#fff;container-type:inline-size;border:2px solid var(--tinte);box-shadow:4px 4px 0 rgba(21,21,21,.8);overflow:hidden;color:#1b1b1b;font-family:Arial,sans-serif;display:flex;flex-direction:column}
-.db-mock .m-weiss{display:flex;justify-content:space-between;align-items:center;padding:6cqw 10cqw 5cqw}
-.db-mock .m-logo{display:inline-block;border:.5cqw dashed;border-radius:1cqw;padding:1.4cqw 3cqw;font:700 3cqw Arial,sans-serif;letter-spacing:.1em}
-.db-mock .m-klein{font:700 2.2cqw Arial,sans-serif;letter-spacing:.18em;color:#555}
-.db-mock .m-kopf{padding:6cqw 10cqw}
-.db-mock .m-links{text-align:left}
-.db-mock .m-zentral{text-align:center;padding:5cqw 10cqw 0}
-.db-mock .m-zentral .m-logo{margin-bottom:2cqw}
-.db-mock .m-titel{font-size:11cqw;line-height:1.05;margin:1.5cqw 0}
-.db-mock .m-unter{font-size:3.2cqw;margin-bottom:2cqw}
-.db-mock .m-strich{width:10cqw;height:.8cqw;margin:2cqw 0}
-.db-mock .m-info-zeile{font-size:2.4cqw;color:#555}
-.db-mock .m-boxen{display:flex;margin-top:3cqw}
-.db-mock .m-boxen span{flex:1;border:.5cqw solid;padding:2cqw;font:700 2.4cqw/1.3 Arial,sans-serif}
-.db-mock .m-boxen span+span{flex:2.3;border-left:none}
-.db-mock .m-voll{height:.5cqw;margin:2cqw 0}
-.db-mock .m-voll.dick{height:1.4cqw;margin:0}
-.db-mock .m-mitte{position:relative;display:flex;justify-content:center;align-items:center;padding:7cqw 0 5cqw;flex:1;min-height:0}
-.db-mock .m-foto{position:relative;z-index:1;width:22cqw;aspect-ratio:3/4;background:#f1f1f1;border:.6cqw solid #bbb;display:grid;place-items:center;font-size:2.4cqw;color:#888}
-.db-mock .m-formen .m-oval{position:absolute;width:62cqw;height:40cqw;border:.4cqw solid;border-radius:50%;left:6cqw}
-.db-mock .m-formen .m-oval.b{left:auto;right:6cqw;width:52cqw;height:38cqw;border-width:.7cqw}
-.db-mock .m-unten{padding:0 10cqw}
-.db-mock .m-name{font-size:5.6cqw;margin:1cqw 0}
-.db-mock .m-daten{font-size:2.4cqw;color:#555}
-.db-mock .m-anl{font:700 2.2cqw Arial,sans-serif;letter-spacing:.06em;margin:3cqw 0 5cqw}
-.db-mock .m-trenn{height:.3cqw;background:#ccc;margin:2.5cqw 0 0}
-.db-mock .m-fuss{display:flex;gap:1cqw;height:2.2cqw;margin-top:auto}
-.db-mock .m-fuss i{display:block}
-.db-mock .m-bild{padding:7cqw 10cqw 6cqw}
-.db-mock .m-kacheln{display:flex;gap:2cqw;padding:2.5cqw;margin-top:4cqw}
-.db-mock .m-kacheln span{flex:1;font:700 2.1cqw Arial,sans-serif;padding:2cqw 1.5cqw;letter-spacing:.08em}
-.db-mock .m-marker{display:flex;flex-wrap:wrap;font:700 3.3cqw Arial,sans-serif}
-.db-mock .m-marker span{padding:.6cqw 1.2cqw}
-.db-mock .m-spalten{display:flex;gap:4cqw;margin-top:5cqw;font-size:2.4cqw}
-.db-mock .m-spalten span{flex:1;border-top:.3cqw solid #777;padding-top:1.2cqw}
-.db-mock .m-spalten b{display:block;font-size:2.1cqw;letter-spacing:.1em}
 .db-farben{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin:.5rem 0}
 .db-farbe{display:grid;grid-template-columns:auto 1fr;gap:4px 8px;align-items:center;background:#fafafa;border:2px solid var(--tinte);border-radius:12px;padding:8px 10px}
 .db-farbe span{grid-column:1/-1;font-weight:700;font-size:.9rem}
@@ -476,9 +443,6 @@ input[type=text],select,textarea{font:inherit;width:100%;padding:.5rem .7rem;bor
 .db-formen-titel{font-weight:600;font-size:.95rem;margin:.6rem 0 0}
 .db-formen{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:0 12px}
 .db-formen .check{margin:.25rem 0;font-weight:500}
-.db-studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:20px;align-items:start;margin:.6rem 0}
-@media (max-width:760px){.db-studio{grid-template-columns:1fr}}
-.db-gross .db-mock{max-width:320px}
 .db-schritte li{margin:0 0 .55rem}
 @media print{.knopfreihe{display:none}.station{break-inside:avoid}}
 </style>
@@ -1138,37 +1102,21 @@ Schreib den Text bitte NICHT neu. Gib mir stattdessen:
         <label>Wirkung: Drei Eigenschaftswörter für den Stil<input type="text" data-db="wirkung" placeholder="z. B. sportlich, kraftvoll, modern"></label>
         <label>⭐ Mein besonderes Gestaltungselement und warum es passt<textarea rows="2" data-db="element" placeholder="z. B. Ellipsen wie Keplers Planetenbahnen, weil die Universität nach Johannes Kepler benannt ist."></textarea></label>
       </fieldset>
+      <fieldset><legend>✏️ Meine Idee für das Deckblatt</legend>
+        <label>So möchte ich Farben, Formen und Schrift anordnen<textarea rows="3" data-db="idee" placeholder="z. B. oben eine gelbe Farbfläche mit „Bewerbung“, darunter das Foto in der Mitte, unten mein Name"></textarea></label>
+        <label class="check"><input type="checkbox" data-db="foto" checked> Mein Foto kommt auf das Deckblatt (dann nicht mehr in den Lebenslauf)</label>
+      </fieldset>
     </form>
-  </div>
-
-  <div class="aufgabe" data-pw="P" data-n="2" data-s="1" data-phase="Entwurf" data-t="Deckblatt-Skizze: Probier Anordnungen aus">
-    <p>Deine Farben und deine Schrift sind schon in der Skizze. Probier die fünf Anordnungen aus und wähle die, die am besten zum <b>Stil</b> deines Unternehmens passt, nicht die, die dir am besten gefällt.</p>
-    <div class="db-studio">
-      <div>
-        <label for="db-layout">Anordnung</label>
-        <select id="db-layout">
-          <option value="band">Farbband: große Farbfläche mit Titel, darunter Infokästen</option>
-          <option value="ruhig">Ruhig: heller Kopfbereich, dünne Akzentlinie, viel Weißraum</option>
-          <option value="zentriert">Zentriert: alles auf der Mittelachse, Formen hinter dem Foto</option>
-          <option value="bild">Bildfläche: Foto oder Farbverlauf oben, Text darauf, Kacheln</option>
-          <option value="kontrast">Kontrast: dunkler Kopf, Großbuchstaben, farbige Markierungen</option>
-        </select>
-        <label class="check"><input type="checkbox" id="db-mitfoto" checked> mit Foto</label>
-        <label for="db-begruendung">Warum passt diese Anordnung zu deinem Unternehmen?</label>
-        <textarea id="db-begruendung" rows="3" placeholder="Die Website arbeitet mit …, deshalb …"></textarea>
-        <p class="muted small">Die Skizze ist nur ein Entwurf zum Planen. Das echte Deckblatt baust du in Word, mit dem echten Logo und deinen echten Angaben.</p>
-      </div>
-      <div class="db-gross" id="db-vorschau" aria-label="Skizze deines Deckblatts"></div>
-    </div>
     <div class="pdf-zeile">
       <label>Dein Vor- und Nachname für das PDF<input type="text" id="db-name" autocomplete="off"></label>
-      <div class="knopfreihe"><button type="button" id="db-pdf">📄 Design-Steckbrief als PDF speichern</button></div>
+      <div class="knopfreihe"><button type="button" id="db-pdf">📄 Design-Detektiv als PDF speichern</button></div>
     </div>
     <div class="feedback" id="db-fb" aria-live="polite"></div>
+    <p class="muted small">🔒 Nichts wird gespeichert. Speichere das PDF, dann hast du beim Gestalten in Word alle Farben und Ideen vor dir.</p>
   </div>
 
   <h3>Gestaltungsregeln für ein professionelles Deckblatt</h3>
-  <div class="raster">
+  <div class="raster raster-3">
     <div class="tipp"><h4>🎨 Farben aus dem Logo</h4><b>2 bis 3 Farben</b>, genau die des Unternehmens (Hex-Code). Dazu Weiß, Schwarz oder Grau. Keine Regenbogen-Effekte.</div>
     <div class="tipp"><h4>🔤 Höchstens 2 Schriften</h4>Wähle eine Schrift, die der Website ähnelt: kräftig, dünn oder mit Serifen. Schreib- und Zierschriften wirken unseriös.</div>
     <div class="tipp"><h4>📏 Klare Rangordnung</h4>„Bewerbung“ ist am größten, dein Name am zweitgrößten, alles andere klein. So findet das Auge sofort das Wichtigste.</div>
@@ -1191,13 +1139,9 @@ Schreib den Text bitte NICHT neu. Gib mir stattdessen:
       <li><b>Als PDF speichern:</b> <i>Datei → Speichern unter → Dateityp PDF</i>. Nur so sieht das Deckblatt bei allen genau gleich aus.</li>
     </ol>
     <div class="tipps-paar">
-      <div class="hilfe">Fang mit der Anordnung aus deiner Skizze an: zuerst die großen Farbflächen, dann Logo und Titel, zuletzt die kleinen Angaben. Platzhalter in eckigen Klammern [ ] müssen am Ende alle ersetzt sein.</div>
+      <div class="hilfe">Fang mit deiner Idee aus dem Design-Detektiv an: zuerst die großen Farbflächen, dann Logo und Titel, zuletzt die kleinen Angaben. Platzhalter in eckigen Klammern [ ] müssen am Ende alle ersetzt sein.</div>
       <div class="profi">Übertrag ein Gestaltungselement der Website (z. B. eine Form, eine Linie, eine Kachel) so auf dein Deckblatt, dass man das Unternehmen auch <b>ohne Logo</b> erkennt.</div>
     </div>
-  </div>
-
-  <div class="aufgabe" data-pw="P" data-n="2" data-s="2" data-phase="Feedback" data-t="Der Logo-Test">
-    <p>Halte auf deinem fertigen Deckblatt das Logo und den Firmennamen zu und zeig es deiner Sitznachbarin oder deinem Sitznachbarn zusammen mit der Website. <b>Erkennt sie oder er das Unternehmen trotzdem?</b> Woran? Wenn nicht: Welche Farbe, Form oder Schrift fehlt noch?</p>
   </div>
 
   <div class="aufgabe" data-pw="P" data-n="1" data-s="1" data-phase="Kontrolle" data-t="Deckblatt-Check">
@@ -2352,54 +2296,6 @@ quiz('#ll-quiz', [
 });
 
 /* ---------- Kapitel 9: Deckblatt ---------- */
-const DB_SCHRIFT = {
-  sans: `font-family:Arial,'Helvetica Neue',sans-serif;font-weight:700`,
-  fett: `font-family:'Arial Black','Arial Bold',Arial,sans-serif;font-weight:900`,
-  duenn: `font-family:'Segoe UI Light','Calibri Light','Helvetica Neue',Arial,sans-serif;font-weight:300`,
-  serif: `font-family:Georgia,Cambria,'Times New Roman',serif;font-weight:400`
-};
-const dunkel = hex => { const n = parseInt(hex.slice(1), 16), r = n >> 16, g = n >> 8 & 255, b = n & 255; return (r * 299 + g * 587 + b * 114) / 1000 < 150; };
-const auf = hex => dunkel(hex) ? '#fff' : '#1b1b1b';
-// Skizze eines Deckblatts: Logo, Fotos und Angaben sind Platzhalter
-function deckblattSkizze(o) {
-  const { f1, f2, f3 } = o, t = DB_SCHRIFT[o.schrift] || DB_SCHRIFT.sans;
-  const titel = o.gross ? 'BEWERBUNG' : 'Bewerbung', sp = o.gross ? 'letter-spacing:.12em;' : '';
-  const firma = esc(o.firma || '[Unternehmen]');
-  const foto = o.foto === false ? '' : `<div class="m-foto" style="border-color:${o.fotoRand || '#bbb'}">Foto</div>`;
-  const ich = `<div class="m-name" style="${t};color:${o.nameFarbe || '#1b1b1b'};${sp}">${o.gross ? '[VORNAME NACHNAME]' : '[Vorname Nachname]'}</div><div class="m-daten">[Adresse] · [Telefon] · [E-Mail]</div>`;
-  const anl = farbe => `<div class="m-anl" style="color:${farbe || '#555'}">Anlagen: Bewerbungsschreiben · Lebenslauf · Zeugnis</div>`;
-  const logo = (farbe = '#999') => `<span class="m-logo" style="border-color:${farbe};color:${farbe}">LOGO</span>`;
-  let h = '';
-  switch (o.layout) {
-    case 'ruhig':
-      h = `<div class="m-kopf m-links" style="background:${f3}">${logo()}<div class="m-titel" style="${t};color:${f2};${sp}">${titel}</div><div class="m-strich" style="background:${f1}"></div><div class="m-unter" style="color:${f2}">um ein Ferialpraktikum bei ${firma}</div><div class="m-info-zeile"><b style="color:${f1}">Zeitraum</b> [Juli 2027] <b style="color:${f1}">Bereich</b> […]</div></div>
-        <div class="m-mitte">${foto}</div><div class="m-links m-unten">${ich}<div class="m-trenn"></div>${anl()}</div><div class="m-fuss"><i style="background:${f1};flex:3"></i><i style="background:${f3};flex:2"></i></div>`;
-      break;
-    case 'zentriert':
-      h = `<div class="m-zentral">${logo(f2)}<div class="m-voll" style="background:${f2}"></div><div class="m-klein" style="color:${f2}">BEWERBUNGSUNTERLAGEN</div>
-        <div class="m-titel" style="${t};color:${f2};${sp}">${titel}</div><div class="m-unter">um ein Ferialpraktikum bei ${firma}</div><div class="m-info-zeile">Zeitraum: [ ] | Bereich: [ ] | Ref.-Nr.: [ ]</div></div>
-        <div class="m-mitte m-formen"><i class="m-oval" style="border-color:${f1}"></i><i class="m-oval b" style="border-color:${f2}"></i>${foto}</div><div class="m-zentral">${ich}${anl(f1)}</div>`;
-      break;
-    case 'bild':
-      h = `<div class="m-weiss">${logo(f2)}<span class="m-klein" style="color:${f2}">BEWERBUNGSUNTERLAGEN</span></div>
-        <div class="m-bild" style="background:linear-gradient(135deg,${f1},${f2})"><div class="m-klein" style="color:#fff">FERIALPRAKTIKUM</div><div class="m-titel" style="${t};color:#fff;${sp}">${titel}</div><div class="m-unter" style="color:#fff">um ein Ferialpraktikum bei ${firma}</div>
-        <div class="m-kacheln" style="background:${f2}"><span style="background:${f3};color:${auf(f3)}">Zeitraum</span><span style="background:${f3};color:${auf(f3)}">Bereich</span><span style="background:${f3};color:${auf(f3)}">Standort</span></div></div>
-        <div class="m-mitte">${foto}</div><div class="m-zentral">${ich.replace('color:#1b1b1b', 'color:' + f2)}${anl(f2)}</div><div class="m-fuss"><i style="background:${f3};flex:1"></i><i style="background:${f2};flex:3"></i></div>`;
-      break;
-    case 'kontrast':
-      h = `<div class="m-weiss">${logo('#111')}<span class="m-klein">BEWERBUNGSUNTERLAGEN <b style="background:${f1};color:${auf(f1)};padding:0 .6cqw">2027</b></span></div>
-        <div class="m-kopf m-links" style="background:${f2}"><div class="m-titel" style="${t};color:${auf(f2)};${sp}">${titel}</div><div class="m-marker"><span style="background:#fff;color:#111">FERIALPRAKTIKUM</span><span style="background:${f1};color:${auf(f1)}">${firma.toUpperCase()}</span></div>
-        <div class="m-spalten" style="color:${auf(f2)}"><span><b style="color:${f1}">ZEITRAUM</b>[ ]</span><span><b style="color:${f1}">BEREICH</b>[ ]</span><span><b style="color:${f1}">REF.-NR.</b>[ ]</span></div></div>
-        <div class="m-mitte">${foto.replace('#bbb', f2)}</div><div class="m-zentral">${ich}${anl()}</div><div class="m-fuss"><i style="background:${f2};flex:5"></i><i style="background:${f1};flex:1"></i></div>`;
-      break;
-    default: // band
-      h = `<div class="m-weiss">${logo()}<span class="m-klein">FERIALPRAKTIKUM</span></div>
-        <div class="m-kopf m-links" style="background:${f1};color:${auf(f1)}"><div class="m-klein" style="color:inherit">Bewerbung um ein Ferialpraktikum</div><div class="m-titel" style="${t};${sp}">${titel}</div><div class="m-unter">bei ${firma}</div>
-        <div class="m-boxen"><span style="border-color:${f2};background:${f1};color:${auf(f1)}">Zeitraum<br>[Juli 2027]</span><span style="border-color:${f2};background:#fff;color:#1b1b1b">Bereich<br>[z. B. Logistik]</span></div></div>
-        <div class="m-voll dick" style="background:${f2}"></div><div class="m-mitte">${foto}</div><div class="m-links m-unten">${ich}${anl()}</div><div class="m-fuss"><i style="background:${f1};opacity:.45;flex:1"></i></div>`;
-  }
-  return `<div class="db-mock">${h}</div>`;
-}
 const DB_BEISPIELE = [
   { name: 'Österreichische Post', bild: 'assets/img/deckblatt-post.webp', layout: 'band', f1: '#f9dd4a', f2: '#222222', f3: '#ffffff', schrift: 'fett', firma: 'Österreichische Post AG',
     stil: 'Signalgelb und Schwarz wie Logo und Briefkästen, fette serifenlose Schrift, eckige Kästen.' },
@@ -2414,7 +2310,7 @@ const DB_BEISPIELE = [
   { name: 'UniCredit Bank Austria', bild: 'assets/img/deckblatt-bankaustria.webp', layout: 'band', f1: '#d9291c', f2: '#d9291c', f3: '#ffffff', schrift: 'serif', firma: 'UniCredit Bank Austria AG',
     stil: 'Rot aus dem Logo, Überschrift in einer Serifenschrift: traditionell, seriös, vertrauenswürdig.' }
 ];
-$('#db-galerie').innerHTML = DB_BEISPIELE.map((b, i) => `<figure class="db-bsp"><a href="${b.bild}" target="_blank" rel="noopener" title="Groß anzeigen"><img src="${b.bild}" width="560" height="794" loading="lazy" alt="Beispiel-Deckblatt für ${esc(b.name)}"></a><figcaption><b>${i + 1} · ${esc(b.name)}</b>${esc(b.stil)}</figcaption></figure>`).join('');
+$('#db-galerie').innerHTML = DB_BEISPIELE.map((b, i) => `<figure class="db-bsp"><a href="${b.bild}" target="_blank" rel="noopener" title="Groß anzeigen"><img src="${b.bild}" width="560" height="794" loading="lazy" alt="Beispiel-Deckblatt für ${esc(b.name)}"></a><span class="db-nr">${i + 1}</span></figure>`).join('');
 quiz('#db-quiz', [
   { text: 'Warum sind auf dem Deckblatt für die Johannes Kepler Universität (3) Ellipsen zu sehen?', optionen: ['Ellipsen sind gerade modern.', 'Kepler hat entdeckt, dass Planeten auf Ellipsen kreisen.', 'Das ist das Logo der Universität.'], richtig: 1,
     erkl: 'Ein Gestaltungselement mit Geschichte: Es passt nur zu dieser Universität. Genau so etwas suchst du auf deiner Website.' },
@@ -2429,19 +2325,11 @@ quiz('#db-quiz', [
 ]);
 
 const dbFeld = k => $(`#db-form [data-db="${k}"]`);
-function dbDaten() {
-  return { layout: $('#db-layout').value, f1: dbFeld('f1').value, f2: dbFeld('f2').value, f3: dbFeld('f3').value,
-    schrift: dbFeld('schrift').value, gross: dbFeld('gross').checked, firma: dbFeld('firma').value.trim(), foto: $('#db-mitfoto').checked };
-}
-function dbZeigen() {
-  ['f1', 'f2', 'f3'].forEach(k => { $(`[data-hex="${k}"]`).textContent = dbFeld(k).value.toUpperCase(); });
-  $('#db-vorschau').innerHTML = deckblattSkizze(dbDaten());
-}
-$$('#db-form input, #db-form select, #db-form textarea, #db-layout, #db-mitfoto').forEach(f => f.addEventListener('input', dbZeigen));
-$$('#db-form select, #db-layout').forEach(f => f.addEventListener('change', dbZeigen));
+const dbZeigen = () => ['f1', 'f2', 'f3'].forEach(k => { $(`[data-hex="${k}"]`).textContent = dbFeld(k).value.toUpperCase(); });
+$$('#db-form input[type=color]').forEach(f => f.addEventListener('input', dbZeigen));
 // Firma aus dem Steckbrief übernehmen, solange hier nichts Eigenes steht
 dbFeld('firma').addEventListener('input', e => { e.target.dataset.eigen = '1'; });
-$$('#steckbrief [data-sb="firma"]').forEach(f => f.addEventListener('input', () => { if (!dbFeld('firma').dataset.eigen) { dbFeld('firma').value = f.value; dbZeigen(); } }));
+$$('#steckbrief [data-sb="firma"]').forEach(f => f.addEventListener('input', () => { if (!dbFeld('firma').dataset.eigen) dbFeld('firma').value = f.value; }));
 $('#sb-name').addEventListener('input', () => { if (!$('#db-name').dataset.eigen) $('#db-name').value = $('#sb-name').value; });
 $('#db-name').addEventListener('input', e => { e.target.dataset.eigen = '1'; });
 // Pipette (Chrome, Edge)
@@ -2452,16 +2340,16 @@ if ('EyeDropper' in window) $$('.db-pipette').forEach(b => {
 dbZeigen();
 $('#db-pdf').onclick = () => {
   const fb = $('#db-fb'), name = pdfStart('#db-name', fb); if (!name) return;
-  const d = dbDaten(), formen = $$('#db-form [data-form]').filter(c => c.checked).map(c => c.parentElement.textContent.trim());
-  const lay = $('#db-layout').selectedOptions[0].textContent, schrift = dbFeld('schrift').selectedOptions[0].textContent;
-  const datei = pdfEinfach({ titel: 'Design-Steckbrief für das Deckblatt', name, datei: 'Design', abschnitte: [
-    { titel: 'Unternehmen und Logo', zeilen: [['Unternehmen', d.firma], ['Website', dbFeld('website').value], ['Logo', dbFeld('logo').value]] },
-    { titel: 'Farben (Hex-Codes für Word)', zeilen: [['Hauptfarbe', d.f1.toUpperCase()], ['Zweitfarbe', d.f2.toUpperCase()], ['Hintergrund / Akzent', d.f3.toUpperCase()]] },
-    { titel: 'Schrift, Formen, Bilder', zeilen: [['Schrift', schrift + (d.gross ? ', Überschriften in Großbuchstaben' : '')], ['Formen und Elemente', formen.join(', ')], ['Bildwelt', dbFeld('bilder').value], ['Wirkung', dbFeld('wirkung').value], ['Besonderes Element', dbFeld('element').value]] },
-    { titel: 'Mein Entwurf', zeilen: [['Anordnung', lay], ['Foto', d.foto ? 'ja, am Deckblatt (nicht mehr im Lebenslauf)' : 'nein'], ['Warum passt das?', $('#db-begruendung').value]] }
+  const v = k => dbFeld(k).value.trim();
+  const formen = $$('#db-form [data-form]').filter(c => c.checked).map(c => c.parentElement.textContent.trim());
+  const datei = pdfEinfach({ titel: 'Design-Detektiv: mein Deckblatt', name, datei: 'Design', abschnitte: [
+    { titel: 'Unternehmen und Logo', zeilen: [['Unternehmen', v('firma')], ['Website', v('website')], ['Logo', v('logo')]] },
+    { titel: 'Farben (Hex-Codes für Word)', zeilen: [['Hauptfarbe', v('f1').toUpperCase()], ['Zweitfarbe', v('f2').toUpperCase()], ['Hintergrund / Akzent', v('f3').toUpperCase()]] },
+    { titel: 'Schrift, Formen, Bilder', zeilen: [['Schrift', dbFeld('schrift').selectedOptions[0].textContent + (dbFeld('gross').checked ? ', Überschriften in Großbuchstaben' : '')],
+      ['Formen und Elemente', formen.join(', ')], ['Bildwelt', v('bilder')], ['Wirkung', v('wirkung')], ['Besonderes Element', v('element')]] },
+    { titel: 'Meine Idee für das Deckblatt', zeilen: [['Anordnung', v('idee')], ['Foto', dbFeld('foto').checked ? 'am Deckblatt (nicht mehr im Lebenslauf)' : 'nicht am Deckblatt']] }
   ] });
-  const offen = [['firma', 'Unternehmen'], ['logo', 'Logo'], ['wirkung', 'Wirkung']].filter(([k]) => !dbFeld(k).value.trim()).map(([, l]) => l);
-  if (!$('#db-begruendung').value.trim()) offen.push('Begründung der Anordnung');
+  const offen = [['firma', 'Unternehmen'], ['logo', 'Logo'], ['wirkung', 'Wirkung'], ['idee', 'Idee für das Deckblatt']].filter(([k]) => !v(k)).map(([, l]) => l);
   fb.innerHTML = `📄 <b>${esc(datei)}</b> wurde heruntergeladen (Ordner Downloads).` + (offen.length ? `<br>⚠️ Noch leer: ${offen.join(', ')}.` : '');
   fb.className = 'feedback ' + (offen.length ? '' : 'ok');
 };
@@ -2474,8 +2362,7 @@ $('#db-pdf').onclick = () => {
   'Alles ist an einer Linie ausgerichtet: links oder auf der Mittelachse.',
   'Name, Adresse, Telefon, E-Mail und Anlagen stehen drauf.',
   'Das Foto ist nur einmal in der Mappe (Deckblatt oder Lebenslauf).',
-  'Alle Platzhalter [ ] sind ersetzt.',
-  'Mein Gegenüber hat das Unternehmen beim Logo-Test erkannt.'
+  'Alle Platzhalter [ ] sind ersetzt.'
 ].forEach(t => {
   const l = el('label', { class: 'check' }); l.append(el('input', { type: 'checkbox' }), document.createTextNode(t));
   $('#db-check').appendChild(l);
