@@ -1,6 +1,6 @@
 # Dein Bewerbungsschreiben · BORG Linz
 
-Interaktive Übung (2 × 50 Min.): Fensterkuvert C4 mit Briefbestandteilen und Positionen, Verschiebe-Übung, Erscheinungsbild, Inhalt und Anrede, Perspektivenwechsel, KI als Unterstützung, Bewerbungs-TÜV.
+Interaktive Übung in 9 Kapiteln: Fensterkuvert C4 mit Briefbestandteilen und Positionen, Verschiebe-Übung, Erscheinungsbild, Inhalt und Anrede, Perspektivenwechsel, KI als Unterstützung, eigenes Bewerbungsschreiben, tabellarischer Lebenslauf, Bewerbungs-TÜV.
 
 **Leitgedanke:** KI schreibt nicht meine Bewerbung. KI hilft mir, meine Bewerbung besser zu schreiben.
 

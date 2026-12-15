@@ -160,9 +160,6 @@ input[type=text],select,textarea{font:inherit;width:100%;padding:.5rem .7rem;bor
 .balken{height:18px;background:#fff;border:var(--rand);border-radius:99px;overflow:hidden;margin:.9rem 0 .3rem}
 .balken div{height:100%;width:0;background:var(--gruen);transition:width .3s}
 #plakette{display:none;text-align:center;font-size:1.3rem;font-weight:800;background:var(--gelb);border:var(--rand);border-radius:16px;box-shadow:var(--schatten);padding:14px;margin-top:14px}
-details.card{margin:0 0 34px}
-details summary{cursor:pointer;font-weight:800;font-size:1.1rem}
-details[open] summary{margin-bottom:12px}
 
 /* ---------- Ein Kapitel pro Ansicht ---------- */
 [hidden]{display:none!important}
@@ -179,6 +176,28 @@ details[open] summary{margin-bottom:12px}
 .kapitel-nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px;padding-top:18px;border-top:3px dashed #c9d5db}
 .kapitel-nav .btn.weiter{margin-left:auto;background:var(--naechste,var(--orange));color:var(--tinte)}
 .kapitel-fortschritt{margin-left:auto;font-weight:800;font-size:.85rem;background:#fff;border:2px solid var(--tinte);border-radius:99px;padding:3px 11px;white-space:nowrap}
+/* ---------- Lebenslauf ---------- */
+.ll-wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:22px;align-items:start}
+@media (max-width:900px){.ll-wrap{grid-template-columns:1fr}}
+.ll-bausteine{display:grid;gap:10px}
+.ll-bausteine .karte{font-size:.95rem}
+.ll-bausteine .karte p{margin:0 0 .2rem;font-weight:800}
+.ll-blatt{background:#fff;border:2px solid var(--tinte);box-shadow:6px 6px 0 rgba(21,21,21,.85);padding:28px 30px 30px;font:13.5px/1.45 Arial,"Helvetica Neue",Helvetica,sans-serif;color:#111;min-height:420px}
+.ll-sticky{position:sticky;top:80px}
+.ll-blatt h4{font-size:22px;margin:0 0 2px;letter-spacing:.02em}
+.ll-blatt .ll-name{font-size:15px;font-weight:700;margin:0 0 14px}
+.ll-blatt h5{font-size:13.5px;text-transform:uppercase;letter-spacing:.06em;margin:16px 0 6px;padding-bottom:3px;border-bottom:2px solid #111}
+.ll-blatt table{border:none;box-shadow:none;border-radius:0;font-size:inherit;width:100%}
+.ll-blatt td{background:none;border:none;padding:2px 0;vertical-align:top}
+.ll-blatt td:first-child{width:34%;padding-right:12px;color:#333}
+.ll-blatt .ll-sig{font-family:"Segoe Script","Brush Script MT","Lucida Handwriting",cursive;color:#1d3f8f;font-size:20px;margin:6px 0 0}
+.ll-blatt .ll-leer{color:var(--grau);font-style:italic}
+.ll-form fieldset{border:2px solid var(--tinte);border-radius:14px;padding:6px 14px 12px;margin:0 0 14px;background:#fff}
+.ll-form legend{font-weight:800;padding:0 6px}
+.ll-form label{font-weight:600;font-size:.92rem;margin:.5rem 0 0}
+.ll-form label input{margin-top:.2rem;font-weight:400}
+.ll-zeile{display:grid;grid-template-columns:minmax(0,.42fr) minmax(0,1fr);gap:8px;margin-top:8px}
+.ll-form input::placeholder{color:#9aa6aa}
 @media print{.knopfreihe{display:none}.station{break-inside:avoid}}
 </style>
 </head>
@@ -194,7 +213,8 @@ details[open] summary{margin-bottom:12px}
       <li><a href="#perspektive" style="--f:var(--lachs)">5 Perspektive</a></li>
       <li><a href="#ki" style="--f:var(--oliv)">6 KI</a></li>
       <li><a href="#schreiben" style="--f:var(--braun)">7 Schreiben</a></li>
-      <li><a href="#tuev" style="--f:var(--gruen)">8 TÜV</a></li>
+      <li><a href="#lebenslauf" style="--f:var(--rot)">8 Lebenslauf</a></li>
+      <li><a href="#tuev" style="--f:var(--gruen)">9 TÜV</a></li>
     </ol>
   </nav>
 </header>
@@ -427,6 +447,7 @@ details[open] summary{margin-bottom:12px}
     <li><b>Anrede:</b> mit dem Anrede-Helfer prüfen (Station 4).</li>
     <li><b>Notizen:</b> Warum dieses Unternehmen? Was kann ich? Welches Beispiel belegt das? (Station 5)</li>
     <li><b>Mit KI-Coach arbeiten:</b> Prompt aus Station 6, Fragen ehrlich beantworten, selbst schreiben.</li>
+    <li><b>Lebenslauf:</b> als Beilage erstellen (Station 8).</li>
     <li><b>Feedback holen:</b> Entwurf <i>ohne Namen und Adressen</i> mit dem Feedback-Prompt prüfen lassen.</li>
   </ol>
   <div class="hilfe">Schreib zuerst nur drei Sätze: einen für die Einleitung, einen für den Hauptteil, einen für den Schluss. Dann baust du jeden Satz aus.</div>
@@ -444,9 +465,85 @@ Schreib den Text bitte NICHT neu. Gib mir stattdessen:
   <div class="feedback" id="f-fb" aria-live="polite"></div>
 </section>
 
-<!-- ============ 8 ============ -->
+<!-- ============ Lebenslauf ============ -->
+<section id="lebenslauf" class="card station" style="--f:var(--rot)">
+  <div class="card-kopf"><span class="plakette">📋</span><div><span class="st-nr">Station 8</span><h2>Tabellarischer Lebenslauf <span class="zeit">· 30 Min.</span></h2></div></div>
+  <p>Der Lebenslauf liegt deinem Bewerbungsschreiben bei. Er zeigt auf <b>einen Blick</b>, wer du bist, was du gelernt hast und was du kannst. „Tabellarisch“ heißt: zwei Spalten, keine ganzen Sätze.</p>
+  <p class="frage">Was soll eine Personalchefin in 30 Sekunden über dich erfahren?</p>
+
+  <h3>Der Musterlebenslauf</h3>
+  <div class="ll-wrap">
+    <div class="ll-blatt" id="ll-muster" aria-label="Musterlebenslauf"></div>
+    <div class="ll-bausteine">
+      <div class="karte" style="--f:var(--rot)"><p>👤 Persönliche Daten</p>Name, Adresse, Telefon, E-Mail. Geburtsdatum und Foto sind freiwillig.</div>
+      <div class="karte" style="--f:var(--rot)"><p>🏫 Schulbildung</p><b>Neueste Schule zuerst</b>, dann zurück bis zur Volksschule. Links der Zeitraum, rechts die Schule.</div>
+      <div class="karte" style="--f:var(--rot)"><p>🛠️ Praktische Erfahrung</p>Berufspraktische Tage, Schnuppertage, Ferialjobs, Mithilfe im Verein. Noch nichts davon? Dann lass den Abschnitt weg.</div>
+      <div class="karte" style="--f:var(--rot)"><p>🗣️ Kenntnisse</p>Sprachen mit Niveau (Muttersprache, gute Kenntnisse, Grundkenntnisse) und Computerkenntnisse.</div>
+      <div class="karte" style="--f:var(--rot)"><p>⚽ Interessen und Engagement</p>Konkret statt allgemein: „Volleyball im Verein“ statt „Sport“.</div>
+      <div class="karte" style="--f:var(--rot)"><p>✍️ Ort, Datum, Unterschrift</p>Am Ende, wie beim Bewerbungsschreiben.</div>
+    </div>
+  </div>
+
+  <h3>So gestaltest du ihn</h3>
+  <div class="raster">
+    <div class="tipp"><h4>📊 Zwei Spalten</h4>Links Zeitraum oder Bezeichnung (ca. 4–5 cm breit), rechts die Angaben.<br><i>Word: Einfügen → Tabelle, 2 Spalten, dann Rahmenlinien: Kein Rahmen</i></div>
+    <div class="tipp"><h4>⬆️ Neuestes zuerst</h4>In jedem Abschnitt steht das Aktuellste oben (umgekehrt chronologisch).</div>
+    <div class="tipp"><h4>📅 Einheitliche Daten</h4>Immer gleich schreiben, z. B. <b>09/2026</b> oder „seit 09/2026“.</div>
+    <div class="tipp"><h4>🎨 Passend zum Brief</h4>Gleiche Schrift, gleicher Absender oben, höchstens <b>eine Seite</b>.</div>
+  </div>
+
+  <h3>Gehört das in den Lebenslauf?</h3>
+  <div class="karten ampel" id="ll-quiz"></div>
+  <div class="tipp"><b>Noch nie ein Praktikum gemacht?</b> Dann zählen <b>berufspraktische Tage und Schnuppertage</b>, Mithilfe im <b>Verein</b>, Aufgaben in der <b>Schule</b> (z. B. Klassensprecher*in, Schulfest), <b>Kurse</b> (z. B. Erste-Hilfe-Kurs) und regelmäßige Aufgaben wie <b>Babysitten</b> oder Nachhilfe.</div>
+
+  <h3>Dein Lebenslauf-Baukasten</h3>
+  <p>Füll aus, was du schon weißt. Rechts entsteht dein Entwurf. Danach überträgst du ihn in Word.</p>
+  <div class="hilfe">Die grauen Beispiele in den Feldern zeigen dir, wie es aussehen kann. Leere Felder erscheinen nicht im Entwurf.</div>
+  <p class="muted small">🔒 Deine Angaben bleiben nur in diesem Browserfenster. Du kannst auch Platzhalter wie [Telefon] verwenden.</p>
+  <div class="ll-wrap">
+    <form class="ll-form" id="ll-form" autocomplete="off" onsubmit="return false">
+      <fieldset><legend>👤 Persönliche Daten</legend>
+        <label>Vor- und Nachname<input type="text" data-ll="name" placeholder="Lena Muster"></label>
+        <label>Adresse<input type="text" data-ll="adresse" placeholder="Musterstraße 1, 4020 Linz"></label>
+        <div class="zwei">
+          <label>Telefon<input type="text" data-ll="telefon" placeholder="0664 1234567"></label>
+          <label>E-Mail<input type="text" data-ll="email" placeholder="lena.muster@example.com"></label>
+        </div>
+        <label>Geburtsdatum (freiwillig)<input type="text" data-ll="geburt" placeholder="3. Mai 2011"></label>
+      </fieldset>
+      <fieldset><legend>🏫 Schulbildung (neueste zuerst)</legend>
+        <div class="ll-zeile"><input type="text" data-ll="s1z" placeholder="seit 09/2026" aria-label="Zeitraum 1"><input type="text" data-ll="s1" placeholder="BORG Linz, 5. Klasse" aria-label="Schule 1"></div>
+        <div class="ll-zeile"><input type="text" data-ll="s2z" placeholder="09/2022 – 07/2026" aria-label="Zeitraum 2"><input type="text" data-ll="s2" placeholder="Mittelschule Beispielstadt" aria-label="Schule 2"></div>
+        <div class="ll-zeile"><input type="text" data-ll="s3z" placeholder="09/2018 – 07/2022" aria-label="Zeitraum 3"><input type="text" data-ll="s3" placeholder="Volksschule Beispielstadt" aria-label="Schule 3"></div>
+      </fieldset>
+      <fieldset><legend>🛠️ Praktische Erfahrung (falls vorhanden)</legend>
+        <div class="ll-zeile"><input type="text" data-ll="e1z" placeholder="02/2026" aria-label="Zeitraum Erfahrung 1"><input type="text" data-ll="e1" placeholder="Berufspraktische Tage, Druckerei Beispiel, Linz" aria-label="Erfahrung 1"></div>
+        <div class="ll-zeile"><input type="text" data-ll="e2z" placeholder="seit 2023" aria-label="Zeitraum Erfahrung 2"><input type="text" data-ll="e2" placeholder="Mithilfe beim Training der U10, SV Beispiel" aria-label="Erfahrung 2"></div>
+      </fieldset>
+      <fieldset><legend>🗣️ Kenntnisse</legend>
+        <label>Sprachen<input type="text" data-ll="sprachen" placeholder="Deutsch (Muttersprache), Englisch (gute Kenntnisse)"></label>
+        <label>Computer<input type="text" data-ll="edv" placeholder="Word, PowerPoint, Bildbearbeitung"></label>
+      </fieldset>
+      <fieldset><legend>⚽ Interessen und Engagement</legend>
+        <label>Interessen<input type="text" data-ll="interessen" placeholder="Grafik und Gestaltung, Volleyball, Fotografieren"></label>
+        <label>Engagement (freiwillig)<input type="text" data-ll="engagement" placeholder="Klassensprecherin-Stellvertreterin 2025/26"></label>
+      </fieldset>
+      <fieldset><legend>✍️ Abschluss</legend>
+        <label>Ort und Datum<input type="text" data-ll="ortdatum" placeholder="Linz, 15. Dezember 2026"></label>
+      </fieldset>
+      <div class="knopfreihe"><button type="button" class="hell" id="ll-beispiel">Beispiel einsetzen</button><button type="button" class="hell" id="ll-leeren">Alles leeren</button></div>
+    </form>
+    <div class="ll-blatt ll-sticky" id="ll-vorschau" aria-live="polite" aria-label="Dein Lebenslauf-Entwurf"></div>
+  </div>
+  <div class="profi">Passe deinen Lebenslauf an das Unternehmen an: Welche Erfahrung oder welches Interesse passt am besten zu deinem Praktikum? Das kommt in deinem Abschnitt weiter nach oben.</div>
+
+  <h3>Lebenslauf-Check</h3>
+  <div id="ll-check"></div>
+</section>
+
+<!-- ============ 9 ============ -->
 <section id="tuev" class="card station tuev" style="--f:var(--gruen)">
-  <div class="card-kopf"><span class="plakette">✅</span><div><span class="st-nr">Station 8</span><h2>Bewerbungs-TÜV <span class="zeit">· 10 Min.</span></h2></div></div>
+  <div class="card-kopf"><span class="plakette">✅</span><div><span class="st-nr">Station 9</span><h2>Bewerbungs-TÜV <span class="zeit">· 10 Min.</span></h2></div></div>
   <p>Kontrolliere dein Schreiben Punkt für Punkt. Hak nur ab, was wirklich stimmt.</p>
   <div id="checkliste"></div>
   <div class="balken" aria-hidden="true"><div id="balken"></div></div>
@@ -454,26 +551,6 @@ Schreib den Text bitte NICHT neu. Gib mir stattdessen:
   <div id="plakette">✅ TÜV bestanden! Dein Bewerbungsschreiben ist bereit.</div>
 </section>
 
-<details class="card">
-  <summary>Für die Lehrkraft: Ablauf 2 × 50 Minuten</summary>
-  <table>
-    <thead><tr><th>Station</th><th>Zeit</th><th>Inhalt</th></tr></thead>
-    <tbody>
-      <tr><td>1 Kuvert &amp; Brief</td><td>10 Min.</td><td>Echtes C4-Fensterkuvert zeigen, dann die Animation: Kuvert öffnen, Bestandteile anklicken, Positionen einblenden. Falzlinien für das DL-Kuvert besprechen.</td></tr>
-      <tr><td>2 Positionen üben</td><td>10 Min.</td><td>Verschiebe-Übung. Schwächere mit Hilfe 1/2, Stärkere ohne Namen.</td></tr>
-      <tr><td>3 Erscheinungsbild</td><td>10 Min.</td><td>Seitenränder, Schrift, Abstände, Tabstopp, ¶. Quiz „Profi oder Patzer?“</td></tr>
-      <tr><td>4 Inhalt</td><td>10 Min.</td><td>Empfänger recherchieren, Anrede mit Titel, Aufbau Einleitung/Hauptteil/Schluss.</td></tr>
-      <tr><td colspan="3"><i>Ende der ersten Einheit</i></td></tr>
-      <tr><td>5 Perspektivenwechsel</td><td>5 Min.</td><td>Variante A vs. B, Floskel oder Beleg, eigene Stärke belegen.</td></tr>
-      <tr><td>6 KI als Unterstützung</td><td>5 Min.</td><td>Prompt-Vergleich, Daten-Ampel, Coach-Prompt.</td></tr>
-      <tr><td>7 Schreiben</td><td>30–40 Min.</td><td>Individuelles Bewerbungsschreiben in Word (Rest ggf. als Hausübung).</td></tr>
-      <tr><td>8 Bewerbungs-TÜV</td><td>10 Min.</td><td>Checkliste, gern als Partnerkontrolle.</td></tr>
-    </tbody>
-  </table>
-  <p><b>Differenzierung:</b> 💡 Hilfen (Namen der Teile, Lineal, Zielfelder, Satzanfänge, Satzmuster, Coach-Prompt) für Schüler*innen, die mehr Unterstützung brauchen. ⭐ Profi-Aufgaben für leistungsstarke Schüler*innen.</p>
-  <p><b>Positionen:</b> nach der Positionsgrafik für Geschäftsbriefe, angepasst an ein Bewerbungsschreiben. Die Zahlen stehen gesammelt am Anfang des Skripts (<code>POS</code> und <code>TEILE</code>) und lassen sich dort anpassen.</p>
-  <p>Die Seite speichert nichts und sendet nichts. Eingaben sind beim Neuladen weg.</p>
-</details>
 
 </main>
 <footer class="site">
@@ -931,7 +1008,67 @@ async function kopiere(text, fb) {
 $('#p-kopieren').onclick = () => kopiere($('#p-ausgabe').textContent, $('#p-fb'));
 $('#f-kopieren').onclick = () => kopiere($('#feedback-prompt').textContent, $('#f-fb'));
 
-/* ---------- Station 8: TÜV ---------- */
+/* =====================================================================
+   STATION 8: Tabellarischer Lebenslauf
+   ===================================================================== */
+const LL_BEISPIEL = {
+  name: 'Lena Muster', adresse: 'Musterstraße 1, 4020 Linz', telefon: '0664 1234567', email: 'lena.muster@example.com', geburt: '3. Mai 2011',
+  s1z: 'seit 09/2026', s1: 'BORG Linz, 5. Klasse', s2z: '09/2022 – 07/2026', s2: 'Mittelschule Beispielstadt', s3z: '09/2018 – 07/2022', s3: 'Volksschule Beispielstadt',
+  e1z: '02/2026', e1: 'Berufspraktische Tage, Druckerei Beispiel, Linz (3 Tage)', e2z: 'seit 2023', e2: 'Mithilfe beim Training der U10-Volleyballmannschaft, SV Beispiel',
+  sprachen: 'Deutsch (Muttersprache), Englisch (gute Kenntnisse), Französisch (Grundkenntnisse)', edv: 'Word, PowerPoint, Bildbearbeitung',
+  interessen: 'Grafik und Gestaltung, Volleyball, Fotografieren', engagement: 'Klassensprecherin-Stellvertreterin 2025/26',
+  ortdatum: 'Linz, 15. Dezember 2026'
+};
+function zeichneLebenslauf(ziel, d) {
+  const esc = t => String(t || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const tabelle = zeilen => {
+    const z = zeilen.filter(([a, b]) => (b || '').trim());
+    return z.length ? '<table>' + z.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('') + '</table>' : '';
+  };
+  const abschnitt = (titel, zeilen) => { const t = tabelle(zeilen); return t ? `<h5>${titel}</h5>${t}` : ''; };
+  let html = `<h4>Lebenslauf</h4><p class="ll-name">${esc(d.name) || '<span class="ll-leer">Dein Name</span>'}</p>`;
+  html += abschnitt('Persönliche Daten', [['Adresse', d.adresse], ['Telefon', d.telefon], ['E-Mail', d.email], ['Geburtsdatum', d.geburt]]);
+  html += abschnitt('Schulbildung', [[d.s1z, d.s1], [d.s2z, d.s2], [d.s3z, d.s3]]);
+  html += abschnitt('Praktische Erfahrung', [[d.e1z, d.e1], [d.e2z, d.e2]]);
+  html += abschnitt('Kenntnisse', [['Sprachen', d.sprachen], ['Computer', d.edv]]);
+  html += abschnitt('Interessen und Engagement', [['Interessen', d.interessen], ['Engagement', d.engagement]]);
+  if ((d.ortdatum || '').trim()) html += `<p style="margin:22px 0 0">${esc(d.ortdatum)}</p><p class="ll-sig">${esc(d.name)}</p>`;
+  if (html.indexOf('<h5>') < 0 && !(d.ortdatum || '').trim()) html += '<p class="ll-leer">Füll links die Felder aus, dann erscheint hier dein Lebenslauf.</p>';
+  ziel.innerHTML = html;
+}
+zeichneLebenslauf($('#ll-muster'), LL_BEISPIEL);
+const llFelder = $$('#ll-form [data-ll]');
+const llDaten = () => Object.fromEntries(llFelder.map(f => [f.dataset.ll, f.value]));
+const llNeu = () => zeichneLebenslauf($('#ll-vorschau'), llDaten());
+llFelder.forEach(f => f.addEventListener('input', llNeu));
+$('#ll-beispiel').onclick = () => { llFelder.forEach(f => f.value = LL_BEISPIEL[f.dataset.ll] || ''); llNeu(); };
+$('#ll-leeren').onclick = () => { llFelder.forEach(f => f.value = ''); llNeu(); };
+llNeu();
+quiz('#ll-quiz', [
+  { text: 'Telefonnummer und E-Mail-Adresse', richtig: 0, nichtRichtig: 'Gehört hinein.', erkl: 'Sonst kann dich die Firma nicht erreichen.' },
+  { text: 'Berufspraktische Tage oder Schnuppertage', richtig: 0, nichtRichtig: 'Gehört hinein.', erkl: 'Das ist deine erste praktische Erfahrung. Mit Betrieb und Dauer angeben.' },
+  { text: 'Hobbys und Interessen', richtig: 0, nichtRichtig: 'Gehört hinein.', erkl: 'Konkret und ehrlich, am besten passend zum Praktikum.' },
+  { text: 'Ein Bewerbungsfoto', richtig: 1, nichtRichtig: 'Das ist freiwillig.', erkl: 'In Österreich häufig, aber keine Pflicht. Wenn, dann ein ordentliches Foto, kein Selfie.' },
+  { text: 'Dein Geburtsdatum', richtig: 1, nichtRichtig: 'Das ist freiwillig.', erkl: 'Oft angegeben, aber nicht verpflichtend.' },
+  { text: 'Dein Religionsbekenntnis', richtig: 2, nichtRichtig: 'Lieber weglassen.', erkl: 'Hat mit der Bewerbung nichts zu tun.' },
+  { text: 'Deine Noten aus dem letzten Zeugnis', richtig: 2, nichtRichtig: 'Lieber weglassen.', erkl: 'Das Zeugnis liegt als Beilage bei. Im Lebenslauf stehen keine Noten.' },
+  { text: 'Die Berufe deiner Eltern', richtig: 2, nichtRichtig: 'Lieber weglassen.', erkl: 'Früher üblich, heute nicht mehr. Es geht um dich.' },
+  { text: 'Eine Krankheit oder Allergie', richtig: 2, nichtRichtig: 'Lieber weglassen.', erkl: 'Gesundheitsdaten sind privat und gehören nicht in eine Bewerbung.' }
+], ['✅ hinein', '➖ freiwillig', '❌ weglassen'], ['gruen', 'gelb', 'rot']);
+[
+  'Höchstens eine Seite, übersichtlich in zwei Spalten.',
+  'In jedem Abschnitt steht das Neueste oben.',
+  'Alle Zeitangaben sind gleich geschrieben (z. B. 09/2026).',
+  'Kontaktdaten stimmen, die E-Mail-Adresse ist seriös.',
+  'Keine unnötigen Angaben (Noten, Religion, Gesundheit).',
+  'Gleiche Schrift und gleicher Absender wie im Bewerbungsschreiben.',
+  'Ort, Datum und Unterschrift stehen am Ende.'
+].forEach(t => {
+  const l = el('label', { class: 'check' }); l.append(el('input', { type: 'checkbox' }), document.createTextNode(t));
+  $('#ll-check').appendChild(l);
+});
+
+/* ---------- Station 9: TÜV ---------- */
 const TUEV = [
   'Alle Briefbestandteile sind vorhanden.',
   'Die Empfängeradresse ist korrekt positioniert.',
@@ -967,6 +1104,7 @@ const KURZ = {
   perspektive: 'Floskel oder Beleg? Lies Bewerbungen mit den Augen der Firma.',
   ki: 'Wobei KI helfen darf, was du nie eingibst und dein Coach-Prompt.',
   schreiben: 'Jetzt schreibst du dein eigenes Bewerbungsschreiben.',
+  lebenslauf: 'Musterlebenslauf, was hineingehört und dein eigener Entwurf.',
   tuev: 'Die Checkliste vor dem Abschicken.'
 };
 const titel = sec => sec.querySelector('.card-kopf h2').firstChild.textContent.trim();
@@ -995,7 +1133,7 @@ const gebaut = {};
 function zeige() {
   const id = decodeURIComponent(location.hash.slice(1));
   const sec = KAP.find(s => s.id === id);
-  $('.hero').hidden = $('#kacheln').hidden = $('details.card').hidden = !!sec;
+  $('.hero').hidden = $('#kacheln').hidden = !!sec;
   KAP.forEach(s => s.hidden = s !== sec);
   $$('.topbar nav a').forEach(a => a.getAttribute('href') === '#' + id && sec ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   const aktiv = $('.topbar nav a[aria-current]');
