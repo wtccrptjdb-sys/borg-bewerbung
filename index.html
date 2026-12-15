@@ -444,6 +444,20 @@ input[type=text],select,textarea{font:inherit;width:100%;padding:.5rem .7rem;bor
 .db-formen{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:0 12px}
 .db-formen .check{margin:.25rem 0;font-weight:500}
 .db-schritte li{margin:0 0 .55rem}
+/* Gestaltungsregeln im Säulen-Design: Farbe je Box, sanftes Aufsteigen, leuchtende Säule */
+.raster-saeulen .tipp{position:relative;overflow:hidden;padding-right:46px;background:color-mix(in srgb,var(--c) 20%,#fff);
+  animation:saeule-auf .6s cubic-bezier(.2,.8,.3,1.2) both;animation-delay:var(--d);transition:transform .15s,box-shadow .15s}
+.raster-saeulen .tipp::after{content:"";position:absolute;right:14px;bottom:0;width:18px;height:var(--h);border:2px solid var(--tinte);border-bottom:none;
+  border-radius:999px 999px 0 0;background:var(--c);animation:leuchten 3.2s ease-in-out infinite;animation-delay:var(--v)}
+.raster-saeulen .tipp:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--tinte)}
+.raster-saeulen .tipp:nth-child(1){--c:var(--gelb);--h:46%;--d:0s;--v:0s}
+.raster-saeulen .tipp:nth-child(2){--c:var(--braun);--h:56%;--d:.08s;--v:-.4s}
+.raster-saeulen .tipp:nth-child(3){--c:var(--lila);--h:70%;--d:.16s;--v:-.8s}
+.raster-saeulen .tipp:nth-child(4){--c:var(--blau);--h:64%;--d:.24s;--v:-1.2s}
+.raster-saeulen .tipp:nth-child(5){--c:var(--rot);--h:58%;--d:.32s;--v:-1.6s}
+.raster-saeulen .tipp:nth-child(6){--c:var(--petrol);--h:72%;--d:.4s;--v:-2s}
+@keyframes saeule-auf{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.raster-saeulen .tipp,.raster-saeulen .tipp::after{animation:none}}
 @media print{.knopfreihe{display:none}.station{break-inside:avoid}}
 </style>
 </head>
@@ -1115,7 +1129,7 @@ Schreib den Text bitte NICHT neu. Gib mir stattdessen:
   </div>
 
   <h3>Gestaltungsregeln für ein professionelles Deckblatt</h3>
-  <div class="raster raster-3">
+  <div class="raster raster-3 raster-saeulen">
     <div class="tipp"><h4>🎨 Farben aus dem Logo</h4><b>2 bis 3 Farben</b>, genau die des Unternehmens (Hex-Code). Dazu Weiß, Schwarz oder Grau. Keine Regenbogen-Effekte.</div>
     <div class="tipp"><h4>🔤 Höchstens 2 Schriften</h4>Wähle eine Schrift, die der Website ähnelt: kräftig, dünn oder mit Serifen. Schreib- und Zierschriften wirken unseriös.</div>
     <div class="tipp"><h4>📏 Klare Rangordnung</h4>„Bewerbung“ ist am größten, dein Name am zweitgrößten, alles andere klein. So findet das Auge sofort das Wichtigste.</div>
