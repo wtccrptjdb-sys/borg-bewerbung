@@ -129,6 +129,14 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus
 .karte .knopfreihe{gap:6px}
 .tipps-paar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin:14px 0}
 .tipps-paar>.hilfe,.tipps-paar>.profi{margin:0}
+.mitschueler{margin:12px 0}
+.mitschueler label{font-weight:700;margin:0 0 .25rem}
+.raster-tab .ms-name{display:block;font-weight:600;font-size:.78rem}
+.ki-wahl{display:grid;gap:2px;margin:.4rem 0 .8rem}
+.ki-wahl .check{font-size:1rem}
+.pdf-angaben{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:4px 16px}
+.pdf-angaben label{font-weight:600;margin:.4rem 0 0}
+.pdf-angaben input{margin-top:.2rem;font-weight:400}
 .auswerten .feedback:empty{display:none}
 .auswerten .knopfreihe{margin:0}
 .aufgabe .karten{margin-top:6px}
@@ -731,12 +739,22 @@ Schreib den Text bitte NICHT neu. Gib mir stattdessen:
   <div class="feedback" id="f-fb" aria-live="polite"></div>
 
   <div class="aufgabe" data-pw="P" data-n="3" data-s="1" data-phase="Bewertung" data-t="KI-Protokoll: Du entscheidest">
-    <p>Trag <b>mindestens zwei</b> Vorschläge der KI ein und entscheide jeweils. Eine Ablehnung ist genauso wertvoll wie eine Übernahme, wenn du sie begründest.</p>
-    <div class="scroll"><table class="protokoll" id="protokoll">
-      <thead><tr><th>Vorschlag der KI</th><th>Meine Entscheidung</th><th>Warum?</th></tr></thead>
-      <tbody></tbody>
-    </table></div>
-    <div class="hilfe">Gute Gründe sind zum Beispiel: „stimmt nicht“, „klingt nicht nach mir“, „ist eine Floskel“, „macht den Satz kürzer und klarer“.</div>
+    <p>Das KI-Protokoll ist <b>Pflicht</b> und kommt mit ins PDF, das du in Kapitel 9 in MS Teams abgibst. Wähle zuerst:</p>
+    <div class="ki-wahl" role="radiogroup" aria-label="Hast du KI verwendet?">
+      <label class="check"><input type="radio" name="ki-genutzt" value="ja"> <span>Ich habe für mein Bewerbungsschreiben <b>KI verwendet</b>.</span></label>
+      <label class="check"><input type="radio" name="ki-genutzt" value="nein"> <span>Ich habe <b>keine KI verwendet</b>.</span></label>
+    </div>
+    <div id="protokoll-bereich" hidden>
+      <p>Trag <b>mindestens zwei</b> Vorschläge der KI ein und entscheide jeweils. Eine Ablehnung ist genauso wertvoll wie eine Übernahme, wenn du sie begründest.</p>
+      <div class="scroll"><table class="protokoll" id="protokoll">
+        <thead><tr><th>Vorschlag der KI</th><th>Meine Entscheidung</th><th>Warum?</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <div class="knopfreihe"><button type="button" class="hell" id="protokoll-plus">+ weitere Zeile</button></div>
+      <div class="hilfe">Gute Gründe sind zum Beispiel: „stimmt nicht“, „klingt nicht nach mir“, „ist eine Floskel“, „macht den Satz kürzer und klarer“.</div>
+    </div>
+    <p class="tipp" id="ohne-ki" hidden>In Ordnung. Im PDF steht dann: <i>„Ich habe für mein Bewerbungsschreiben keine KI verwendet.“</i> Das bestätigst du mit deiner Abgabe.</p>
+    <div class="feedback" id="protokoll-stand" aria-live="polite"></div>
   </div>
 </section>
 
@@ -833,6 +851,16 @@ Schreib den Text bitte NICHT neu. Gib mir stattdessen:
   <div class="card-kopf"><span class="plakette">✅</span><div><span class="st-nr">Kapitel 9</span><h2>Bewerbungs-TÜV <span class="zeit">· 20 Min.</span></h2></div></div>
   <div class="lernziele" data-lz='[["Bewerten","das eigene Bewerbungsschreiben mit einer Checkliste und einem Kompetenzraster einschätzen."],["Bewerten","einer anderen Person ein konkretes, hilfreiches Feedback geben."]]'></div>
 
+  <div class="aufgabe" data-pw="P" data-n="1" data-s="1" data-phase="Vorbereitung" data-t="Deine Angaben für das PDF">
+    <p>Am Ende lädst du alles als <b>PDF</b> herunter und gibst es in <b>MS Teams</b> ab. Trag zuerst deine Angaben ein.</p>
+    <form class="pdf-angaben" autocomplete="off" onsubmit="return false">
+      <label>Vor- und Nachname *<input type="text" id="pdf-name" placeholder="z. B. Lena Muster"></label>
+      <label>Klasse<input type="text" id="pdf-klasse" placeholder="z. B. 5A"></label>
+      <label>Unternehmen, bei dem du dich bewirbst<input type="text" id="pdf-firma" placeholder="z. B. Grafikstudio Beispiel GmbH"></label>
+    </form>
+    <p class="muted small">🔒 Die Seite speichert nichts. Wenn du sie neu lädst oder schließt, sind deine Eingaben weg. Lade das PDF deshalb herunter, bevor du die Seite verlässt.</p>
+  </div>
+
   <div class="aufgabe" data-pw="P" data-n="1" data-s="1" data-phase="Kontrolle" data-t="Die Checkliste">
     <p>Kontrolliere dein Schreiben Punkt für Punkt. Hak nur ab, was wirklich stimmt.</p>
     <div id="checkliste"></div>
@@ -841,12 +869,13 @@ Schreib den Text bitte NICHT neu. Gib mir stattdessen:
     <div id="plakette">✅ TÜV bestanden! Dein Bewerbungsschreiben ist bereit.</div>
   </div>
 
-  <div class="aufgabe" data-pw="P" data-n="2" data-s="2" data-phase="Bewertung" data-t="Kompetenzraster: ich und du">
+  <div class="aufgabe" data-pw="P" data-n="2" data-s="2" data-phase="Bewertung" data-t="Kompetenzraster: Selbst- und Fremdeinschätzung">
     <ol class="ablauf">
       <li><b>Allein:</b> Schätz dein Bewerbungsschreiben in der Spalte <b>„Ich“</b> ein.</li>
-      <li><b>Zu zweit:</b> Deine Partnerin oder dein Partner liest dein Schreiben und füllt die Spalte <b>„Du“</b> aus, ohne auf deine Einschätzung zu schauen.</li>
+      <li><b>Zu zweit:</b> Eine Mitschülerin oder ein Mitschüler liest dein Schreiben, trägt <b>ihren oder seinen Namen</b> ein und füllt die Spalte <b>„Mitschüler*in“</b> aus, ohne auf deine Einschätzung zu schauen.</li>
       <li>Klickt auf „Vergleichen“ und sprecht über die Zeilen, in denen ihr euch nicht einig seid.</li>
     </ol>
+    <div class="mitschueler"><label for="pdf-partner">Die Spalte „Mitschüler*in“ hat ausgefüllt (Vor- und Nachname) *</label><input type="text" id="pdf-partner" autocomplete="off" placeholder="Name der Mitschülerin oder des Mitschülers"></div>
     <div class="scroll"><table class="raster-tab" id="kompetenzraster"></table></div>
     <div class="knopfreihe"><button type="button" id="kr-vergleich">Vergleichen</button></div>
     <div class="feedback" id="kr-fb" aria-live="polite"></div>
@@ -862,6 +891,18 @@ Schreib den Text bitte NICHT neu. Gib mir stattdessen:
     <label for="exit2">Eine Entscheidung, die <b>ich</b> getroffen habe und nicht die KI:</label><input type="text" id="exit2">
     <label for="exit3">Das will ich bei meiner Bewerbung noch verbessern:</label><input type="text" id="exit3">
   </div>
+
+  <div class="aufgabe" data-pw="P" data-n="1" data-s="1" data-phase="Abgabe" data-t="PDF herunterladen und in Teams abgeben">
+    <p>Das PDF enthält deine Angaben, die Checkliste, das Kompetenzraster, das Feedback, das Exit-Ticket und dein <b>KI-Protokoll aus Kapitel 7</b> (Pflicht, auch wenn du keine KI verwendet hast).</p>
+    <p class="feedback" id="pdf-protokoll"></p>
+    <div class="knopfreihe"><button type="button" id="pdf-los">📄 PDF herunterladen</button></div>
+    <div class="feedback" id="pdf-fb" aria-live="polite"></div>
+    <ol class="ablauf">
+      <li>Öffne in <b>MS Teams</b> dein Klassenteam und dort die Aufgabe <b>„Bewerbungs-TÜV“</b>.</li>
+      <li>Klick auf <b>„Arbeit hinzufügen“</b> → <b>„Von diesem Gerät hochladen“</b> und wähle die PDF-Datei aus dem Ordner <b>Downloads</b>.</li>
+      <li>Klick auf <b>„Abgeben“</b>.</li>
+    </ol>
+  </div>
 </section>
 
 </main>
@@ -870,6 +911,8 @@ Schreib den Text bitte NICHT neu. Gib mir stattdessen:
   Informatik · BORG Linz · <a href="impressum.html">Impressum</a>
 </footer>
 <script src="assets/saeulen.js"></script>
+<script src="assets/vendor/jspdf.umd.min.js"></script>
+<script src="assets/vendor/jspdf.plugin.autotable.min.js"></script>
 
 <script>
 (() => {
@@ -1772,13 +1815,36 @@ function tuev() {
 tuev();
 
 /* ---------- Kapitel 7: KI-Protokoll ---------- */
-for (let i = 1; i <= 3; i++) {
+function protokollZeile(i) {
   const tr = el('tr');
   tr.innerHTML = `<td><input type="text" aria-label="Vorschlag ${i} der KI" placeholder="${i === 1 ? 'z. B. „Ich bin hochmotiviert …“' : ''}"></td>
     <td><select aria-label="Entscheidung zu Vorschlag ${i}"><option value="">–</option><option>übernommen</option><option>geändert</option><option>abgelehnt</option></select></td>
     <td><input type="text" aria-label="Begründung zu Vorschlag ${i}" placeholder="${i === 1 ? 'z. B. abgelehnt: Floskel, klingt nicht nach mir' : ''}"></td>`;
   $('#protokoll tbody').appendChild(tr);
 }
+for (let i = 1; i <= 3; i++) protokollZeile(i);
+$('#protokoll-plus').onclick = () => { protokollZeile($$('#protokoll tbody tr').length + 1); $('#protokoll tbody tr:last-child input').focus(); };
+// Vollständig ist eine Zeile, wenn Vorschlag, Entscheidung und Begründung ausgefüllt sind
+const protokollZeilen = () => $$('#protokoll tbody tr').map(tr => [...tr.querySelectorAll('input,select')].map(f => f.value.trim()));
+const kiWahl = () => $('input[name="ki-genutzt"]:checked')?.value || null;
+function protokollStatus() {
+  const wahl = kiWahl(), z = protokollZeilen();
+  const voll = z.filter(r => r.every(Boolean)).length, halb = z.filter(r => r.some(Boolean) && !r.every(Boolean)).length;
+  if (!wahl) return { ok: false, text: 'Wähle beim KI-Protokoll (Kapitel 7), ob du KI verwendet hast oder nicht.' };
+  if (wahl === 'nein') return { ok: true, text: '✅ KI-Protokoll: keine KI verwendet.' };
+  if (voll < 2) return { ok: false, text: `KI-Protokoll (Kapitel 7): ${voll} von mindestens 2 Zeilen vollständig ausgefüllt (Vorschlag, Entscheidung und Begründung).` };
+  if (halb) return { ok: false, text: `KI-Protokoll (Kapitel 7): ${halb} Zeile${halb > 1 ? 'n sind' : ' ist'} nur halb ausgefüllt. Ergänze oder leere sie.` };
+  return { ok: true, text: `✅ KI-Protokoll: ${voll} Vorschläge mit Begründung.` };
+}
+function zeigeProtokollStatus() {
+  const wahl = kiWahl(), s = protokollStatus();
+  $('#protokoll-bereich').hidden = wahl !== 'ja';
+  $('#ohne-ki').hidden = wahl !== 'nein';
+  $('#protokoll-stand').textContent = wahl ? s.text : '';
+  $('#protokoll-stand').className = 'feedback ' + (s.ok ? 'ok' : '');
+}
+$$('input[name="ki-genutzt"]').forEach(r => r.addEventListener('change', zeigeProtokollStatus));
+$('#protokoll').addEventListener('input', zeigeProtokollStatus);
 
 /* ---------- Kapitel 9: Kompetenzraster (Selbst- und Partnereinschätzung) ---------- */
 const RASTER = [
@@ -1791,11 +1857,12 @@ const RASTER = [
   ['Umgang mit KI', 'KI-Text übernommen oder Erfundenes enthalten.', 'KI nur als Coach genutzt, alles ist wahr.', 'KI-Protokoll zeigt begründete Entscheidungen.']
 ];
 const STUFEN = ['noch nicht', 'erreicht', 'übertroffen'];
-$('#kompetenzraster').innerHTML = '<thead><tr><th>Kriterium</th>' + STUFEN.map(s => `<th>${s}</th>`).join('') + '<th>Ich</th><th>Du</th></tr></thead><tbody>' +
+$('#kompetenzraster').innerHTML = '<thead><tr><th>Kriterium</th>' + STUFEN.map(s => `<th>${s}</th>`).join('') + '<th>Ich</th><th>Mitschüler*in<span class="ms-name" id="ms-name"></span></th></tr></thead><tbody>' +
   RASTER.map(([krit, ...stufen], i) => `<tr data-i="${i}"><td><b>${krit}</b></td>` + stufen.map(s => `<td class="stufe">${s}</td>`).join('') +
     ['ich', 'du'].map(wer => `<td class="wahl" role="radiogroup" aria-label="${krit}: ${wer === 'ich' ? 'meine' : 'Partner-'}Einschätzung">` +
       STUFEN.map((s, j) => `<label title="${s}"><input type="radio" name="kr-${wer}-${i}" value="${j}">${['○', '◐', '●'][j]}</label>`).join('') + '</td>').join('') +
     '</tr>').join('') + '</tbody>';
+$('#pdf-partner').addEventListener('input', e => { $('#ms-name').textContent = e.target.value.trim(); });
 $('#kr-vergleich').onclick = () => {
   const fb = $('#kr-fb'); let fehlt = 0; const uneinig = [];
   $$('#kompetenzraster tbody tr').forEach(tr => {
@@ -1804,10 +1871,100 @@ $('#kr-vergleich').onclick = () => {
     if (w('ich') == null || w('du') == null) { fehlt++; return; }
     if (w('ich') !== w('du')) { tr.classList.add('uneinig'); uneinig.push(RASTER[i][0]); }
   });
-  if (fehlt) { fb.textContent = `In ${fehlt} Zeile${fehlt > 1 ? 'n' : ''} fehlt noch eine Einschätzung (Ich oder Du).`; fb.className = 'feedback falsch'; return; }
+  if (fehlt) { fb.textContent = `In ${fehlt} Zeile${fehlt > 1 ? 'n' : ''} fehlt noch eine Einschätzung (Ich oder Mitschüler*in).`; fb.className = 'feedback falsch'; return; }
+  if (!$('#pdf-partner').value.trim()) { fb.textContent = 'Trag über dem Raster den Namen der Mitschülerin oder des Mitschülers ein, die oder der die Spalte ausgefüllt hat.'; fb.className = 'feedback falsch'; $('#pdf-partner').focus(); return; }
   fb.textContent = uneinig.length ? `Ihr seid euch in ${uneinig.length} Punkt${uneinig.length > 1 ? 'en' : ''} nicht einig: ${uneinig.join(', ')}. Sprecht genau darüber: Woran macht ihr eure Einschätzung fest?`
     : 'Ihr seid euch überall einig. Prüft trotzdem: Gibt es einen Punkt, bei dem „übertroffen“ noch möglich wäre?';
   fb.className = 'feedback ' + (uneinig.length ? '' : 'ok');
+};
+
+/* ---------- Kapitel 9: PDF für die Abgabe in MS Teams ---------- */
+// Standardschriften im PDF kennen keine Emojis: alles außerhalb von Latin-1 (außer typografischen Zeichen) entfernen
+const pdfText = s => String(s ?? '').replace(/[^\n\x20-\xFF„“‚‘’–—…€]/g, '').replace(/\s+\n/g, '\n').trim();
+const dateiName = n => n.normalize('NFC').replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/Ä/g, 'Ae').replace(/Ö/g, 'Oe').replace(/Ü/g, 'Ue').replace(/ß/g, 'ss')
+  .replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, '');
+$('#pdf-los').onclick = () => {
+  const fb = $('#pdf-fb'), name = $('#pdf-name').value.trim();
+  if (!name) { fb.textContent = 'Trag oben zuerst deinen Vor- und Nachnamen ein.'; fb.className = 'feedback falsch'; $('#pdf-name').focus(); return; }
+  if (!window.jspdf) { fb.textContent = 'Das PDF-Werkzeug wurde nicht geladen. Bitte lade die Seite neu (deine Eingaben gehen dabei verloren) oder frag deine Lehrerin.'; fb.className = 'feedback falsch'; return; }
+  const ps = protokollStatus();
+  if (!ps.ok) { fb.innerHTML = esc(ps.text) + ' <a href="#schreiben">Zum KI-Protokoll →</a>'; fb.className = 'feedback falsch'; return; }
+  const partner = pdfText($('#pdf-partner').value);
+  const duAusgefuellt = $$('#kompetenzraster input[name^="kr-du-"]:checked').length > 0;
+  if (duAusgefuellt && !partner) { fb.textContent = 'Beim Kompetenzraster fehlt der Name der Mitschülerin oder des Mitschülers, die oder der die Spalte „Mitschüler*in“ ausgefüllt hat.'; fb.className = 'feedback falsch'; $('#pdf-partner').focus(); return; }
+  const { jsPDF } = window.jspdf, doc = new jsPDF({ unit: 'mm', format: 'a4' });
+  const L = 18, B = 210 - 2 * L, heute = new Date().toLocaleDateString('de-AT', { day: 'numeric', month: 'long', year: 'numeric' });
+  const fehlt = [];
+  let y = 20;
+  const platz = h => { if (y + h > 280) { doc.addPage(); y = 20; } };
+  const ueberschrift = t => { platz(14); doc.setFont('helvetica', 'bold'); doc.setFontSize(12.5); doc.setTextColor(20); doc.text(t, L, y); y += 3; };
+  const absatz = (t, opt = {}) => {
+    doc.setFont('helvetica', opt.fett ? 'bold' : 'normal'); doc.setFontSize(10.5); doc.setTextColor(opt.grau ? 110 : 20);
+    const zeilen = doc.splitTextToSize(pdfText(t) || '–', B);
+    zeilen.forEach(z => { platz(6); doc.text(z, L, y); y += 5; });
+  };
+  const tabelle = o => { doc.autoTable({ startY: y, margin: { left: L, right: L }, styles: { font: 'helvetica', fontSize: 9.5, cellPadding: 2, textColor: 20, lineColor: 190, lineWidth: .2 },
+    headStyles: { fillColor: [255, 204, 51], textColor: 20, fontStyle: 'bold' }, ...o }); y = doc.lastAutoTable.finalY + 9; };
+
+  // Kopf
+  doc.setFont('helvetica', 'bold'); doc.setFontSize(17); doc.text('Bewerbungs-TÜV und Kompetenzraster', L, y); y += 6;
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor(110); doc.text('Dein Bewerbungsschreiben · Informatik · BORG Linz', L, y); y += 7;
+  tabelle({ theme: 'plain', styles: { font: 'helvetica', fontSize: 10.5, cellPadding: 1.2, textColor: 20 }, columnStyles: { 0: { fontStyle: 'bold', cellWidth: 42 } },
+    body: [['Name', pdfText(name)], ['Klasse', pdfText($('#pdf-klasse').value) || '–'], ['Unternehmen', pdfText($('#pdf-firma').value) || '–'],
+      ['Mitschüler*in', partner || '–'], ['Datum', heute]] });
+
+  // 1 Checkliste
+  const haken = $$('#checkliste input').map(c => c.checked), n = haken.filter(Boolean).length;
+  ueberschrift(`1. Checkliste: ${n} von ${TUEV.length} Punkten erfüllt`);
+  tabelle({ head: [['Punkt', 'erfüllt']], columnStyles: { 1: { cellWidth: 22, halign: 'center' } },
+    body: TUEV.map((t, i) => [t, haken[i] ? 'ja' : 'nein']),
+    didParseCell: d => { if (d.section === 'body' && d.column.index === 1) d.cell.styles.textColor = haken[d.row.index] ? [47, 138, 79] : [196, 31, 67]; } });
+  if (n < TUEV.length) fehlt.push('nicht alle Punkte der Checkliste erfüllt');
+
+  // 2 Kompetenzraster
+  const wahl = (wer, i) => { const v = $(`input[name="kr-${wer}-${i}"]:checked`)?.value; return v == null ? null : +v; };
+  const zeilen = RASTER.map((r, i) => ({ krit: r[0], ich: wahl('ich', i), du: wahl('du', i) }));
+  ueberschrift('2. Kompetenzraster');
+  tabelle({ head: [['Kriterium', 'Ich: ' + pdfText(name), 'Mitschüler*in: ' + (partner || '–')]], columnStyles: { 0: { fontStyle: 'bold' }, 1: { cellWidth: 42 }, 2: { cellWidth: 42 } },
+    body: zeilen.map(z => [z.krit, z.ich == null ? '–' : STUFEN[z.ich], z.du == null ? '–' : STUFEN[z.du]]),
+    didParseCell: d => { const z = zeilen[d.row.index]; if (d.section === 'body' && z.ich != null && z.du != null && z.ich !== z.du) d.cell.styles.fillColor = [255, 243, 196]; } });
+  y = doc.lastAutoTable.finalY + 5; absatz('Gelb markiert: Hier unterscheiden sich die beiden Einschätzungen.', { grau: true }); y += 5;
+  if (zeilen.some(z => z.ich == null)) fehlt.push('Kompetenzraster „Ich“ unvollständig');
+  if (zeilen.some(z => z.du == null)) fehlt.push('Kompetenzraster „Mitschüler*in“ unvollständig');
+
+  // 3 Feedback
+  ueberschrift('3. Feedback' + (partner ? ' von ' + partner : '')); y += 3;
+  absatz('Zwei Dinge, die richtig gut gelungen sind:', { fett: true }); absatz($('#kr-stern').value); y += 2;
+  absatz('Ein Wunsch: Das würde ich noch verbessern:', { fett: true }); absatz($('#kr-wunsch').value); y += 6;
+  if (!$('#kr-stern').value.trim() || !$('#kr-wunsch').value.trim()) fehlt.push('Feedback unvollständig');
+
+  // 4 Exit-Ticket
+  ueberschrift('4. Exit-Ticket'); y += 3;
+  [['Das Wichtigste, das ich gelernt habe:', '#exit1'], ['Eine Entscheidung, die ich getroffen habe und nicht die KI:', '#exit2'], ['Das will ich bei meiner Bewerbung noch verbessern:', '#exit3']]
+    .forEach(([frage, sel]) => { absatz(frage, { fett: true }); absatz($(sel).value); y += 2; if (!$(sel).value.trim()) fehlt.push('Exit-Ticket unvollständig'); });
+  y += 4;
+
+  // 5 KI-Protokoll
+  ueberschrift('5. KI-Protokoll (aus Kapitel 7)');
+  if (kiWahl() === 'nein') { y += 4; absatz('Ich habe für mein Bewerbungsschreiben keine KI verwendet.'); }
+  else {
+    const prot = protokollZeilen().filter(r => r.every(Boolean)).map(r => r.map(pdfText));
+    y += 4; absatz('Ich habe für mein Bewerbungsschreiben KI verwendet. Meine Entscheidungen:'); y -= 1;
+    tabelle({ head: [['Vorschlag der KI', 'Entscheidung', 'Warum?']], columnStyles: { 1: { cellWidth: 28 } }, body: prot });
+  }
+
+  // Fußzeile
+  const seiten = doc.getNumberOfPages();
+  for (let s = 1; s <= seiten; s++) {
+    doc.setPage(s); doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(130);
+    doc.text(`${pdfText(name)} · ${heute}`, L, 290); doc.text(`Seite ${s} von ${seiten}`, 210 - L, 290, { align: 'right' });
+  }
+  const datei = `Bewerbungs-TUEV_${dateiName(name) || 'Name'}.pdf`;
+  doc.save(datei);
+  const unikat = [...new Set(fehlt)];
+  fb.innerHTML = `📄 <b>${datei}</b> wurde heruntergeladen. Du findest die Datei im Ordner Downloads.` +
+    (unikat.length ? `<br>⚠️ Noch offen: ${unikat.join(', ')}. Du kannst ergänzen und das PDF neu herunterladen.` : '');
+  fb.className = 'feedback ' + (unikat.length ? '' : 'ok');
 };
 
 /* ---------- Start (Höhen erst nach dem Laden der Schriften messen) ---------- */
@@ -1865,6 +2022,7 @@ function zeige() {
     if (sec.id === 'kuvert' && !gebaut.kuvert) { baueStation1(); gebaut.kuvert = true; }
     if (sec.id === 'ueben' && !gebaut.ueben) { baueStation2(); gebaut.ueben = true; }
     if (sec.id === 'layout' && !gebaut.layout) { window.tabDemoAnpassen(); gebaut.layout = true; }
+    if (sec.id === 'tuev') { const s = protokollStatus(); $('#pdf-protokoll').innerHTML = esc(s.text) + (s.ok ? '' : ' <a href="#schreiben">Zum KI-Protokoll →</a>'); $('#pdf-protokoll').className = 'feedback ' + (s.ok ? 'ok' : 'falsch'); }
   });
   const h = sec.querySelector('h2'); h.tabIndex = -1; h.focus({ preventScroll: true });
 }
