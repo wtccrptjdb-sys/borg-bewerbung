@@ -558,6 +558,24 @@ details.word-pos[open] summary{margin-bottom:.6rem}
 .beleg-stand.neu{animation:stempel-neu .45s cubic-bezier(.3,1.6,.5,1)}
 @keyframes stempel-neu{from{transform:rotate(6deg) scale(1.8);opacity:0}to{transform:rotate(6deg) scale(1);opacity:1}}
 @media (prefers-reduced-motion:reduce){.gestempelt .stempel{animation:none;opacity:.92;transform:rotate(-12deg)}.beleg-stufen>div,.mappe,.podest-platz,.beleg-stand.neu{animation:none}}
+/* ---------- Kapitel 3: Profi oder Patzer ---------- */
+.pp-kopf{display:flex;align-items:center;justify-content:center;gap:16px;margin:.2rem 0 .8rem;flex-wrap:wrap}
+.pp-schild{--c:var(--gruen);display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;min-width:230px;background:color-mix(in srgb,var(--c) 22%,#fff);border:var(--rand);border-radius:16px;box-shadow:var(--schatten-klein);padding:8px 16px;animation:saeule-auf .6s cubic-bezier(.2,.8,.3,1.2) both}
+.pp-schild span{grid-row:span 2;width:46px;height:46px;border-radius:50%;background:var(--c);border:2px solid var(--tinte);display:grid;place-items:center;font-size:1.4rem}
+.pp-schild b{font-size:1.15rem}
+.pp-schild small{color:#444}
+.pp-patzer{--c:var(--rot);animation-delay:.12s}
+.pp-profi{transform:rotate(-1.5deg)}.pp-patzer{transform:rotate(1.5deg)}
+.pp-vs{font-weight:800;font-size:.9rem;text-transform:uppercase;letter-spacing:.08em;background:var(--tinte);color:#fff;border-radius:99px;padding:4px 10px}
+#patzer .karte{--c:var(--grau);position:relative;transition:background .25s,border-color .25s;counter-increment:pp}
+#patzer .karten-gleich{counter-reset:pp}
+#patzer .karte>p:first-child{padding-left:38px;position:relative}
+#patzer .karte>p:first-child::before{content:counter(pp);position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:50%;border:2px solid var(--tinte);background:var(--gelb);display:grid;place-items:center;font:800 .85rem/1 var(--font)}
+#patzer .karte[data-wahl="gruen"]{background:color-mix(in srgb,var(--gruen) 18%,#fff)}
+#patzer .karte[data-wahl="rot"]{background:color-mix(in srgb,var(--rot) 14%,#fff)}
+#patzer .knopfreihe button.gruen[aria-pressed="true"]{background:var(--gruen);color:#fff}
+#patzer .knopfreihe button.rot[aria-pressed="true"]{background:var(--rot);color:#fff}
+@media (prefers-reduced-motion:reduce){.pp-schild{animation:none}}
 /* Kapitel 7: vom PDF zum Brief */
 .pdf-karten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:.6rem 0}
 @media (max-width:700px){.pdf-karten{grid-template-columns:1fr}}
@@ -859,6 +877,11 @@ details.word-pos[open] summary{margin-bottom:.6rem}
   </div>
 
   <div class="aufgabe" data-pw="P" data-n="2" data-s="1" data-phase="Sicherung" data-t="Profi oder Patzer?">
+    <div class="pp-kopf">
+      <div class="pp-schild pp-profi"><span aria-hidden="true">👍</span><b>Profi</b><small>So macht man es in Word richtig.</small></div>
+      <div class="pp-vs" aria-hidden="true">oder</div>
+      <div class="pp-schild pp-patzer"><span aria-hidden="true">👎</span><b>Patzer</b><small>Das sieht man dem Brief sofort an.</small></div>
+    </div>
     <p>Entscheide bei jeder Aussage. Ausgewertet wird erst am Schluss.</p>
     <div class="karten" id="patzer"></div>
   </div>
@@ -1958,7 +1981,7 @@ function quiz(ziel, fragen, optionen, klassen = []) {
     const eintrag = { f, fb, wahl: null, knoepfe: [] };
     eintrag.knoepfe = opts.map((o, i) => {
       const b = el('button', { type: 'button', class: 'hell ' + (klassen[i] || ''), 'aria-pressed': 'false' }, o);
-      b.onclick = () => { druecke(eintrag.knoepfe, b); eintrag.wahl = i; k.classList.add('entschieden'); };
+      b.onclick = () => { druecke(eintrag.knoepfe, b); eintrag.wahl = i; k.classList.add('entschieden'); k.dataset.wahl = klassen[i] || ''; };
       return b;
     });
     reihe.append(...eintrag.knoepfe); k.append(reihe, fb); gitter.appendChild(k);
@@ -1984,7 +2007,7 @@ function quiz(ziel, fragen, optionen, klassen = []) {
     los.hidden = true; nochmal.hidden = false;
   };
   nochmal.onclick = () => {
-    karten.forEach(e => { e.wahl = null; e.fb.textContent = ''; e.knoepfe.forEach(b => { b.disabled = false; b.setAttribute('aria-pressed', 'false'); }); });
+    karten.forEach(e => { e.wahl = null; e.fb.textContent = ''; delete e.fb.parentNode.dataset.wahl; e.knoepfe.forEach(b => { b.disabled = false; b.setAttribute('aria-pressed', 'false'); }); });
     $$(ziel + ' .karte').forEach(k => k.classList.remove('entschieden'));
     ergebnis.textContent = ''; los.hidden = false; nochmal.hidden = true;
   };
@@ -2072,7 +2095,7 @@ quiz('#patzer', [
   { text: 'Ich setze den Brieftext zentriert, damit er schöner wirkt.', richtig: 1, erkl: 'Zentriert liest sich schwer und wirkt wie eine Einladungskarte. Linksbündig oder Blocksatz mit Silbentrennung.' },
   { text: 'Ich verwende Blocksatz und schalte die automatische Silbentrennung ein.', richtig: 0, erkl: 'Mit Silbentrennung entstehen keine großen Lücken zwischen den Wörtern.' },
   { text: 'Für meinen Namen nehme ich eine Schreibschrift, für den Text Arial und für den Betreff eine dritte Schrift.', richtig: 1, erkl: 'Höchstens zwei Schriftarten, am besten eine. Schreibschriften wirken nicht seriös.' }
-], ['👍 Profi', '👎 Patzer']);
+], ['👍 Profi', '👎 Patzer'], ['gruen', 'rot']);
 
 /* ---------- Kapitel 3: Vom Chaos zum Profi-Brief ---------- */
 (() => {
