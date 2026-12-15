@@ -4,177 +4,203 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dein Bewerbungsschreiben · mit KI-Unterstützung · BORG Linz</title>
+<link rel="stylesheet" href="assets/style.css">
 <style>
-:root{--orange:#f26b0f;--dunkelorange:#b84d00;--mint:#e4f2f0;--gruen:#2f6f69;--text:#1f2a30;--grau:#5d6b72;--rot:#b3261e;--gelb:#f4c430;--blau:#2b5fb3}
-*{box-sizing:border-box}
-body{margin:0;font:17px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--text);background:#fafaf7}
-a{color:var(--dunkelorange)}
-header{background:var(--gruen);color:#fff;padding:2rem 1.2rem 1.6rem;text-align:center}
-header h1{margin:0;font-size:clamp(1.5rem,4vw,2.3rem);line-height:1.2}
-header p{margin:.5rem auto 0;max-width:720px;opacity:.95}
-.leitsatz{display:inline-block;margin-top:1rem;background:#fff;color:var(--gruen);font-weight:700;border-radius:14px;padding:.4rem 1rem}
-nav{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid #dde5e4;overflow-x:auto;white-space:nowrap}
-nav ol{list-style:none;margin:0 auto;padding:.4rem .8rem;display:flex;gap:.3rem;max-width:1100px}
-nav a{display:block;text-decoration:none;color:var(--gruen);font-weight:600;font-size:.88rem;padding:.35rem .7rem;border-radius:99px;background:var(--mint)}
-nav a:hover,nav a:focus-visible{background:var(--gruen);color:#fff}
-main{max-width:1100px;margin:0 auto;padding:1rem 1.2rem 3rem}
-section{background:#fff;border-radius:18px;box-shadow:0 2px 14px rgba(0,0,0,.06);padding:1.4rem 1.5rem 1.6rem;margin:1.4rem 0;scroll-margin-top:3.5rem}
-section h2{margin:.1rem 0 .6rem;font-size:1.45rem;line-height:1.25}
-.nr{display:inline-block;background:var(--orange);color:#fff;border-radius:99px;font-size:.85rem;font-weight:700;padding:.15rem .7rem;margin-bottom:.4rem}
-.zeit{color:var(--grau);font-size:.9rem;font-weight:400}
-h3{color:var(--dunkelorange);font-size:1.1rem;margin:1.4rem 0 .4rem}
-.frage{background:#fff7ec;border-left:5px solid var(--orange);padding:.7rem 1rem;border-radius:8px;font-weight:600}
-.tipp{background:var(--mint);border-radius:10px;padding:.7rem 1rem;margin:.8rem 0}
-.warnung{background:#fdecea;border-radius:10px;padding:.7rem 1rem;margin:.8rem 0}
-.hilfe{background:#fff8d6;border-radius:10px;padding:.7rem 1rem;margin:.8rem 0}
-.profi{background:#ece9fb;border-radius:10px;padding:.7rem 1rem;margin:.8rem 0}
-.hilfe::before{content:"💡 Hilfe: ";font-weight:700}
-.profi::before{content:"⭐ Profi-Aufgabe: ";font-weight:700}
+/* Seitenspezifisch – gemeinsames Design in assets/style.css (wie theCOM) */
+:root{--blautext:#2b5fb3;--okt:#2f8a4f;--badt:#c41f43}
+.topbar .home{flex:0 0 auto}
+.topbar nav{flex:1;overflow-x:auto;white-space:nowrap;scrollbar-width:thin}
+.topbar nav ol{list-style:none;margin:0;padding:2px 4px 4px;display:flex;gap:6px;justify-content:center}
+.topbar nav a{display:block;text-decoration:none;color:var(--tinte);font-weight:700;font-size:.85rem;padding:4px 11px;border:2px solid var(--tinte);border-radius:999px;background:#fff}
+.topbar nav a:hover{background:var(--gelb)}
+@media (max-width:900px){.topbar nav ol{justify-content:flex-start}}
+
+.hero h1 .wortmarke{font-size:1.15em;hyphens:manual}
+.hero h1 .wortmarke b{color:var(--rot)}
+.leitkarte{border:var(--rand);border-radius:26px;box-shadow:8px 8px 0 var(--tinte);background:#fff;transform:rotate(1.2deg);overflow:hidden}
+.leitkarte .kopf{background:var(--gelb);border-bottom:var(--rand);padding:14px 20px;display:flex;align-items:center;gap:12px;font-weight:800}
+.leitkarte blockquote{margin:0;padding:22px 24px 26px;font-size:clamp(1.25rem,2.4vw,1.6rem);font-weight:800;line-height:1.25;color:var(--tinte)}
+.leitkarte blockquote span{background:linear-gradient(transparent 58%,var(--lachs) 58%)}
+
+.station{margin:0 0 34px;scroll-margin-top:70px}
+.station .card-kopf{background:var(--f)}
+.station .card-kopf h2{font-size:1.4rem}
+.st-nr{display:block;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:rgba(21,21,21,.75)}
+.zeit{font-size:.9rem;font-weight:600;color:rgba(21,21,21,.7)}
+.station h3{color:var(--tinte);margin-top:1.4rem}
+.station h3::before{content:"";display:inline-block;width:.55em;height:.9em;border-radius:99px 99px 0 0;background:var(--f);border:2px solid var(--tinte);margin-right:.45em;vertical-align:-.05em}
+.frage{background:#fff;border:var(--rand);border-left-width:10px;border-left-color:var(--orange);border-radius:14px;padding:12px 16px;font-weight:700;box-shadow:var(--schatten-klein)}
+.tipp,.warnung,.hilfe,.profi{border:var(--rand);border-radius:14px;padding:12px 16px;margin:14px 0;box-shadow:var(--schatten-klein)}
+.tipp{background:#e9eefb}
+.warnung{background:var(--bad-soft)}
+.hilfe{background:var(--warn-soft)}
+.profi{background:#f1e8f0}
+.hilfe::before{content:"💡 Hilfe: ";font-weight:800}
+.profi::before{content:"⭐ Profi-Aufgabe: ";font-weight:800}
 .tipp ul,.warnung ul{margin:.3rem 0 0;padding-left:1.2rem}
-button{font:inherit;cursor:pointer;border:none;border-radius:99px;padding:.5rem 1rem;background:var(--gruen);color:#fff;font-weight:600}
-button.hell{background:#eef2f3;color:#24433f}
-button[aria-pressed="true"]{background:var(--orange);color:#fff}
-button:disabled{opacity:.4;cursor:default}
-button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--dunkelorange);outline-offset:2px}
-.knopfreihe{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
-.feedback{min-height:1.5em;font-weight:600;margin:.5rem 0}
-.ok{color:var(--gruen)} .falsch{color:var(--rot)}
-.zwei{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+
+.knopfreihe{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.knopfreihe button{display:inline-flex;align-items:center;gap:6px;font:inherit;font-weight:800;cursor:pointer;border:var(--rand);background:var(--orange);color:#fff;
+  padding:8px 15px;border-radius:14px;box-shadow:var(--schatten-klein);transition:transform .08s,box-shadow .08s,background .15s}
+.knopfreihe button:hover:not(:disabled){transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--tinte)}
+.knopfreihe button:active:not(:disabled){transform:translate(2px,2px);box-shadow:1px 1px 0 var(--tinte)}
+.knopfreihe button.hell{background:#fff;color:var(--tinte)}
+.knopfreihe button[aria-pressed="true"]{background:var(--gelb);color:var(--tinte)}
+.knopfreihe button:disabled{background:#e3e9ea;color:#8a979b;cursor:not-allowed;box-shadow:none;border-color:#b9c6c8}
+.karte .knopfreihe button{padding:5px 12px;font-size:.92rem;border-width:2px;border-radius:12px}
+input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.feedback{min-height:1.5em;font-weight:700;margin:.5rem 0}
+.ok{color:var(--okt)} .falsch{color:var(--badt)}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media (max-width:700px){.zwei{grid-template-columns:1fr}}
-.scroll{overflow-x:auto;padding-bottom:.4rem}
+.scroll{overflow-x:auto;padding:4px 10px 12px 4px}
+.schritte{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.6rem 0 .4rem}
+.schritte span{background:#fff;border:2px solid var(--tinte);border-radius:99px;padding:3px 11px;font-size:.86rem;font-weight:700}
 
 /* ---------- A4-Blatt (Koordinaten in mm, 210 × 297) ---------- */
-.a4{position:relative;aspect-ratio:210/297;background:#fff;container-type:inline-size;
-  box-shadow:0 3px 18px rgba(0,0,0,.18);font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;color:#111}
+.a4{position:relative;aspect-ratio:210/297;background:#fff;container-type:inline-size;border:2px solid var(--tinte);
+  box-shadow:6px 6px 0 rgba(21,21,21,.85);font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;color:#111}
 .block{position:absolute;white-space:normal;font-size:1.857cqw;line-height:2.381cqw}
 .block p{margin:0 0 2.381cqw}
 .block p:last-child{margin:0}
 .sig{height:7.143cqw;display:flex;align-items:center;font-family:"Segoe Script","Brush Script MT","Lucida Handwriting",cursive;font-size:3.2cqw;color:#1d3f8f}
 .overlay{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 
-/* ---------- Station 1: Bühne mit Kuvert und Beschriftungen ---------- */
+/* ---------- Station 1: Bühne ---------- */
 .buehne{position:relative;display:grid;grid-template-columns:30% 1fr;column-gap:3%;padding:11% 5% 6% 0;overflow:hidden;min-width:800px;
-  background:linear-gradient(#f3f6f6,#e9efef);border-radius:14px}
+  background:linear-gradient(180deg,var(--himmel),var(--mint));border:var(--rand);border-radius:var(--radius);box-shadow:var(--schatten)}
 .etiketten{position:relative}
-.etikett{position:absolute;right:0;transform:translateY(-50%);text-align:right;background:#fff;color:var(--text);border:2px solid #c9d5db;border-radius:10px;
-  padding:.2rem .6rem;font-size:.9rem;line-height:1.25;max-width:100%;opacity:0;pointer-events:none;transition:opacity .5s,border-color .2s}
-.etikett .e-pos{display:none;font-size:.75rem;color:var(--blau);font-weight:600}
+.etikett{position:absolute;right:0;transform:translateY(-50%);text-align:right;background:#fff;color:var(--tinte);border:2px solid var(--tinte);border-radius:12px;
+  box-shadow:2px 2px 0 var(--tinte);font:700 .9rem/1.25 var(--font);padding:4px 10px;max-width:100%;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .5s,background .15s}
+.etikett .e-pos{display:none;font-size:.75rem;color:var(--blautext);font-weight:700}
 .positionen .etikett .e-pos{display:block}
-.etikett:hover,.etikett[aria-expanded="true"]{border-color:var(--orange)}
-.etikett[aria-expanded="true"]{background:#fff7ec}
+.etikett:hover{background:#fff7d6}
+.etikett[aria-expanded="true"]{background:var(--gelb)}
+.etikett:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 .zeigt-brief .etikett.brief-e{opacity:1;pointer-events:auto}
-.etikett.fenster-e{opacity:1;border-color:var(--blau);color:var(--blau);font-weight:700}
+.etikett.fenster-e{opacity:1;background:var(--blau);color:#fff;cursor:default}
 .zeigt-brief .etikett.fenster-e{opacity:0}
-.linien line{stroke:#7a8a8f;stroke-width:.35;opacity:0;transition:opacity .5s}
+.linien line{stroke:var(--tinte);stroke-width:.35;opacity:0;transition:opacity .5s}
 .zeigt-brief .linien line.brief-l{opacity:1}
-.linien line.fenster-l{stroke:var(--blau);stroke-width:.6;opacity:1}
+.linien line.fenster-l{stroke:var(--tinte);stroke-width:.6;opacity:1}
 .zeigt-brief .linien line.fenster-l{opacity:0}
-.linien line.aktiv{stroke:var(--orange);stroke-width:.7}
-.block.hervor{background:rgba(242,107,15,.13);outline:.3cqw solid var(--orange);outline-offset:.4cqw;border-radius:.4cqw}
+.linien line.aktiv{stroke:var(--orange);stroke-width:.8}
+.block.hervor{background:rgba(255,204,51,.3);outline:.3cqw solid var(--tinte);outline-offset:.4cqw;border-radius:.4cqw}
 .guides{display:none}
 .positionen .guides,.zeige-guides .guides{display:inline}
 .kuvert{position:absolute;left:-4.524%;top:-4.545%;width:109.05%;height:109.09%;overflow:visible;z-index:5;transition:transform 1.3s ease-in,opacity 1.3s ease-in}
 .kuvert.weg{transform:translateY(118%);opacity:0}
 .klappe{transform-box:fill-box;transform-origin:50% 0;transition:transform .7s ease-out}
 .klappe.offen{transform:scaleY(-.75)}
-.infobox{position:absolute;left:6%;width:88%;z-index:8;background:#fff;border:2px solid var(--orange);border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.2);
-  padding:.7rem 2.2rem .7rem .9rem;font:15px/1.45 "Segoe UI",system-ui,sans-serif;color:var(--text)}
-.infobox h4{margin:0 0 .3rem;color:var(--dunkelorange);font-size:1rem}
+.infobox{position:absolute;left:6%;width:88%;z-index:8;background:#fff;border:var(--rand);border-radius:16px;box-shadow:var(--schatten);
+  padding:12px 44px 12px 16px;font:15px/1.45 var(--font);color:var(--text)}
+.infobox h4{margin:0 0 .3rem;font-size:1.05rem}
 .infobox p{margin:.25rem 0}
-.infobox .pos{color:var(--blau);font-weight:600}
-.infobox .zu{position:absolute;top:.3rem;right:.3rem;width:1.8rem;height:1.8rem;padding:0;border-radius:50%;background:#eef2f3;color:var(--text)}
-.schritte{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.4rem 0 .8rem}
-.schritte span{background:#eef2f3;border-radius:99px;padding:.25rem .7rem;font-size:.88rem}
+.infobox .pos{color:var(--blautext);font-weight:700}
+.infobox .zu{position:absolute;top:8px;right:8px;width:30px;height:30px;padding:0;border-radius:50%;border:2px solid var(--tinte);background:#fff;font:800 1rem/1 var(--font);cursor:pointer}
 @media (prefers-reduced-motion:reduce){.kuvert,.klappe,.etikett,.linien line{transition:none}}
 
 /* ---------- Station 2: Verschiebe-Übung ---------- */
-.ueb-wrap{display:grid;grid-template-columns:minmax(0,640px) minmax(0,1fr);gap:1.4rem;align-items:start}
+.ueb-wrap{display:grid;grid-template-columns:minmax(0,640px) minmax(0,1fr);gap:22px;align-items:start}
 @media (max-width:900px){.ueb-wrap{grid-template-columns:1fr}}
-.ueb-blatt{min-width:480px;border:1px solid #b9c6c8;margin:2px}
-#ueb .block{cursor:grab;touch-action:none;user-select:none;background:rgba(228,242,240,.75);outline:.25cqw dashed #6b9e98;border-radius:.4cqw;transition:background .2s}
+.ueb-blatt{min-width:480px}
+#ueb .block{cursor:grab;touch-action:none;user-select:none;background:rgba(238,247,247,.85);outline:.25cqw dashed var(--petrol);border-radius:.4cqw;transition:background .2s}
 #ueb .block:active{cursor:grabbing}
-#ueb .block.zieht{z-index:20;box-shadow:0 1.5cqw 3cqw rgba(0,0,0,.25);background:#fff}
+#ueb .block.zieht{z-index:20;box-shadow:1cqw 1cqw 0 var(--tinte);background:#fff;outline-style:solid;outline-color:var(--tinte)}
 #ueb.animiert .block{transition:left .8s ease,top .8s ease,background .2s}
-#ueb .block .tag{position:absolute;top:-2.6cqw;left:0;font:700 1.45cqw/1.6 "Segoe UI",system-ui,sans-serif;background:var(--gruen);color:#fff;border-radius:99px;padding:0 1.2cqw;white-space:nowrap}
+#ueb .block .tag{position:absolute;top:-2.7cqw;left:0;font:800 1.45cqw/1.6 var(--font);background:var(--petrol);color:#fff;border:.25cqw solid var(--tinte);border-radius:99px;padding:0 1.2cqw;white-space:nowrap}
 #ueb.ohne-namen .block .tag{display:none}
-#ueb .block.richtig{background:rgba(58,166,118,.2);outline-color:#3aa676;outline-style:solid}
-#ueb .block.richtig .tag{background:#3aa676}
-#ueb .block.daneben{background:rgba(179,38,30,.12);outline-color:var(--rot);outline-style:solid}
+#ueb .block.richtig{background:rgba(85,176,119,.22);outline-color:var(--okt);outline-style:solid}
+#ueb .block.richtig .tag{background:var(--gruen)}
+#ueb .block.daneben{background:rgba(255,77,109,.14);outline-color:var(--badt);outline-style:solid}
 #ueb .block.daneben .tag{background:var(--rot)}
-.ziele rect{fill:rgba(43,95,179,.07);stroke:var(--blau);stroke-width:.35;stroke-dasharray:1.5 1}
-.ziele text{fill:var(--blau);font:2.6px "Segoe UI",sans-serif}
+.ziele rect{fill:rgba(43,95,179,.07);stroke:var(--blautext);stroke-width:.35;stroke-dasharray:1.5 1}
+.ziele text{fill:var(--blautext);font:2.6px "Segoe UI",sans-serif}
 .ziele{display:none}
 .zeige-ziele .ziele{display:inline}
 #ueb-liste{padding-left:1.1rem;margin:.4rem 0}
-#ueb-liste li{margin:.25rem 0}
+#ueb-liste li{margin:.3rem 0}
 
 /* ---------- Karten / Quiz ---------- */
-.karten{display:grid;gap:.7rem}
-.karte{border:1px solid #dde5e4;border-radius:12px;padding:.7rem .9rem}
-.karte p{margin:0 0 .4rem}
+.karten{display:grid;gap:12px}
+.karte{border:2px solid var(--tinte);border-radius:14px;padding:12px 14px;background:#fff;box-shadow:3px 3px 0 var(--f,var(--tinte))}
+.karte p{margin:0 0 .5rem;font-weight:600}
 .karte .knopfreihe{margin:0}
-.karte .feedback{margin:.4rem 0 0;font-size:.95rem}
-.ab{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.karte .feedback{margin:.5rem 0 0;font-size:.95rem}
+.karte .feedback:empty{display:none}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media (max-width:640px){.ab{grid-template-columns:1fr}}
-.ab blockquote{margin:0;border-radius:12px;padding:1rem;background:#f3f6f6;font-style:italic}
+.ab blockquote{margin:0;border:var(--rand);border-radius:14px;padding:14px 16px;background:#fff;font-style:italic;box-shadow:var(--schatten-klein)}
+.ab blockquote:first-child{background:#ffe8ec}
+.ab blockquote:last-child{background:#e3f4e8}
 .ab b{display:block;font-style:normal;margin-bottom:.3rem}
-.raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.8rem}
-.raster .tipp{margin:0}
-.raster h4{margin:0 0 .3rem;color:var(--gruen)}
-table{border-collapse:collapse;width:100%;font-size:.95rem}
-th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid #e2e8e8;vertical-align:top}
-th{background:#f3f6f6}
+.raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.raster .tipp{margin:0;background:#fff}
+.raster h4{margin:0 0 .4rem}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:.95rem;border:var(--rand);border-radius:14px;overflow:hidden;box-shadow:var(--schatten-klein)}
+th,td{text-align:left;padding:.55rem .7rem;border-bottom:2px solid #dde5e4;vertical-align:top;background:#fff}
+tr:last-child td{border-bottom:none}
+th{background:var(--gelb);border-bottom:var(--rand)}
 td i{color:var(--grau)}
 
 /* ---------- Prompts & Formulare ---------- */
-pre.prompt{white-space:pre-wrap;background:#1f2a30;color:#f2f5f5;border-radius:12px;padding:1rem;font:15px/1.5 ui-monospace,Consolas,monospace;margin:.5rem 0}
-.schlecht{border-left:6px solid var(--rot)} .gut{border-left:6px solid #3aa676}
-label{font-weight:600;display:block;margin:.6rem 0 .2rem}
-input[type=text],select,textarea{font:inherit;width:100%;padding:.5rem .7rem;border:1px solid #b9c6c8;border-radius:8px;background:#fff}
-.check{font-weight:400;display:flex;gap:.5rem;align-items:flex-start;margin:.35rem 0}
-.check input{margin-top:.35rem;width:1.1rem;height:1.1rem;flex:none}
-.anrede-ausgabe{font:1.15rem Arial,sans-serif;background:#fff;border:2px dashed var(--gruen);border-radius:10px;padding:.7rem 1rem;margin:.6rem 0}
-.ampel button.rot[aria-pressed="true"]{background:var(--rot)}
-.ampel button.gelb[aria-pressed="true"]{background:var(--gelb);color:#3b2f00}
-.ampel button.gruen[aria-pressed="true"]{background:#3aa676}
+pre.prompt{white-space:pre-wrap;background:var(--tinte);color:#f2f5f5;border:var(--rand);border-radius:14px;padding:14px 16px;font:15px/1.5 ui-monospace,Consolas,monospace;margin:.5rem 0}
+.schlecht{box-shadow:5px 5px 0 var(--rot)} .gut{box-shadow:5px 5px 0 var(--gruen)}
+label{font-weight:700;display:block;margin:.7rem 0 .25rem}
+input[type=text],select,textarea{font:inherit;width:100%;padding:.5rem .7rem;border:2px solid var(--tinte);border-radius:10px;background:#fff}
+.check{font-weight:500;display:flex;gap:.6rem;align-items:flex-start;margin:.4rem 0}
+.check input{margin-top:.3rem;width:1.15rem;height:1.15rem;flex:none;accent-color:var(--orange)}
+.anrede-ausgabe{font:1.15rem Arial,sans-serif;background:#fff;border:var(--rand);border-style:dashed;border-radius:12px;padding:.8rem 1rem;margin:.7rem 0}
+.ampel .knopfreihe button.rot[aria-pressed="true"]{background:var(--rot);color:#fff}
+.ampel .knopfreihe button.gelb[aria-pressed="true"]{background:var(--gelb)}
+.ampel .knopfreihe button.gruen[aria-pressed="true"]{background:var(--gruen);color:#fff}
 
 /* ---------- TÜV ---------- */
 .tuev .check{font-size:1.05rem}
-.balken{height:14px;background:#e6ecec;border-radius:99px;overflow:hidden;margin:.8rem 0 .3rem}
-.balken div{height:100%;width:0;background:var(--orange);transition:width .3s}
-#plakette{display:none;text-align:center;font-size:1.3rem;font-weight:700;color:var(--gruen);background:var(--mint);border-radius:14px;padding:1rem;margin-top:.8rem}
-details{margin:1.4rem 0;background:#fff;border-radius:18px;padding:1rem 1.5rem;box-shadow:0 2px 14px rgba(0,0,0,.06)}
-summary{cursor:pointer;font-weight:700;color:var(--gruen)}
-footer{text-align:center;color:var(--grau);font-size:.9rem;padding:0 1rem 2rem}
-@media print{nav,button,.knopfreihe{display:none}section{box-shadow:none;break-inside:avoid}}
+.balken{height:18px;background:#fff;border:var(--rand);border-radius:99px;overflow:hidden;margin:.9rem 0 .3rem}
+.balken div{height:100%;width:0;background:var(--gruen);transition:width .3s}
+#plakette{display:none;text-align:center;font-size:1.3rem;font-weight:800;background:var(--gelb);border:var(--rand);border-radius:16px;box-shadow:var(--schatten);padding:14px;margin-top:14px}
+details.card{margin:0 0 34px}
+details summary{cursor:pointer;font-weight:800;font-size:1.1rem}
+details[open] summary{margin-bottom:12px}
+@media print{.knopfreihe{display:none}.station{break-inside:avoid}}
 </style>
 </head>
 <body>
-<header>
-  <h1>Dein Bewerbungsschreiben</h1>
-  <p>professionell, persönlich und mit KI-Unterstützung. Du füllst nicht einfach eine Vorlage aus, du verstehst, <b>warum</b> ein Bewerbungsschreiben so aufgebaut ist.</p>
-  <div class="leitsatz">KI schreibt nicht meine Bewerbung. KI hilft mir, meine Bewerbung besser zu schreiben.</div>
+<header class="topbar">
+  <a class="home" href="./"><span class="marke" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Bewerbung<b class="com">.</b></span></a>
+  <nav aria-label="Stationen">
+    <ol>
+      <li><a href="#kuvert">1 Kuvert</a></li>
+      <li><a href="#ueben">2 Positionen</a></li>
+      <li><a href="#layout">3 Layout</a></li>
+      <li><a href="#inhalt">4 Inhalt</a></li>
+      <li><a href="#perspektive">5 Perspektive</a></li>
+      <li><a href="#ki">6 KI</a></li>
+      <li><a href="#schreiben">7 Schreiben</a></li>
+      <li><a href="#tuev">8 TÜV</a></li>
+    </ol>
+  </nav>
 </header>
 
-<nav aria-label="Stationen">
-  <ol>
-    <li><a href="#kuvert">1 Kuvert &amp; Brief</a></li>
-    <li><a href="#ueben">2 Positionen üben</a></li>
-    <li><a href="#layout">3 Erscheinungsbild</a></li>
-    <li><a href="#inhalt">4 Inhalt</a></li>
-    <li><a href="#perspektive">5 Perspektivenwechsel</a></li>
-    <li><a href="#ki">6 KI als Unterstützung</a></li>
-    <li><a href="#schreiben">7 Schreiben</a></li>
-    <li><a href="#tuev">8 Bewerbungs-TÜV</a></li>
-  </ol>
-</nav>
-
-<main>
+<main class="wrap">
+<section class="hero">
+  <div>
+    <span class="kicker">Unterricht · 5. Klasse</span>
+    <h1><span class="wortmarke">Dein <b>Bewerbungs&shy;schreiben</b></span><span class="unterzeile">professionell, persönlich und <mark>mit KI-Unterstützung</mark></span></h1>
+    <p class="lead">Du füllst nicht einfach eine Vorlage aus. Du verstehst, <b>warum</b> ein Bewerbungsschreiben so aufgebaut ist, und schreibst dann dein eigenes.</p>
+    <p><a class="btn" href="#kuvert">Los geht's ↓</a></p>
+    <p class="muted small">🔒 Diese Seite speichert nichts. Alles, was du eingibst, bleibt nur in deinem Browserfenster.</p>
+  </div>
+  <div class="leitkarte">
+    <div class="kopf"><span class="plakette">🤖</span>Unser Leitsatz</div>
+    <blockquote>KI schreibt nicht meine Bewerbung. <span>KI hilft mir, meine Bewerbung besser zu schreiben.</span></blockquote>
+  </div>
+</section>
 
 <!-- ============ 1 ============ -->
-<section id="kuvert">
-  <span class="nr">Station 1</span>
-  <h2>Vom Kuvert zum Brief <span class="zeit">· 10 Min.</span></h2>
+<section id="kuvert" class="card station" style="--f:var(--gelb)">
+  <div class="card-kopf"><span class="plakette">✉️</span><div><span class="st-nr">Station 1</span><h2>Vom Kuvert zum Brief <span class="zeit">· 10 Min.</span></h2></div></div>
   <p class="frage">Warum steht die Empfängeranschrift genau an dieser Stelle?</p>
   <div class="schritte" aria-hidden="true"><span>① Kuvert ansehen</span>→<span>② Kuvert öffnen</span>→<span>③ Beschriftungen anklicken</span>→<span>④ Positionen einblenden</span></div>
   <div class="knopfreihe">
@@ -205,9 +231,8 @@ footer{text-align:center;color:var(--grau);font-size:.9rem;padding:0 1rem 2rem}
 </section>
 
 <!-- ============ 2 ============ -->
-<section id="ueben">
-  <span class="nr">Station 2</span>
-  <h2>Übung: Bring den Brief in Form <span class="zeit">· 10 Min.</span></h2>
+<section id="ueben" class="card station" style="--f:var(--petrol)">
+  <div class="card-kopf"><span class="plakette">🧩</span><div><span class="st-nr">Station 2</span><h2>Übung: Bring den Brief in Form <span class="zeit">· 10 Min.</span></h2></div></div>
   <p>In diesem Brief ist alles verrutscht. <b>Zieh jeden Teil an seine richtige Position</b> und klick dann auf „Prüfen“. Mit der Tastatur: Teil anklicken, dann mit den Pfeiltasten verschieben (mit Umschalt in großen Schritten).</p>
   <div class="knopfreihe">
     <button type="button" id="u-pruefen">✔ Prüfen</button>
@@ -234,9 +259,8 @@ footer{text-align:center;color:var(--grau);font-size:.9rem;padding:0 1rem 2rem}
 </section>
 
 <!-- ============ 3 ============ -->
-<section id="layout">
-  <span class="nr">Station 3</span>
-  <h2>Professionelles Erscheinungsbild <span class="zeit">· 10 Min.</span></h2>
+<section id="layout" class="card station" style="--f:var(--lila)">
+  <div class="card-kopf"><span class="plakette">📐</span><div><span class="st-nr">Station 3</span><h2>Professionelles Erscheinungsbild <span class="zeit">· 10 Min.</span></h2></div></div>
   <p>Der erste Eindruck entsteht, <b>bevor</b> jemand ein Wort liest. Ein sauber gesetzter Brief zeigt: Ich bin sorgfältig.</p>
   <div class="raster">
     <div class="tipp"><h4>📐 Seitenränder</h4>Links <b>2,5 cm</b>, rechts <b>2 cm</b>.<br><i>Word: Layout → Seitenränder → Benutzerdefinierte Seitenränder</i></div>
@@ -253,9 +277,8 @@ footer{text-align:center;color:var(--grau);font-size:.9rem;padding:0 1rem 2rem}
 </section>
 
 <!-- ============ 4 ============ -->
-<section id="inhalt">
-  <span class="nr">Station 4</span>
-  <h2>Der Inhalt: an wen und was? <span class="zeit">· 10 Min.</span></h2>
+<section id="inhalt" class="card station" style="--f:var(--blau)">
+  <div class="card-kopf"><span class="plakette">🔎</span><div><span class="st-nr">Station 4</span><h2>Der Inhalt: an wen und was? <span class="zeit">· 10 Min.</span></h2></div></div>
 
   <h3>Recherche: Wer ist der Empfänger?</h3>
   <ol>
@@ -305,9 +328,8 @@ footer{text-align:center;color:var(--grau);font-size:.9rem;padding:0 1rem 2rem}
 </section>
 
 <!-- ============ 5 ============ -->
-<section id="perspektive">
-  <span class="nr">Station 5</span>
-  <h2>Perspektivenwechsel: Du bist Personalchef*in <span class="zeit">· 5 Min.</span></h2>
+<section id="perspektive" class="card station" style="--f:var(--lachs)">
+  <div class="card-kopf"><span class="plakette">🔄</span><div><span class="st-nr">Station 5</span><h2>Perspektivenwechsel: Du bist Personalchef*in <span class="zeit">· 5 Min.</span></h2></div></div>
   <div class="ab">
     <blockquote><b>Variante A</b>Ich bin motiviert, teamfähig, zuverlässig und lernbereit.</blockquote>
     <blockquote><b>Variante B</b>Bei schulischen Gruppenprojekten übernehme ich gerne organisatorische Aufgaben und achte darauf, dass vereinbarte Termine eingehalten werden.</blockquote>
@@ -334,9 +356,8 @@ footer{text-align:center;color:var(--grau);font-size:.9rem;padding:0 1rem 2rem}
 </section>
 
 <!-- ============ 6 ============ -->
-<section id="ki">
-  <span class="nr">Station 6</span>
-  <h2>KI als Unterstützung <span class="zeit">· 5 Min.</span></h2>
+<section id="ki" class="card station" style="--f:var(--oliv)">
+  <div class="card-kopf"><span class="plakette">🤖</span><div><span class="st-nr">Station 6</span><h2>KI als Unterstützung <span class="zeit">· 5 Min.</span></h2></div></div>
   <div class="zwei">
     <div class="tipp"><b>KI darf unterstützen bei</b>
       <ul><li>Ideenfindung</li><li>Formulierungsvorschlägen</li><li>Verbesserung des Ausdrucks</li><li>Rechtschreibung und Grammatik</li><li>Feedback zur eigenen Bewerbung</li></ul></div>
@@ -380,9 +401,8 @@ footer{text-align:center;color:var(--grau);font-size:.9rem;padding:0 1rem 2rem}
 </section>
 
 <!-- ============ 7 ============ -->
-<section id="schreiben">
-  <span class="nr">Station 7</span>
-  <h2>Dein eigenes Bewerbungsschreiben <span class="zeit">· 40 Min.</span></h2>
+<section id="schreiben" class="card station" style="--f:var(--braun)">
+  <div class="card-kopf"><span class="plakette">✍️</span><div><span class="st-nr">Station 7</span><h2>Dein eigenes Bewerbungsschreiben <span class="zeit">· 40 Min.</span></h2></div></div>
   <p>Schreib dein Bewerbungsschreiben in Word für eines der Unternehmen, die du schon recherchiert hast.</p>
   <ol>
     <li><b>Layout:</b> Seitenränder, Schrift, Absatzabstand 0 pt, ¶ einblenden (Station 3).</li>
@@ -408,9 +428,8 @@ Schreib den Text bitte NICHT neu. Gib mir stattdessen:
 </section>
 
 <!-- ============ 8 ============ -->
-<section id="tuev" class="tuev">
-  <span class="nr">Station 8</span>
-  <h2>Bewerbungs-TÜV <span class="zeit">· 10 Min.</span></h2>
+<section id="tuev" class="card station tuev" style="--f:var(--gruen)">
+  <div class="card-kopf"><span class="plakette">✅</span><div><span class="st-nr">Station 8</span><h2>Bewerbungs-TÜV <span class="zeit">· 10 Min.</span></h2></div></div>
   <p>Kontrolliere dein Schreiben Punkt für Punkt. Hak nur ab, was wirklich stimmt.</p>
   <div id="checkliste"></div>
   <div class="balken" aria-hidden="true"><div id="balken"></div></div>
@@ -418,7 +437,7 @@ Schreib den Text bitte NICHT neu. Gib mir stattdessen:
   <div id="plakette">✅ TÜV bestanden! Dein Bewerbungsschreiben ist bereit.</div>
 </section>
 
-<details>
+<details class="card">
   <summary>Für die Lehrkraft: Ablauf 2 × 50 Minuten</summary>
   <table>
     <thead><tr><th>Station</th><th>Zeit</th><th>Inhalt</th></tr></thead>
@@ -440,7 +459,11 @@ Schreib den Text bitte NICHT neu. Gib mir stattdessen:
 </details>
 
 </main>
-<footer><p>Informatik · BORG Linz</p></footer>
+<footer class="site">
+  <div class="saeulen" aria-hidden="true"></div>
+  Informatik · BORG Linz
+</footer>
+<script src="assets/saeulen.js"></script>
 
 <script>
 (() => {
@@ -765,7 +788,7 @@ $('#u-pruefen').onclick = () => {
     if (ok) { n++; return; }
     const yFalsch = dy < ty[0] || dy > ty[1];
     const richtung = yFalsch ? (dy > 0 ? 'zu weit unten' : 'zu weit oben') : (dx > 0 ? 'zu weit rechts' : 'zu weit links');
-    const li = el('li'); li.innerHTML = `<b>${t.name}</b> ist ${richtung}. <span style="color:var(--blau)">📏 ${t.pos}</span>`;
+    const li = el('li'); li.innerHTML = `<b>${t.name}</b> ist ${richtung}. <span style="color:var(--blautext)">📏 ${t.pos}</span>`;
     liste.appendChild(li);
   });
   const fb = $('#u-fb');
