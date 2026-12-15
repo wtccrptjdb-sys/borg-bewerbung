@@ -5,56 +5,110 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dein Bewerbungsschreiben · mit KI-Unterstützung · BORG Linz</title>
 <style>
-:root{--orange:#f26b0f;--dunkelorange:#b84d00;--mint:#e4f2f0;--gruen:#2f6f69;--text:#1f2a30;--grau:#5d6b72;--rot:#b3261e;--gelb:#f4c430}
+:root{--orange:#f26b0f;--dunkelorange:#b84d00;--mint:#e4f2f0;--gruen:#2f6f69;--text:#1f2a30;--grau:#5d6b72;--rot:#b3261e;--gelb:#f4c430;--blau:#2b5fb3}
 *{box-sizing:border-box}
 body{margin:0;font:17px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--text);background:#fafaf7}
 a{color:var(--dunkelorange)}
 header{background:var(--gruen);color:#fff;padding:2rem 1.2rem 1.6rem;text-align:center}
 header h1{margin:0;font-size:clamp(1.5rem,4vw,2.3rem);line-height:1.2}
 header p{margin:.5rem auto 0;max-width:720px;opacity:.95}
-.leitsatz{display:inline-block;margin-top:1rem;background:#fff;color:var(--gruen);font-weight:700;border-radius:99px;padding:.4rem 1rem}
-nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid #dde5e4;overflow-x:auto;white-space:nowrap}
-nav ol{list-style:none;margin:0 auto;padding:.4rem .8rem;display:flex;gap:.3rem;max-width:960px}
-nav a{display:block;text-decoration:none;color:var(--gruen);font-weight:600;font-size:.9rem;padding:.35rem .75rem;border-radius:99px;background:var(--mint)}
+.leitsatz{display:inline-block;margin-top:1rem;background:#fff;color:var(--gruen);font-weight:700;border-radius:14px;padding:.4rem 1rem}
+nav{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid #dde5e4;overflow-x:auto;white-space:nowrap}
+nav ol{list-style:none;margin:0 auto;padding:.4rem .8rem;display:flex;gap:.3rem;max-width:1100px}
+nav a{display:block;text-decoration:none;color:var(--gruen);font-weight:600;font-size:.88rem;padding:.35rem .7rem;border-radius:99px;background:var(--mint)}
 nav a:hover,nav a:focus-visible{background:var(--gruen);color:#fff}
-main{max-width:960px;margin:0 auto;padding:1rem 1.2rem 3rem}
+main{max-width:1100px;margin:0 auto;padding:1rem 1.2rem 3rem}
 section{background:#fff;border-radius:18px;box-shadow:0 2px 14px rgba(0,0,0,.06);padding:1.4rem 1.5rem 1.6rem;margin:1.4rem 0;scroll-margin-top:3.5rem}
 section h2{margin:.1rem 0 .6rem;font-size:1.45rem;line-height:1.25}
 .nr{display:inline-block;background:var(--orange);color:#fff;border-radius:99px;font-size:.85rem;font-weight:700;padding:.15rem .7rem;margin-bottom:.4rem}
 .zeit{color:var(--grau);font-size:.9rem;font-weight:400}
-h3{color:var(--dunkelorange);font-size:1.1rem;margin:1.3rem 0 .4rem}
+h3{color:var(--dunkelorange);font-size:1.1rem;margin:1.4rem 0 .4rem}
 .frage{background:#fff7ec;border-left:5px solid var(--orange);padding:.7rem 1rem;border-radius:8px;font-weight:600}
 .tipp{background:var(--mint);border-radius:10px;padding:.7rem 1rem;margin:.8rem 0}
 .warnung{background:#fdecea;border-radius:10px;padding:.7rem 1rem;margin:.8rem 0}
+.hilfe{background:#fff8d6;border-radius:10px;padding:.7rem 1rem;margin:.8rem 0}
+.profi{background:#ece9fb;border-radius:10px;padding:.7rem 1rem;margin:.8rem 0}
+.hilfe::before{content:"💡 Hilfe: ";font-weight:700}
+.profi::before{content:"⭐ Profi-Aufgabe: ";font-weight:700}
+.tipp ul,.warnung ul{margin:.3rem 0 0;padding-left:1.2rem}
 button{font:inherit;cursor:pointer;border:none;border-radius:99px;padding:.5rem 1rem;background:var(--gruen);color:#fff;font-weight:600}
 button.hell{background:#eef2f3;color:#24433f}
 button[aria-pressed="true"]{background:var(--orange);color:#fff}
-button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--dunkelorange);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--dunkelorange);outline-offset:2px}
 .knopfreihe{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
 .feedback{min-height:1.5em;font-weight:600;margin:.5rem 0}
 .ok{color:var(--gruen)} .falsch{color:var(--rot)}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+@media (max-width:700px){.zwei{grid-template-columns:1fr}}
+.scroll{overflow-x:auto;padding-bottom:.4rem}
 
-/* Kuvert */
-.kuvert-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.2rem;align-items:start}
-@media (max-width:720px){.kuvert-grid{grid-template-columns:1fr}}
-svg{width:100%;height:auto;display:block}
-.brief-text{font-family:"Segoe UI",system-ui,sans-serif}
-.teil{cursor:pointer}
-.teil rect.markierung{fill:transparent;stroke:transparent;stroke-width:1}
-.teil:hover rect.markierung,.teil:focus rect.markierung,.teil.aktiv rect.markierung{fill:rgba(242,107,15,.12);stroke:var(--orange)}
-.teil:focus{outline:none}
-#teil-info{min-height:5.5em}
+/* ---------- A4-Blatt (Koordinaten in mm, 210 × 297) ---------- */
+.a4{position:relative;aspect-ratio:210/297;background:#fff;container-type:inline-size;
+  box-shadow:0 3px 18px rgba(0,0,0,.18);font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;color:#111}
+.block{position:absolute;white-space:normal;font-size:1.857cqw;line-height:2.381cqw}
+.block p{margin:0 0 2.381cqw}
+.block p:last-child{margin:0}
+.sig{height:7.143cqw;display:flex;align-items:center;font-family:"Segoe Script","Brush Script MT","Lucida Handwriting",cursive;font-size:3.2cqw;color:#1d3f8f}
+.overlay{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 
-/* Reihenfolge */
-.liste{list-style:none;padding:0;margin:.6rem 0;counter-reset:n}
-.liste li{display:flex;align-items:center;gap:.5rem;background:#f3f6f6;border-radius:10px;padding:.4rem .6rem;margin:.3rem 0;counter-increment:n}
-.liste li::before{content:counter(n);font-weight:700;color:var(--grau);width:1.6rem;text-align:right}
-.liste li span{flex:1}
-.liste li button{padding:.25rem .6rem;background:#fff;color:var(--gruen);border:1px solid #c9d5db}
-.liste li.richtig{background:#dff0e6}
-.liste li.daneben{background:#fbe3e1}
+/* ---------- Station 1: Bühne mit Kuvert und Beschriftungen ---------- */
+.buehne{position:relative;display:grid;grid-template-columns:30% 1fr;column-gap:3%;padding:11% 5% 6% 0;overflow:hidden;min-width:800px;
+  background:linear-gradient(#f3f6f6,#e9efef);border-radius:14px}
+.etiketten{position:relative}
+.etikett{position:absolute;right:0;transform:translateY(-50%);text-align:right;background:#fff;color:var(--text);border:2px solid #c9d5db;border-radius:10px;
+  padding:.2rem .6rem;font-size:.9rem;line-height:1.25;max-width:100%;opacity:0;pointer-events:none;transition:opacity .5s,border-color .2s}
+.etikett .e-pos{display:none;font-size:.75rem;color:var(--blau);font-weight:600}
+.positionen .etikett .e-pos{display:block}
+.etikett:hover,.etikett[aria-expanded="true"]{border-color:var(--orange)}
+.etikett[aria-expanded="true"]{background:#fff7ec}
+.zeigt-brief .etikett.brief-e{opacity:1;pointer-events:auto}
+.etikett.fenster-e{opacity:1;border-color:var(--blau);color:var(--blau);font-weight:700}
+.zeigt-brief .etikett.fenster-e{opacity:0}
+.linien line{stroke:#7a8a8f;stroke-width:.35;opacity:0;transition:opacity .5s}
+.zeigt-brief .linien line.brief-l{opacity:1}
+.linien line.fenster-l{stroke:var(--blau);stroke-width:.6;opacity:1}
+.zeigt-brief .linien line.fenster-l{opacity:0}
+.linien line.aktiv{stroke:var(--orange);stroke-width:.7}
+.block.hervor{background:rgba(242,107,15,.13);outline:.3cqw solid var(--orange);outline-offset:.4cqw;border-radius:.4cqw}
+.guides{display:none}
+.positionen .guides,.zeige-guides .guides{display:inline}
+.kuvert{position:absolute;left:-4.524%;top:-4.545%;width:109.05%;height:109.09%;overflow:visible;z-index:5;transition:transform 1.3s ease-in,opacity 1.3s ease-in}
+.kuvert.weg{transform:translateY(118%);opacity:0}
+.klappe{transform-box:fill-box;transform-origin:50% 0;transition:transform .7s ease-out}
+.klappe.offen{transform:scaleY(-.75)}
+.infobox{position:absolute;left:6%;width:88%;z-index:8;background:#fff;border:2px solid var(--orange);border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.2);
+  padding:.7rem 2.2rem .7rem .9rem;font:15px/1.45 "Segoe UI",system-ui,sans-serif;color:var(--text)}
+.infobox h4{margin:0 0 .3rem;color:var(--dunkelorange);font-size:1rem}
+.infobox p{margin:.25rem 0}
+.infobox .pos{color:var(--blau);font-weight:600}
+.infobox .zu{position:absolute;top:.3rem;right:.3rem;width:1.8rem;height:1.8rem;padding:0;border-radius:50%;background:#eef2f3;color:var(--text)}
+.schritte{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.4rem 0 .8rem}
+.schritte span{background:#eef2f3;border-radius:99px;padding:.25rem .7rem;font-size:.88rem}
+@media (prefers-reduced-motion:reduce){.kuvert,.klappe,.etikett,.linien line{transition:none}}
 
-/* Karten */
+/* ---------- Station 2: Verschiebe-Übung ---------- */
+.ueb-wrap{display:grid;grid-template-columns:minmax(0,640px) minmax(0,1fr);gap:1.4rem;align-items:start}
+@media (max-width:900px){.ueb-wrap{grid-template-columns:1fr}}
+.ueb-blatt{min-width:480px;border:1px solid #b9c6c8;margin:2px}
+#ueb .block{cursor:grab;touch-action:none;user-select:none;background:rgba(228,242,240,.75);outline:.25cqw dashed #6b9e98;border-radius:.4cqw;transition:background .2s}
+#ueb .block:active{cursor:grabbing}
+#ueb .block.zieht{z-index:20;box-shadow:0 1.5cqw 3cqw rgba(0,0,0,.25);background:#fff}
+#ueb.animiert .block{transition:left .8s ease,top .8s ease,background .2s}
+#ueb .block .tag{position:absolute;top:-2.6cqw;left:0;font:700 1.45cqw/1.6 "Segoe UI",system-ui,sans-serif;background:var(--gruen);color:#fff;border-radius:99px;padding:0 1.2cqw;white-space:nowrap}
+#ueb.ohne-namen .block .tag{display:none}
+#ueb .block.richtig{background:rgba(58,166,118,.2);outline-color:#3aa676;outline-style:solid}
+#ueb .block.richtig .tag{background:#3aa676}
+#ueb .block.daneben{background:rgba(179,38,30,.12);outline-color:var(--rot);outline-style:solid}
+#ueb .block.daneben .tag{background:var(--rot)}
+.ziele rect{fill:rgba(43,95,179,.07);stroke:var(--blau);stroke-width:.35;stroke-dasharray:1.5 1}
+.ziele text{fill:var(--blau);font:2.6px "Segoe UI",sans-serif}
+.ziele{display:none}
+.zeige-ziele .ziele{display:inline}
+#ueb-liste{padding-left:1.1rem;margin:.4rem 0}
+#ueb-liste li{margin:.25rem 0}
+
+/* ---------- Karten / Quiz ---------- */
 .karten{display:grid;gap:.7rem}
 .karte{border:1px solid #dde5e4;border-radius:12px;padding:.7rem .9rem}
 .karte p{margin:0 0 .4rem}
@@ -64,30 +118,31 @@ svg{width:100%;height:auto;display:block}
 @media (max-width:640px){.ab{grid-template-columns:1fr}}
 .ab blockquote{margin:0;border-radius:12px;padding:1rem;background:#f3f6f6;font-style:italic}
 .ab b{display:block;font-style:normal;margin-bottom:.3rem}
+.raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.8rem}
+.raster .tipp{margin:0}
+.raster h4{margin:0 0 .3rem;color:var(--gruen)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid #e2e8e8;vertical-align:top}
+th{background:#f3f6f6}
+td i{color:var(--grau)}
 
-/* Prompts */
+/* ---------- Prompts & Formulare ---------- */
 pre.prompt{white-space:pre-wrap;background:#1f2a30;color:#f2f5f5;border-radius:12px;padding:1rem;font:15px/1.5 ui-monospace,Consolas,monospace;margin:.5rem 0}
 .schlecht{border-left:6px solid var(--rot)} .gut{border-left:6px solid #3aa676}
 label{font-weight:600;display:block;margin:.6rem 0 .2rem}
 input[type=text],select,textarea{font:inherit;width:100%;padding:.5rem .7rem;border:1px solid #b9c6c8;border-radius:8px;background:#fff}
 .check{font-weight:400;display:flex;gap:.5rem;align-items:flex-start;margin:.35rem 0}
 .check input{margin-top:.35rem;width:1.1rem;height:1.1rem;flex:none}
-.zwei{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
-@media (max-width:640px){.zwei{grid-template-columns:1fr}}
-
-/* Ampel */
+.anrede-ausgabe{font:1.15rem Arial,sans-serif;background:#fff;border:2px dashed var(--gruen);border-radius:10px;padding:.7rem 1rem;margin:.6rem 0}
 .ampel button.rot[aria-pressed="true"]{background:var(--rot)}
 .ampel button.gelb[aria-pressed="true"]{background:var(--gelb);color:#3b2f00}
 .ampel button.gruen[aria-pressed="true"]{background:#3aa676}
 
-/* TÜV */
-.tuev label{font-size:1.05rem}
+/* ---------- TÜV ---------- */
+.tuev .check{font-size:1.05rem}
 .balken{height:14px;background:#e6ecec;border-radius:99px;overflow:hidden;margin:.8rem 0 .3rem}
 .balken div{height:100%;width:0;background:var(--orange);transition:width .3s}
 #plakette{display:none;text-align:center;font-size:1.3rem;font-weight:700;color:var(--gruen);background:var(--mint);border-radius:14px;padding:1rem;margin-top:.8rem}
-table{border-collapse:collapse;width:100%;font-size:.95rem}
-th,td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid #e2e8e8;vertical-align:top}
-th{background:#f3f6f6}
 details{margin:1.4rem 0;background:#fff;border-radius:18px;padding:1rem 1.5rem;box-shadow:0 2px 14px rgba(0,0,0,.06)}
 summary{cursor:pointer;font-weight:700;color:var(--gruen)}
 footer{text-align:center;color:var(--grau);font-size:.9rem;padding:0 1rem 2rem}
@@ -97,95 +152,162 @@ footer{text-align:center;color:var(--grau);font-size:.9rem;padding:0 1rem 2rem}
 <body>
 <header>
   <h1>Dein Bewerbungsschreiben</h1>
-  <p>professionell, persönlich und mit KI-Unterstützung. Du füllst nicht einfach die Vorlage aus, du verstehst, <b>warum</b> ein Bewerbungsschreiben so aufgebaut ist.</p>
+  <p>professionell, persönlich und mit KI-Unterstützung. Du füllst nicht einfach eine Vorlage aus, du verstehst, <b>warum</b> ein Bewerbungsschreiben so aufgebaut ist.</p>
   <div class="leitsatz">KI schreibt nicht meine Bewerbung. KI hilft mir, meine Bewerbung besser zu schreiben.</div>
 </header>
 
 <nav aria-label="Stationen">
   <ol>
-    <li><a href="#kuvert">1 Fensterkuvert</a></li>
-    <li><a href="#aufbau">2 Aufbau</a></li>
-    <li><a href="#perspektive">3 Personalchefin</a></li>
-    <li><a href="#ki">4 KI als Coach</a></li>
-    <li><a href="#schreiben">5 Schreiben</a></li>
-    <li><a href="#tuev">6 Bewerbungs-TÜV</a></li>
+    <li><a href="#kuvert">1 Kuvert &amp; Brief</a></li>
+    <li><a href="#ueben">2 Positionen üben</a></li>
+    <li><a href="#layout">3 Erscheinungsbild</a></li>
+    <li><a href="#inhalt">4 Inhalt</a></li>
+    <li><a href="#perspektive">5 Perspektivenwechsel</a></li>
+    <li><a href="#ki">6 KI als Unterstützung</a></li>
+    <li><a href="#schreiben">7 Schreiben</a></li>
+    <li><a href="#tuev">8 Bewerbungs-TÜV</a></li>
   </ol>
 </nav>
 
 <main>
 
-<!-- 1 -->
+<!-- ============ 1 ============ -->
 <section id="kuvert">
   <span class="nr">Station 1</span>
-  <h2>Der Brief im Fensterkuvert <span class="zeit">· 10 Min.</span></h2>
-  <p class="frage">Warum steht die Empfängeradresse genau an dieser Stelle?</p>
-  <p>Klick auf die Teile des Briefs. Dann steck ihn ins Kuvert und vergleiche: Was passiert, wenn jemand die Adresse mit vielen Leerzeilen „nach unten schiebt“?</p>
-
-  <div class="knopfreihe" role="group" aria-label="Ansicht">
-    <button type="button" class="hell" id="btn-offen" aria-pressed="true">Brief offen</button>
-    <button type="button" class="hell" id="btn-kuvert" aria-pressed="false">Ins Kuvert stecken</button>
+  <h2>Vom Kuvert zum Brief <span class="zeit">· 10 Min.</span></h2>
+  <p class="frage">Warum steht die Empfängeranschrift genau an dieser Stelle?</p>
+  <div class="schritte" aria-hidden="true"><span>① Kuvert ansehen</span>→<span>② Kuvert öffnen</span>→<span>③ Beschriftungen anklicken</span>→<span>④ Positionen einblenden</span></div>
+  <div class="knopfreihe">
+    <button type="button" id="k-oeffnen">✉️ Kuvert öffnen</button>
+    <button type="button" class="hell" id="k-zurueck" disabled>Zurück ins Kuvert</button>
+    <button type="button" class="hell" id="k-positionen" aria-pressed="false" disabled>📏 Positionen anzeigen</button>
   </div>
-  <div class="knopfreihe" role="group" aria-label="Version">
-    <button type="button" class="hell" id="btn-richtig" aria-pressed="true">Version A: mit Vorlage</button>
-    <button type="button" class="hell" id="btn-leer" aria-pressed="false">Version B: mit Leerzeilen „geschoben“</button>
+  <div class="scroll">
+    <div class="buehne" id="buehne">
+      <div class="etiketten" id="etiketten"></div>
+      <div class="a4" id="erkl">
+        <svg class="overlay linien" id="erkl-linien" viewBox="0 0 210 297" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <svg class="overlay guides" id="erkl-guides" viewBox="0 0 210 297" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <svg class="kuvert" id="kuvert-svg" viewBox="-9.5 -13.5 229 324" preserveAspectRatio="none" role="img" aria-label="Fensterkuvert C4: die Empfängeranschrift ist im Sichtfenster zu sehen">
+          <path fill="#eadfc8" stroke="#a89470" stroke-width=".8" fill-rule="evenodd" d="M-9.5 -13.5H219.5V310.5H-9.5Z M20 45H110V90H20Z"/>
+          <rect x="20" y="45" width="90" height="45" fill="rgba(255,255,255,.12)" stroke="#a89470" stroke-width=".6" rx="1"/>
+          <rect x="183" y="40" width="24" height="29" fill="#fff" stroke="#b33" stroke-width=".6" stroke-dasharray="1.2 .8"/>
+          <text x="195" y="57" text-anchor="middle" font-size="5" fill="#b33">0,95 €</text>
+          <text x="105" y="290" text-anchor="middle" font-size="6" fill="#8a7650" font-family="Segoe UI,sans-serif">Fensterkuvert C4 · A4-Blatt passt ungefaltet hinein</text>
+          <polygon class="klappe" id="klappe" points="-9.5,-13.5 219.5,-13.5 105,30" fill="#ddcfae" stroke="#a89470" stroke-width=".8"/>
+        </svg>
+      </div>
+    </div>
   </div>
+  <div class="tipp" id="falz-tipp" hidden>
+    <b>Falten oder nicht?</b> Im großen <b>C4-Kuvert</b> bleibt das A4-Blatt ungefaltet. Ins kleine <b>Langkuvert (DL)</b> wird es zweimal gefaltet, an den grauen Falzlinien. Die Anschrift liegt dann im obersten Teil des gefalteten Blatts und erscheint wieder genau im Fenster. Deshalb gilt: <b>Die Position der Anschrift ist fix.</b>
+  </div>
+</section>
 
-  <div class="kuvert-grid">
-    <svg id="brief" viewBox="0 0 210 297" role="img" aria-labelledby="brief-titel">
-      <title id="brief-titel">Bewerbungsschreiben auf A4, Teile anklickbar</title>
-      <rect x="0" y="0" width="210" height="297" fill="#fff" stroke="#9aa9ad" stroke-width=".6"/>
-      <g id="briefinhalt" class="brief-text" font-size="4.2" fill="#1f2a30"></g>
-      <g id="kuvertschicht" style="display:none">
-        <!-- Kuvert mit Fenster: Briefe werden zweimal gefaltet, das oberste Drittel liegt im Kuvert vorne -->
-        <path id="kuvertform" fill="#e9dcc3" stroke="#a89470" stroke-width=".8" fill-rule="evenodd"/>
-        <text x="105" y="88" text-anchor="middle" font-size="5" fill="#6d5a3a" id="kuverttext"></text>
-      </g>
-    </svg>
+<!-- ============ 2 ============ -->
+<section id="ueben">
+  <span class="nr">Station 2</span>
+  <h2>Übung: Bring den Brief in Form <span class="zeit">· 10 Min.</span></h2>
+  <p>In diesem Brief ist alles verrutscht. <b>Zieh jeden Teil an seine richtige Position</b> und klick dann auf „Prüfen“. Mit der Tastatur: Teil anklicken, dann mit den Pfeiltasten verschieben (mit Umschalt in großen Schritten).</p>
+  <div class="knopfreihe">
+    <button type="button" id="u-pruefen">✔ Prüfen</button>
+    <button type="button" class="hell" id="u-hilfe1" aria-pressed="false">💡 Hilfe 1: Lineal &amp; Leerzeilen</button>
+    <button type="button" class="hell" id="u-hilfe2" aria-pressed="false">💡 Hilfe 2: Zielfelder</button>
+    <button type="button" class="hell" id="u-namen" aria-pressed="true">Namen anzeigen</button>
+    <button type="button" class="hell" id="u-loesung">Lösung zeigen</button>
+    <button type="button" class="hell" id="u-neu">Neu starten</button>
+  </div>
+  <div class="ueb-wrap">
+    <div class="scroll"><div class="a4 ueb-blatt" id="ueb">
+      <svg class="overlay guides" id="ueb-guides" viewBox="0 0 210 297" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <svg class="overlay ziele" id="ueb-ziele" viewBox="0 0 210 297" preserveAspectRatio="none" aria-hidden="true"></svg>
+    </div></div>
     <div>
-      <div id="teil-info" class="tipp" aria-live="polite">👆 Klick auf einen Teil des Briefs.</div>
-      <div id="kuvert-info" class="feedback" aria-live="polite"></div>
-      <h3>Word-Tipp</h3>
-      <ul>
-        <li>Position kommt aus dem <b>Seitenlayout</b> der Vorlage (Ränder, Textfeld oder Tabelle für das Anschriftenfeld).</li>
-        <li>Abstand zwischen Absätzen über <b>Absatz → Abstand vor/nach</b>, nicht mit fünfmal Enter.</li>
-        <li>Datum rechtsbündig mit <b>Tabstopp</b> oder Ausrichtung, nicht mit Leerzeichen.</li>
-        <li>Prüfe mit <b>¶ (Formatierungszeichen ein/aus)</b>, ob irgendwo „Leerzeichen-Schiebereien“ stecken.</li>
-      </ul>
+      <div class="feedback" id="u-fb" aria-live="polite"></div>
+      <ul id="ueb-liste" aria-live="polite"></ul>
+      <div class="profi">Schaffst du es ohne Hilfen und ohne die Namen der Teile? Blende „Namen anzeigen“ aus.</div>
+      <div class="tipp"><b>Merke dir drei Zahlen:</b>
+        <ul><li>Anschrift ab <b>5,5 cm</b> von oben</li><li>Betreff bei <b>ca. 11 cm</b></li><li>Datum <b>12,5 cm</b> vom linken Rand</li></ul>
+        Alles andere ergibt sich durch <b>Leerzeilen</b>.</div>
     </div>
   </div>
 </section>
 
-<!-- 2 -->
-<section id="aufbau">
-  <span class="nr">Station 2</span>
-  <h2>Aufbau eines Bewerbungsschreibens <span class="zeit">· 15 Min.</span></h2>
-  <p>Bring die Bestandteile in die richtige Reihenfolge, von oben nach unten. Verschiebe mit ▲ und ▼.</p>
-  <ol class="liste" id="reihenfolge"></ol>
-  <div class="knopfreihe">
-    <button type="button" id="btn-pruefen">Reihenfolge prüfen</button>
-    <button type="button" class="hell" id="btn-mischen">Neu mischen</button>
+<!-- ============ 3 ============ -->
+<section id="layout">
+  <span class="nr">Station 3</span>
+  <h2>Professionelles Erscheinungsbild <span class="zeit">· 10 Min.</span></h2>
+  <p>Der erste Eindruck entsteht, <b>bevor</b> jemand ein Wort liest. Ein sauber gesetzter Brief zeigt: Ich bin sorgfältig.</p>
+  <div class="raster">
+    <div class="tipp"><h4>📐 Seitenränder</h4>Links <b>2,5 cm</b>, rechts <b>2 cm</b>.<br><i>Word: Layout → Seitenränder → Benutzerdefinierte Seitenränder</i></div>
+    <div class="tipp"><h4>🔤 Schrift</h4><b>Eine</b> gut lesbare Schrift (z. B. Arial oder Calibri), <b>11 oder 12 pt</b>. Nur der Betreff ist fett. Keine Farben, keine Schnörkel.</div>
+    <div class="tipp"><h4>↕️ Zeilen und Abstände</h4>Zeilenabstand <b>einfach</b>, Absatzabstand <b>0 pt</b>. Die Abstände entstehen durch <b>Leerzeilen</b> (¶), wie in Station 1.<br><i>Word: Start → Absatz → Abstand vor/nach: 0 pt</i></div>
+    <div class="tipp"><h4>➡️ Ausrichtung</h4>Text <b>linksbündig</b>. Das Datum setzt du mit einem <b>Tabstopp bei 12,5 cm</b>, nie mit Leerzeichen.<br><i>Word: Lineal → Tabstopp setzen</i></div>
+    <div class="tipp"><h4>¶ Formatierungszeichen</h4>Blende ¶ ein (<i>Start → ¶</i>). So siehst du jede Leerzeile und jedes verirrte Leerzeichen.</div>
+    <div class="tipp"><h4>📄 Umfang</h4>Genau <b>eine Seite</b>. Lieber kürzer und konkret als lang und allgemein.</div>
   </div>
-  <div class="feedback" id="reihenfolge-fb" aria-live="polite"></div>
 
-  <h3>Was gehört in welchen Teil?</h3>
-  <table>
-    <thead><tr><th>Bestandteil</th><th>Leitfrage</th></tr></thead>
-    <tbody>
-      <tr><td>Betreff</td><td>Wofür bewerbe ich mich?</td></tr>
-      <tr><td>Anrede</td><td>An wen richtet sich meine Bewerbung?</td></tr>
-      <tr><td>Einleitung</td><td>Warum bewerbe ich mich gerade bei diesem Unternehmen?</td></tr>
-      <tr><td>Hauptteil</td><td>Was bringe ich mit? Welche Stärken und Interessen habe ich?</td></tr>
-      <tr><td>Schluss</td><td>Wie drücke ich mein Interesse an einem persönlichen Gespräch aus?</td></tr>
-      <tr><td>Grußformel</td><td>Wie verabschiede ich mich professionell?</td></tr>
-      <tr><td>Unterschrift</td><td>Wer bewirbt sich?</td></tr>
-    </tbody>
-  </table>
+  <h3>Profi oder Patzer?</h3>
+  <p>Entscheide bei jeder Aussage.</p>
+  <div class="karten" id="patzer"></div>
 </section>
 
-<!-- 3 -->
+<!-- ============ 4 ============ -->
+<section id="inhalt">
+  <span class="nr">Station 4</span>
+  <h2>Der Inhalt: an wen und was? <span class="zeit">· 10 Min.</span></h2>
+
+  <h3>Recherche: Wer ist der Empfänger?</h3>
+  <ol>
+    <li>Öffne die <b>Homepage</b> des Unternehmens.</li>
+    <li>Suche unter <b>Karriere / Jobs</b>, <b>Kontakt</b>, <b>Team</b> oder im <b>Impressum</b>: die genaue <b>Adresse</b> und die <b>Personalabteilung</b>.</li>
+    <li>Findest du die zuständige Person (Personalchef*in), notiere <b>Namen und Titel</b> genau so, wie sie dort stehen.</li>
+    <li>Nichts gefunden? Ruf an und frag freundlich: <i>„An wen darf ich meine Bewerbung für ein Ferialpraktikum richten?“</i></li>
+  </ol>
+  <div class="profi">Finde für dein Unternehmen die zuständige Person samt Titel heraus und trag sie unten im Anrede-Helfer ein.</div>
+
+  <h3>Die korrekte Anrede</h3>
+  <div class="zwei">
+    <div class="tipp"><b>Person bekannt</b><br>„Sehr geehrte Frau Mag. Huber,“<br>„Sehr geehrter Herr Ing. Berger,“<br>Titel vor dem Nachnamen, <b>kein</b> Vorname.</div>
+    <div class="tipp"><b>Person unbekannt</b><br>„Sehr geehrte Damen und Herren,“<br>Nach dem Beistrich geht es <b>klein</b> weiter. Mit Rufzeichen („…Huber!“) geht es groß weiter.</div>
+  </div>
+
+  <h4 style="margin:1rem 0 .2rem">Anrede-Helfer</h4>
+  <div class="zwei">
+    <div><label for="a-person">Person</label>
+      <select id="a-person"><option value="f">Frau</option><option value="m">Herr</option><option value="u">unbekannt</option></select></div>
+    <div><label for="a-titel">Titel (wie auf der Homepage)</label>
+      <select id="a-titel">
+        <option value="">kein Titel</option><option>Mag.</option><option>Dr.</option><option>DI</option><option>Ing.</option><option>Prof.</option>
+        <option value="nach">BSc, BA, MSc, MA … (steht hinter dem Namen)</option>
+      </select></div>
+  </div>
+  <label for="a-name">Nachname</label>
+  <input type="text" id="a-name" placeholder="z. B. Huber">
+  <div class="anrede-ausgabe" id="a-ausgabe" aria-live="polite"></div>
+  <div class="feedback" id="a-hinweis"></div>
+
+  <h3>Welche Anrede passt?</h3>
+  <div class="karten" id="anrede-quiz"></div>
+
+  <h3>Der Aufbau des Brieftextes</h3>
+  <table>
+    <thead><tr><th>Teil</th><th>Leitfrage</th><th>💡 Satzanfänge</th></tr></thead>
+    <tbody>
+      <tr><td><b>Einleitung</b></td><td>Warum bewerbe ich mich gerade bei diesem Unternehmen?</td><td>„Auf Ihrer Homepage habe ich gelesen, dass …“<br>„Ihr Unternehmen interessiert mich besonders, weil …“</td></tr>
+      <tr><td><b>Hauptteil</b></td><td>Was bringe ich mit? Welche Stärken und Interessen habe ich?</td><td>„Zurzeit besuche ich die 5. Klasse …“<br>„In meiner Freizeit …“<br>„Bei … habe ich gelernt, …“</td></tr>
+      <tr><td><b>Schluss</b></td><td>Wie drücke ich mein Interesse an einem persönlichen Gespräch aus?</td><td>„Über eine Einladung zu einem persönlichen Gespräch freue ich mich sehr.“</td></tr>
+      <tr><td><b>Grußformel</b></td><td>Wie verabschiede ich mich professionell?</td><td>„Mit freundlichen Grüßen“ (ohne Beistrich)</td></tr>
+      <tr><td><b>Unterschrift</b></td><td>Wer bewirbt sich?</td><td>Eigenhändige Unterschrift, darunter dein Name getippt</td></tr>
+    </tbody>
+  </table>
+  <div class="tipp"><b>Noch nie ein Praktikum gemacht? Kein Problem!</b> Das erwartet niemand. Deine Beispiele kommen aus der <b>Schule</b> (Projekte, Referate, Klassensprecher*in), aus <b>Verein, Sport oder Musik</b>, aus der <b>Familie</b> (auf Geschwister aufpassen, im Haushalt helfen) und aus deinen <b>Hobbys</b>.</div>
+</section>
+
+<!-- ============ 5 ============ -->
 <section id="perspektive">
-  <span class="nr">Station 3</span>
-  <h2>Perspektivenwechsel: Du bist Personalchefin <span class="zeit">· 10 Min.</span></h2>
+  <span class="nr">Station 5</span>
+  <h2>Perspektivenwechsel: Du bist Personalchef*in <span class="zeit">· 5 Min.</span></h2>
   <div class="ab">
     <blockquote><b>Variante A</b>Ich bin motiviert, teamfähig, zuverlässig und lernbereit.</blockquote>
     <blockquote><b>Variante B</b>Bei schulischen Gruppenprojekten übernehme ich gerne organisatorische Aufgaben und achte darauf, dass vereinbarte Termine eingehalten werden.</blockquote>
@@ -202,36 +324,44 @@ footer{text-align:center;color:var(--grau);font-size:.9rem;padding:0 1rem 2rem}
   <div class="karten" id="floskeln"></div>
 
   <h3>Jetzt du</h3>
-  <p>Nimm <b>eine</b> deiner Stärken und mach daraus einen Beleg: <i>Wo? Was genau habe ich gemacht? Was ist dabei herausgekommen?</i></p>
+  <p>Nimm <b>eine</b> deiner Stärken und mach daraus einen Beleg.</p>
+  <div class="hilfe">Satzmuster: „Bei/In <i>(wo?)</i> habe ich <i>(was genau?)</i>, dabei <i>(was ist herausgekommen?)</i>.“</div>
   <div class="zwei">
     <div><label for="floskel-ich">Meine Stärke (Floskel)</label><input type="text" id="floskel-ich" placeholder="z. B. Ich bin hilfsbereit."></div>
-    <div><label for="beleg-ich">Mein Beleg</label><input type="text" id="beleg-ich" placeholder="z. B. In der Lernbetreuung erkläre ich jüngeren Schülerinnen Mathe."></div>
+    <div><label for="beleg-ich">Mein Beleg</label><input type="text" id="beleg-ich" placeholder="z. B. In der Lernbetreuung erkläre ich Jüngeren Mathe."></div>
   </div>
+  <div class="profi">Belege <b>drei</b> Stärken und entscheide, welche am besten zu deinem Unternehmen passt.</div>
 </section>
 
-<!-- 4 -->
+<!-- ============ 6 ============ -->
 <section id="ki">
-  <span class="nr">Station 4</span>
-  <h2>KI als Bewerbungscoach <span class="zeit">· 15 Min.</span></h2>
+  <span class="nr">Station 6</span>
+  <h2>KI als Unterstützung <span class="zeit">· 5 Min.</span></h2>
+  <div class="zwei">
+    <div class="tipp"><b>KI darf unterstützen bei</b>
+      <ul><li>Ideenfindung</li><li>Formulierungsvorschlägen</li><li>Verbesserung des Ausdrucks</li><li>Rechtschreibung und Grammatik</li><li>Feedback zur eigenen Bewerbung</li></ul></div>
+    <div class="warnung"><b>Worauf muss ich achten?</b>
+      <ul><li>Keine persönlichen Kontaktdaten in öffentliche KI-Tools eingeben.</li><li>Keine erfundenen Fähigkeiten oder Erfahrungen übernehmen.</li><li>Formulierungen auf Richtigkeit und Glaubwürdigkeit überprüfen.</li><li>Das Schreiben muss zur eigenen Persönlichkeit passen.</li></ul></div>
+  </div>
 
   <h3>Zwei Prompts im Vergleich</h3>
   <p><b>Ungünstig:</b></p>
   <pre class="prompt schlecht">Schreibe mir ein Bewerbungsschreiben für ein Ferialpraktikum.</pre>
   <p><b>Zielführend:</b></p>
   <pre class="prompt gut">Ich bin Schülerin der 5. Klasse eines BORG und möchte mich für ein einmonatiges Ferialpraktikum bewerben. Stelle mir nacheinander Fragen zu meinen Interessen, Stärken und meiner Motivation. Hilf mir anschließend, meine eigenen Antworten professionell zu formulieren. Erfinde keine Informationen über mich.</pre>
-  <p class="frage">Was macht die KI beim ersten Prompt, was beim zweiten? Wer ist beim zweiten Prompt die Autorin?</p>
+  <p class="frage">Was macht die KI beim ersten Prompt, was beim zweiten? Wer schreibt beim zweiten Prompt die Bewerbung wirklich?</p>
 
   <h3>Daten-Ampel: Was gebe ich einer KI?</h3>
-  <p>Ordne jede Angabe zu: 🟢 kann ich eingeben · 🟡 lieber verallgemeinern · 🔴 gehört nicht in ein KI-Tool.</p>
+  <p>🟢 kann ich eingeben · 🟡 lieber verallgemeinern · 🔴 gehört nicht in ein KI-Tool</p>
   <div class="karten ampel" id="ampel"></div>
 
   <h3>Dein Coach-Prompt</h3>
   <p>Bau dir deinen eigenen Prompt. <b>Keine Namen, Adressen, Telefonnummern oder E-Mail-Adressen eintragen.</b></p>
   <div class="zwei">
-    <div><label for="p-bereich">Bereich des Praktikums</label><input type="text" id="p-bereich" placeholder="z. B. Apotheke, Grafikbüro, Kindergarten"></div>
-    <div><label for="p-dauer">Dauer</label>
-      <select id="p-dauer"><option>einmonatiges</option><option>zweiwöchiges</option><option>einwöchiges</option></select></div>
+    <div><label for="p-ich">Ich bin</label><select id="p-ich"><option>Schülerin</option><option>Schüler</option></select></div>
+    <div><label for="p-dauer">Dauer</label><select id="p-dauer"><option>einmonatiges</option><option>zweiwöchiges</option><option>einwöchiges</option></select></div>
   </div>
+  <label for="p-bereich">Bereich des Praktikums</label><input type="text" id="p-bereich" placeholder="z. B. Apotheke, Grafikstudio, Kindergarten">
   <label for="p-interessen">Was interessiert dich daran? (Stichworte)</label>
   <input type="text" id="p-interessen" placeholder="z. B. Umgang mit Menschen, Gestalten am Computer">
   <fieldset style="border:none;padding:0;margin:.6rem 0 0">
@@ -239,59 +369,49 @@ footer{text-align:center;color:var(--grau);font-size:.9rem;padding:0 1rem 2rem}
     <label class="check"><input type="checkbox" id="r-fragen" checked> Stell mir zuerst nacheinander Fragen, eine nach der anderen.</label>
     <label class="check"><input type="checkbox" id="r-nichtsErfinden" checked> Erfinde keine Informationen über mich.</label>
     <label class="check"><input type="checkbox" id="r-vorschlaege" checked> Gib mir Formulierungsvorschläge für meine eigenen Antworten, keinen fertigen Brief.</label>
-    <label class="check"><input type="checkbox" id="r-ton" checked> Der Ton soll höflich und natürlich sein, passend für eine 15-Jährige, nicht übertrieben.</label>
+    <label class="check"><input type="checkbox" id="r-ton" checked> Der Ton soll höflich und natürlich sein, passend für eine 15-jährige Person.</label>
     <label class="check"><input type="checkbox" id="r-floskeln"> Weise mich auf Floskeln hin und frag nach einem konkreten Beispiel.</label>
   </fieldset>
-  <div class="warnung" id="p-warnung" style="display:none" role="alert">⚠️ Sieht aus wie eine Telefonnummer, E-Mail-Adresse oder Adresse. Bitte entfernen.</div>
+  <div class="warnung" id="p-warnung" style="display:none" role="alert">⚠️ Das sieht aus wie eine Telefonnummer, E-Mail-Adresse oder Adresse. Bitte entfernen.</div>
   <pre class="prompt gut" id="p-ausgabe" aria-live="polite"></pre>
   <div class="knopfreihe"><button type="button" id="p-kopieren">Prompt kopieren</button></div>
   <div class="feedback" id="p-fb" aria-live="polite"></div>
-
-  <div class="zwei">
-    <div class="tipp"><b>KI darf unterstützen bei</b>
-      <ul><li>Ideenfindung</li><li>Formulierungsvorschlägen</li><li>Verbesserung des Ausdrucks</li><li>Rechtschreibung und Grammatik</li><li>Feedback zur eigenen Bewerbung</li></ul></div>
-    <div class="warnung"><b>Worauf muss ich achten?</b>
-      <ul><li>Keine persönlichen Kontaktdaten in öffentliche KI-Tools eingeben.</li><li>Keine erfundenen Fähigkeiten oder Erfahrungen übernehmen.</li><li>Formulierungen auf Richtigkeit und Glaubwürdigkeit prüfen.</li><li>Das Schreiben muss zu meiner Persönlichkeit passen.</li></ul></div>
-  </div>
+  <div class="profi">Vergleiche einen Vorschlag der KI mit deinem eigenen Satz. Was übernimmst du, was nicht, und warum?</div>
 </section>
 
-<!-- 5 -->
+<!-- ============ 7 ============ -->
 <section id="schreiben">
-  <span class="nr">Station 5</span>
+  <span class="nr">Station 7</span>
   <h2>Dein eigenes Bewerbungsschreiben <span class="zeit">· 40 Min.</span></h2>
-  <p>Schreib dein Bewerbungsschreiben in der <b>Word-Vorlage</b> für eines der Unternehmen, die du schon recherchiert hast.</p>
+  <p>Schreib dein Bewerbungsschreiben in Word für eines der Unternehmen, die du schon recherchiert hast.</p>
   <ol>
-    <li><b>Notizen machen:</b> Warum dieses Unternehmen? Was kann ich? Welches Beispiel belegt das?</li>
-    <li><b>Mit KI-Coach arbeiten:</b> Prompt aus Station 4 verwenden, Fragen ehrlich beantworten.</li>
-    <li><b>Selbst schreiben:</b> Vorschläge der KI nur übernehmen, wenn sie stimmen und nach dir klingen.</li>
-    <li><b>Feedback holen:</b> Entwurf <i>ohne Namen und Adressen</i> mit dem Feedback-Prompt unten prüfen lassen.</li>
+    <li><b>Layout:</b> Seitenränder, Schrift, Absatzabstand 0 pt, ¶ einblenden (Station 3).</li>
+    <li><b>Briefkopf:</b> Absender, Empfänger, Ort und Datum, Betreff an die richtigen Positionen (Station 1 und 2).</li>
+    <li><b>Anrede:</b> mit dem Anrede-Helfer prüfen (Station 4).</li>
+    <li><b>Notizen:</b> Warum dieses Unternehmen? Was kann ich? Welches Beispiel belegt das? (Station 5)</li>
+    <li><b>Mit KI-Coach arbeiten:</b> Prompt aus Station 6, Fragen ehrlich beantworten, selbst schreiben.</li>
+    <li><b>Feedback holen:</b> Entwurf <i>ohne Namen und Adressen</i> mit dem Feedback-Prompt prüfen lassen.</li>
   </ol>
-
-  <h3>Satzanfänge, wenn du feststeckst</h3>
-  <div class="zwei">
-    <div class="tipp"><b>Einleitung</b><br>„Auf Ihrer Website habe ich gelesen, dass …“<br>„Ihr Unternehmen interessiert mich besonders, weil …“</div>
-    <div class="tipp"><b>Hauptteil</b><br>„In der Schule interessiere ich mich besonders für …“<br>„Bei … habe ich gelernt, …“</div>
-    <div class="tipp"><b>Schluss</b><br>„Über eine Einladung zu einem persönlichen Gespräch freue ich mich sehr.“</div>
-    <div class="tipp"><b>Grußformel</b><br>„Mit freundlichen Grüßen“<br>(danach Platz für die Unterschrift)</div>
-  </div>
+  <div class="hilfe">Schreib zuerst nur drei Sätze: einen für die Einleitung, einen für den Hauptteil, einen für den Schluss. Dann baust du jeden Satz aus.</div>
+  <div class="profi">Lass dir Feedback geben und entscheide selbst: Welche Vorschläge übernimmst du? Begründe zwei Entscheidungen.</div>
 
   <h3>Feedback-Prompt</h3>
-  <pre class="prompt gut" id="feedback-prompt">Hier ist der Entwurf meines Bewerbungsschreibens für ein Ferialpraktikum. Name und Adressen habe ich entfernt.
+  <pre class="prompt gut" id="feedback-prompt">Hier ist der Entwurf meines Bewerbungsschreibens für ein Ferialpraktikum. Namen und Adressen habe ich entfernt.
 Schreib den Text bitte NICHT neu. Gib mir stattdessen:
 1. drei konkrete Verbesserungsvorschläge,
 2. alle Sätze, die wie Floskeln klingen, mit einer Frage, wie ich sie mit einem Beispiel belegen kann,
 3. Rechtschreib- und Grammatikfehler als Liste.
 
 [Hier deinen Text einfügen]</pre>
-  <div class="knopfreihe"><button type="button" data-kopiere="feedback-prompt">Feedback-Prompt kopieren</button></div>
-  <div class="feedback" id="feedback-fb" aria-live="polite"></div>
+  <div class="knopfreihe"><button type="button" id="f-kopieren">Feedback-Prompt kopieren</button></div>
+  <div class="feedback" id="f-fb" aria-live="polite"></div>
 </section>
 
-<!-- 6 -->
+<!-- ============ 8 ============ -->
 <section id="tuev" class="tuev">
-  <span class="nr">Station 6</span>
+  <span class="nr">Station 8</span>
   <h2>Bewerbungs-TÜV <span class="zeit">· 10 Min.</span></h2>
-  <p>Prüf dein Schreiben, Punkt für Punkt. Hak nur ab, was wirklich stimmt.</p>
+  <p>Kontrolliere dein Schreiben Punkt für Punkt. Hak nur ab, was wirklich stimmt.</p>
   <div id="checkliste"></div>
   <div class="balken" aria-hidden="true"><div id="balken"></div></div>
   <div id="stand" aria-live="polite"></div>
@@ -301,18 +421,22 @@ Schreib den Text bitte NICHT neu. Gib mir stattdessen:
 <details>
   <summary>Für die Lehrkraft: Ablauf 2 × 50 Minuten</summary>
   <table>
-    <thead><tr><th>Phase</th><th>Zeit</th><th>Inhalt</th></tr></thead>
+    <thead><tr><th>Station</th><th>Zeit</th><th>Inhalt</th></tr></thead>
     <tbody>
-      <tr><td>1 Einstieg</td><td>10 Min.</td><td>Echtes Fensterkuvert und ausgedrucktes Schreiben zeigen. Schülerinnen falten und prüfen, ob die Adresse im Fenster erscheint. Absender/Empfänger, Anschriftenfeld, Ränder, Ort und Datum, Betreff, Erscheinungsbild. Word: Seitenlayout und Absatzabstände statt Leerzeichen.</td></tr>
-      <tr><td>2 Aufbau</td><td>15 Min.</td><td>Bestandteile anhand der Vorlage besprechen, Reihenfolge-Übung.</td></tr>
-      <tr><td>3 Perspektivenwechsel</td><td>10 Min.</td><td>Variante A vs. B, Floskel oder Beleg, eigene Stärke belegen.</td></tr>
-      <tr><td>4 KI als Coach</td><td>15 Min.</td><td>Prompt-Vergleich, Daten-Ampel, eigenen Coach-Prompt bauen.</td></tr>
-      <tr><td>5 Erstellung</td><td>40 Min.</td><td>Individuelles Bewerbungsschreiben für ein recherchiertes Unternehmen in der Word-Vorlage.</td></tr>
-      <tr><td>6 Abschluss</td><td>10 Min.</td><td>Bewerbungs-TÜV mit Checkliste, ggf. Partnerkontrolle.</td></tr>
+      <tr><td>1 Kuvert &amp; Brief</td><td>10 Min.</td><td>Echtes C4-Fensterkuvert zeigen, dann die Animation: Kuvert öffnen, Bestandteile anklicken, Positionen einblenden. Falzlinien für das DL-Kuvert besprechen.</td></tr>
+      <tr><td>2 Positionen üben</td><td>10 Min.</td><td>Verschiebe-Übung. Schwächere mit Hilfe 1/2, Stärkere ohne Namen.</td></tr>
+      <tr><td>3 Erscheinungsbild</td><td>10 Min.</td><td>Seitenränder, Schrift, Abstände, Tabstopp, ¶. Quiz „Profi oder Patzer?“</td></tr>
+      <tr><td>4 Inhalt</td><td>10 Min.</td><td>Empfänger recherchieren, Anrede mit Titel, Aufbau Einleitung/Hauptteil/Schluss.</td></tr>
+      <tr><td colspan="3"><i>Ende der ersten Einheit</i></td></tr>
+      <tr><td>5 Perspektivenwechsel</td><td>5 Min.</td><td>Variante A vs. B, Floskel oder Beleg, eigene Stärke belegen.</td></tr>
+      <tr><td>6 KI als Unterstützung</td><td>5 Min.</td><td>Prompt-Vergleich, Daten-Ampel, Coach-Prompt.</td></tr>
+      <tr><td>7 Schreiben</td><td>30–40 Min.</td><td>Individuelles Bewerbungsschreiben in Word (Rest ggf. als Hausübung).</td></tr>
+      <tr><td>8 Bewerbungs-TÜV</td><td>10 Min.</td><td>Checkliste, gern als Partnerkontrolle.</td></tr>
     </tbody>
   </table>
-  <p><b>Didaktischer Leitgedanke:</b> KI schreibt nicht meine Bewerbung. KI hilft mir, meine Bewerbung besser zu schreiben.</p>
-  <p>Die Seite speichert nichts und sendet nichts. Eingaben bleiben im Browser und sind beim Neuladen weg.</p>
+  <p><b>Differenzierung:</b> 💡 Hilfen (Namen der Teile, Lineal, Zielfelder, Satzanfänge, Satzmuster, Coach-Prompt) für Schüler*innen, die mehr Unterstützung brauchen. ⭐ Profi-Aufgaben für leistungsstarke Schüler*innen.</p>
+  <p><b>Positionen:</b> nach der Positionsgrafik für Geschäftsbriefe, angepasst an ein Bewerbungsschreiben. Die Zahlen stehen gesammelt am Anfang des Skripts (<code>POS</code> und <code>TEILE</code>) und lassen sich dort anpassen.</p>
+  <p>Die Seite speichert nichts und sendet nichts. Eingaben sind beim Neuladen weg.</p>
 </details>
 
 </main>
@@ -321,186 +445,456 @@ Schreib den Text bitte NICHT neu. Gib mir stattdessen:
 <script>
 (() => {
 const $ = s => document.querySelector(s);
-const el = (tag, attrs = {}, text) => { const e = document.createElement(tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
-const druecke = (gruppe, aktiv) => gruppe.forEach(b => b.setAttribute('aria-pressed', b === aktiv ? 'true' : 'false'));
-
-/* ---------- Station 1: Brief & Kuvert ---------- */
+const $$ = s => [...document.querySelectorAll(s)];
 const SVGNS = 'http://www.w3.org/2000/svg';
-const info = {
-  absender: 'Absender: Wer schreibt? Name, Adresse, Telefon, E-Mail. Steht oben, damit die Firma dich erreichen kann.',
-  empfaenger: 'Anschriftenfeld: Firma, Ansprechperson, Straße, PLZ und Ort. Die Vorlage legt die Position genau fest, damit die Adresse nach dem Falten im Sichtfenster des Kuverts landet.',
-  datum: 'Ort und Datum: z. B. „Linz, 15. Dezember 2026“, rechtsbündig. So weiß die Firma, wann du geschrieben hast.',
-  betreff: 'Betreff: Worum geht es? Kurz und fett, ohne das Wort „Betreff“, z. B. „Bewerbung um ein Ferialpraktikum im Juli 2027“.',
-  anrede: 'Anrede: Wenn möglich mit Namen („Sehr geehrte Frau Mag. Huber,“). Danach klein weiterschreiben.',
-  text: 'Brieftext: Einleitung (Warum dieses Unternehmen?), Hauptteil (Was bringe ich mit?), Schluss (Wunsch nach einem Gespräch).',
-  gruss: 'Grußformel und Unterschrift: „Mit freundlichen Grüßen“, darunter Platz für die händische Unterschrift und dein Name.',
-  beilagen: 'Beilagen: Was liegt bei? z. B. Lebenslauf, letztes Zeugnis.'
+const el = (tag, attrs = {}, text) => { const e = document.createElement(tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
+const sv = (tag, attrs = {}, text) => { const e = document.createElementNS(SVGNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
+const druecke = (gruppe, aktiv) => gruppe.forEach(b => b.setAttribute('aria-pressed', b === aktiv ? 'true' : 'false'));
+const toggle = b => { const an = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', an); return an; };
+
+/* =====================================================================
+   POSITIONEN (in mm vom linken bzw. oberen Blattrand, A4 = 210 × 297)
+   Nach der Positionsgrafik für Geschäftsbriefe, für Bewerbungen angepasst.
+   ===================================================================== */
+const POS = {
+  rand: { links: 25, rechts: 20 },
+  absender: { x: 25, y: 15 },     // Briefkopf oben, vor dem Anschriftenfeld
+  empfaenger: { x: 25, y: 55 },   // ab 5,5 cm
+  datum: { x: 125, y: 85 },       // 12,5 cm vom linken Rand
+  betreff: { x: 25, y: 110 },     // ca. 11 cm
+  leerzeile: 5,                   // eine Leerzeile ≈ 0,5 cm
+  fenster: { x: 20, y: 45, w: 90, h: 45 },
+  falz: [105, 210]                // Falzmarken für das Langkuvert (DL)
 };
-function zeile(g, x, y, t, opts = {}) {
-  const tx = document.createElementNS(SVGNS, 'text');
-  tx.setAttribute('x', x); tx.setAttribute('y', y); tx.textContent = t;
-  for (const k in opts) tx.setAttribute(k, opts[k]);
-  g.appendChild(tx);
+
+const TEILE = [
+  { id: 'absender', name: 'Absender', w: 70, kurz: 'oben, vor 4,5 cm',
+    pos: 'Oben links im Briefkopf, über dem Anschriftenfeld (endet vor ca. 4,5 cm).',
+    was: 'Wer schreibt? Vor- und Nachname, Straße und Hausnummer, PLZ und Ort, Telefonnummer, E-Mail-Adresse.',
+    wie: 'Jede Angabe in eine eigene Zeile. Eine seriöse E-Mail-Adresse verwenden (z. B. vorname.nachname@…).',
+    html: 'Lena Muster<br>Musterstraße 1<br>4020 Linz<br>Tel. 0664 1234567<br>lena.muster@example.com' },
+  { id: 'empfaenger', name: 'Empfänger', w: 85, kurz: 'ab 5,5 cm',
+    pos: 'Beginnt bei ca. 5,5 bis 6,5 cm vom oberen Blattrand, 2,5 cm vom linken Rand. Genau hier liegt das Sichtfenster des Kuverts.',
+    was: 'Firma, Ansprechperson mit Titel, Straße und Hausnummer, PLZ und Ort.',
+    wie: 'Keine Leerzeilen zwischen den Zeilen. Name und Titel genau so schreiben wie auf der Homepage.',
+    html: 'Grafikstudio Beispiel GmbH<br>Frau Mag. Sabine Huber<br>Beispielgasse 5<br>4040 Linz' },
+  { id: 'datum', name: 'Ort und Datum', w: 65, kurz: '12,5 cm von links',
+    pos: 'Rechts, ca. 12,5 cm vom linken Blattrand, auf Höhe von ca. 8,5 cm (rechts unter der Anschrift). Mit Tabstopp setzen, nicht mit Leerzeichen.',
+    was: 'Der Ort, an dem du schreibst, und das Datum.',
+    wie: 'Ort, Beistrich, Datum. Den Monat ausschreiben, z. B. „Linz, 15. Dezember 2026“.',
+    html: 'Linz, 15. Dezember 2026' },
+  { id: 'betreff', name: 'Betreff', w: 150, kurz: 'bei ca. 11 cm',
+    pos: 'Bei ca. 11 cm vom oberen Blattrand.',
+    was: 'Worum geht es? Wofür bewirbst du dich?',
+    wie: 'Fett, kurz, ohne das Wort „Betreff“ und ohne Punkt am Ende.',
+    html: '<b>Bewerbung um ein Ferialpraktikum im Juli 2027</b>' },
+  { id: 'anrede', name: 'Anrede', w: 90, kurz: '2 Leerzeilen nach Betreff',
+    pos: 'Zwei Leerzeilen nach dem Betreff.',
+    was: 'An wen richtet sich deine Bewerbung?',
+    wie: 'Wenn möglich mit Namen und Titel: „Sehr geehrte Frau Mag. Huber,“. Sonst: „Sehr geehrte Damen und Herren,“. Nach dem Beistrich klein weiterschreiben.',
+    html: 'Sehr geehrte Frau Mag. Huber,' },
+  { id: 'brief', name: 'Brieftext', w: 165, kurz: '1 Leerzeile nach Anrede',
+    pos: 'Eine Leerzeile nach der Anrede. Zwischen den Absätzen je eine Leerzeile. Rechter Rand 2 cm.',
+    was: 'Einleitung (Warum dieses Unternehmen?), Hauptteil (Was bringe ich mit?), Schluss (Wunsch nach einem Gespräch).',
+    wie: 'Drei kurze Absätze, insgesamt höchstens eine Seite. Konkrete Beispiele statt Floskeln.',
+    html: '<p>auf Ihrer Homepage habe ich gesehen, dass Sie Plakate und Websites für Vereine und Firmen in Linz gestalten. Weil ich mich sehr für Gestaltung interessiere, bewerbe ich mich um ein einmonatiges Ferialpraktikum im Juli 2027.</p><p>Zurzeit besuche ich die 5. Klasse eines Oberstufenrealgymnasiums. Im Informatikunterricht arbeite ich gerne mit Bildbearbeitung. Für unser Schulfest habe ich die Plakate gestaltet und darauf geachtet, dass sie rechtzeitig fertig waren.</p><p>Über eine Einladung zu einem persönlichen Gespräch freue ich mich sehr.</p>' },
+  { id: 'gruss', name: 'Grußformel', w: 60, kurz: '1 Leerzeile nach Text',
+    pos: 'Eine Leerzeile nach dem Brieftext.',
+    was: 'Die höfliche Verabschiedung.',
+    wie: '„Mit freundlichen Grüßen“, ohne Beistrich und ohne Punkt.',
+    html: 'Mit freundlichen Grüßen' },
+  { id: 'name', name: 'Unterschrift und Name', w: 60, kurz: '3 Leerzeilen für Unterschrift',
+    pos: 'Nach der Grußformel drei Leerzeilen Platz für die Unterschrift, darunter der getippte Name.',
+    was: 'Wer bewirbt sich?',
+    wie: 'Mit blauem oder schwarzem Kugelschreiber eigenhändig unterschreiben, darunter Vor- und Nachname tippen.',
+    html: '<div class="sig">Lena Muster</div>Lena Muster' },
+  { id: 'anlagen', name: 'Anlagen (Beilagen)', w: 70, kurz: '1–2 Leerzeilen nach Name',
+    pos: 'Ein bis zwei Leerzeilen nach dem Namen.',
+    was: 'Was liegt der Bewerbung bei?',
+    wie: 'Untereinander auflisten, z. B. Lebenslauf und letztes Zeugnis. Das Wort „Beilagen“ kann auch wegfallen.',
+    html: 'Beilagen<br>Lebenslauf<br>Zeugnis der 4. Klasse' }
+];
+const teil = id => TEILE.find(t => t.id === id);
+
+/* ---------- Blöcke auf ein Blatt setzen ---------- */
+function setze(blatt, mitTag) {
+  TEILE.forEach(t => {
+    const b = el('div', { class: 'block', 'data-id': t.id });
+    b.style.width = (t.w / 210 * 100) + '%';
+    b.innerHTML = t.html;
+    if (mitTag) b.prepend(el('span', { class: 'tag', 'aria-hidden': 'true' }, t.name));
+    blatt.appendChild(b);
+  });
 }
-function block(parent, id, x, y, w, h, zeilen, opts = {}) {
-  const g = document.createElementNS(SVGNS, 'g');
-  g.setAttribute('class', 'teil'); g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button');
-  g.setAttribute('aria-label', info[id].split(':')[0]); g.dataset.teil = id;
-  const r = document.createElementNS(SVGNS, 'rect');
-  r.setAttribute('class', 'markierung'); r.setAttribute('x', x - 2); r.setAttribute('y', y - 2); r.setAttribute('width', w + 4); r.setAttribute('height', h + 4); r.setAttribute('rx', 2);
-  g.appendChild(r);
-  zeilen.forEach((t, i) => zeile(g, opts.anker === 'end' ? x + w : x, y + 4 + i * 5.2, t, opts.anker === 'end' ? { 'text-anchor': 'end' } : (opts.fett && i === 0 ? { 'font-weight': '700' } : {})));
-  if (opts.balken) for (let i = 0; i < opts.balken; i++) {
-    const l = document.createElementNS(SVGNS, 'rect');
-    l.setAttribute('x', x); l.setAttribute('y', y + 1 + i * 5.2); l.setAttribute('height', 2); l.setAttribute('rx', 1); l.setAttribute('fill', '#c9d5db');
-    l.setAttribute('width', i % 4 === 3 ? w * .6 : w); g.appendChild(l);
+const mmProPx = blatt => 210 / blatt.clientWidth;
+const block = (blatt, id) => blatt.querySelector(`.block[data-id="${id}"]`);
+const hoehe = (blatt, id) => block(blatt, id).offsetHeight * mmProPx(blatt);
+function platziere(b, x, y) { b.style.left = (x / 210 * 100) + '%'; b.style.top = (y / 297 * 100) + '%'; b.dataset.x = x; b.dataset.y = y; }
+
+// Zielpositionen: feste Positionen oben, der Rest ergibt sich aus Leerzeilen
+function berechneZiele(blatt) {
+  const L = POS.leerzeile, h = id => hoehe(blatt, id), z = {};
+  z.absender = { ...POS.absender }; z.empfaenger = { ...POS.empfaenger };
+  z.datum = { ...POS.datum }; z.betreff = { ...POS.betreff };
+  z.anrede = { x: 25, y: z.betreff.y + h('betreff') + 2 * L };
+  z.brief = { x: 25, y: z.anrede.y + h('anrede') + L };
+  z.gruss = { x: 25, y: z.brief.y + h('brief') + L };
+  z.name = { x: 25, y: z.gruss.y + h('gruss') };          // Unterschriftsfeld (3 Leerzeilen) ist Teil des Blocks
+  z.anlagen = { x: 25, y: z.name.y + h('name') + L };
+  for (const id in z) { z[id].x = Math.round(z[id].x * 10) / 10; z[id].y = Math.round(z[id].y * 10) / 10; }
+  return z;
+}
+
+/* ---------- Lineal, Ränder, Fenster, Falz, Leerzeilen ---------- */
+function zeichneGuides(svg, z, opt = {}) {
+  svg.innerHTML = '';
+  const g = (tag, a, t) => svg.appendChild(sv(tag, a, t));
+  // Ränder
+  g('rect', { x: 0, y: 0, width: POS.rand.links, height: 297, fill: 'rgba(242,107,15,.07)' });
+  g('rect', { x: 210 - POS.rand.rechts, y: 0, width: POS.rand.rechts, height: 297, fill: 'rgba(242,107,15,.07)' });
+  g('text', { x: 12.5, y: 292, 'text-anchor': 'middle', 'font-size': 3, fill: '#b84d00' }, '2,5 cm');
+  g('text', { x: 200, y: 292, 'text-anchor': 'middle', 'font-size': 3, fill: '#b84d00' }, '2 cm');
+  // Lineal links
+  for (let cm = 1; cm < 30; cm++) {
+    g('line', { x1: 0, x2: cm % 5 ? 2.5 : 4.5, y1: cm * 10, y2: cm * 10, stroke: '#5d6b72', 'stroke-width': .3 });
+    if (cm % 5 === 0) g('text', { x: 5.5, y: cm * 10 + 1, 'font-size': 2.8, fill: '#5d6b72' }, cm + ' cm');
   }
-  parent.appendChild(g);
-}
-let version = 'A', imKuvert = false;
-function zeichneBrief() {
-  const g = $('#briefinhalt'); g.innerHTML = '';
-  const v = version === 'B' ? 52 : 0; // Version B: Adresse durch Leerzeilen nach unten geschoben
-  block(g, 'absender', 20, 12, 70, 20, ['Vorname Nachname', 'Musterstraße 1', '4020 Linz', 'name@example.at']);
-  block(g, 'empfaenger', 22, 48 + v, 80, 22, ['Firma Beispiel GmbH', 'z. H. Frau Mag. Huber', 'Hauptplatz 5', '4020 Linz']);
-  block(g, 'datum', 130, 76 + v, 60, 5, ['Linz, 15. Dezember 2026'], { anker: 'end' });
-  block(g, 'betreff', 20, 90 + v, 140, 5, ['Bewerbung um ein Ferialpraktikum im Juli 2027'], { fett: true });
-  block(g, 'anrede', 20, 102 + v, 80, 5, ['Sehr geehrte Frau Mag. Huber,']);
-  block(g, 'text', 20, 112 + v, 170, version === 'B' ? 40 : 85, [], { balken: version === 'B' ? 8 : 16 });
-  const gy = version === 'B' ? 160 + v : 205;
-  block(g, 'gruss', 20, gy, 80, 16, ['Mit freundlichen Grüßen', '', 'Vorname Nachname']);
-  block(g, 'beilagen', 20, gy + 24, 80, 10, ['Beilagen:', 'Lebenslauf, Zeugnis']);
-  g.querySelectorAll('.teil').forEach(t => {
-    const zeige = () => { g.querySelectorAll('.teil').forEach(x => x.classList.remove('aktiv')); t.classList.add('aktiv'); $('#teil-info').textContent = info[t.dataset.teil]; };
-    t.addEventListener('click', zeige);
-    t.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); zeige(); } });
+  // Sichtfenster
+  const f = POS.fenster;
+  g('rect', { x: f.x, y: f.y, width: f.w, height: f.h, fill: 'rgba(43,95,179,.06)', stroke: '#2b5fb3', 'stroke-width': .45, 'stroke-dasharray': '2 1.2', rx: 1 });
+  g('text', { x: f.x + 1.5, y: f.y + 4, 'font-size': 2.8, fill: '#2b5fb3', 'font-weight': 700 }, 'Sichtfenster des Kuverts');
+  // Falzlinien
+  POS.falz.forEach((y, i) => {
+    g('line', { x1: 0, x2: 210, y1: y, y2: y, stroke: '#8a979b', 'stroke-width': .35, 'stroke-dasharray': '3 2' });
+    g('text', { x: 189, y: y - 1.2, 'text-anchor': 'end', 'font-size': 2.6, fill: '#5d6b72' }, `${i + 1}. Falz bei ${String(y / 10).replace('.', ',')} cm (Langkuvert)`);
   });
-  zeichneKuvert();
+  // Feste Positionen
+  const marke = (y, text) => {
+    g('line', { x1: 0, x2: 25, y1: y, y2: y, stroke: '#2b5fb3', 'stroke-width': .4, 'stroke-dasharray': '1 1' });
+    g('rect', { x: 191, y: y - 2.3, width: 18, height: 4.4, rx: 1, fill: '#2b5fb3' });
+    g('text', { x: 200, y: y + .9, 'text-anchor': 'middle', 'font-size': 2.7, fill: '#fff', 'font-weight': 700 }, text);
+    g('line', { x1: 160, x2: 191, y1: y, y2: y, stroke: '#2b5fb3', 'stroke-width': .3, 'stroke-dasharray': '1 1' });
+  };
+  marke(z.empfaenger.y, '5,5 cm');
+  marke(z.betreff.y, '11 cm');
+  g('line', { x1: z.datum.x, x2: z.datum.x, y1: 6, y2: z.datum.y + 6, stroke: '#2b5fb3', 'stroke-width': .35, 'stroke-dasharray': '1 1' });
+  g('rect', { x: z.datum.x - 9, y: 1.5, width: 18, height: 4.4, rx: 1, fill: '#2b5fb3' });
+  g('text', { x: z.datum.x, y: 4.7, 'text-anchor': 'middle', 'font-size': 2.7, fill: '#fff', 'font-weight': 700 }, '12,5 cm');
+  if (!opt.leerzeilen) return;
+  // Leerzeilen wie in der Positionsgrafik
+  const tag = (y, text) => {
+    const w = text.length * 1.45 + 4;
+    g('line', { x1: 102, x2: 118, y1: y, y2: y, stroke: '#a86a6a', 'stroke-width': .5 });
+    g('rect', { x: 118, y: y - 2.3, width: w, height: 4.4, rx: 1, fill: '#a86a6a' });
+    g('text', { x: 120, y: y + .9, 'font-size': 2.7, fill: '#fff', 'font-weight': 700 }, text);
+  };
+  const L = POS.leerzeile;
+  tag(z.anrede.y - L, '¶¶ zwei Leerzeilen');
+  tag(z.brief.y - L / 2, '¶ eine Leerzeile');
+  tag(z.gruss.y - L / 2, '¶ eine Leerzeile');
+  tag(z.name.y + 1.5 * L, '¶¶¶ drei Leerzeilen (Unterschrift)');
+  tag(z.anlagen.y - L / 2, '¶ ein bis zwei Leerzeilen');
 }
-function zeichneKuvert() {
-  const k = $('#kuvertschicht');
-  k.style.display = imKuvert ? '' : 'none';
-  // Kuvert deckt alles ab, außer das Sichtfenster; unterhalb des obersten Drittels (99 mm) ist der Brief gefaltet und unsichtbar
-  $('#kuvertform').setAttribute('d', 'M0 0H210V297H0Z M20 45H110V90H20Z');
-  $('#kuverttext').textContent = 'gefaltet: Rest des Briefs liegt im Kuvert';
-  $('#kuverttext').setAttribute('y', 140);
-  const fb = $('#kuvert-info');
-  if (!imKuvert) { fb.textContent = ''; fb.className = 'feedback'; return; }
-  if (version === 'A') { fb.textContent = '✅ Die Adresse steht komplett im Sichtfenster. Die Post kann den Brief zustellen.'; fb.className = 'feedback ok'; }
-  else { fb.textContent = '❌ Im Fenster ist nichts zu sehen. Die Adresse wurde mit Leerzeilen nach unten geschoben und verschwindet im Kuvert.'; fb.className = 'feedback falsch'; }
-}
-const ansicht = [$('#btn-offen'), $('#btn-kuvert')], versionen = [$('#btn-richtig'), $('#btn-leer')];
-ansicht.forEach(b => b.addEventListener('click', () => { druecke(ansicht, b); imKuvert = b.id === 'btn-kuvert'; zeichneKuvert(); }));
-versionen.forEach(b => b.addEventListener('click', () => { druecke(versionen, b); version = b.id === 'btn-leer' ? 'B' : 'A'; zeichneBrief(); }));
-zeichneBrief();
 
-/* ---------- Station 2: Reihenfolge ---------- */
-const RICHTIG = ['Absender', 'Empfängeradresse', 'Ort und Datum', 'Betreff', 'Anrede', 'Einleitung', 'Hauptteil', 'Schluss', 'Grußformel', 'Unterschrift', 'Beilagen'];
-let reihe = [];
-const mischen = () => { do { reihe = [...RICHTIG].sort(() => Math.random() - .5); } while (reihe.join() === RICHTIG.join()); zeigeReihe(); $('#reihenfolge-fb').textContent = ''; };
-function zeigeReihe(pruefen = false) {
-  const ol = $('#reihenfolge'); ol.innerHTML = '';
-  reihe.forEach((t, i) => {
-    const li = el('li'); li.appendChild(el('span', {}, t));
-    if (pruefen) li.className = t === RICHTIG[i] ? 'richtig' : 'daneben';
-    const hoch = el('button', { type: 'button', 'aria-label': t + ' nach oben' }, '▲');
-    const runter = el('button', { type: 'button', 'aria-label': t + ' nach unten' }, '▼');
-    hoch.disabled = i === 0; runter.disabled = i === reihe.length - 1;
-    hoch.onclick = () => { [reihe[i - 1], reihe[i]] = [reihe[i], reihe[i - 1]]; zeigeReihe(); ol.children[i - 1].querySelector('button').focus(); };
-    runter.onclick = () => { [reihe[i + 1], reihe[i]] = [reihe[i], reihe[i + 1]]; zeigeReihe(); ol.children[i + 1].querySelectorAll('button')[1].focus(); };
-    li.append(hoch, runter); ol.appendChild(li);
+/* =====================================================================
+   STATION 1: Kuvert öffnen, Beschriftungen, Infobox, Positionen
+   ===================================================================== */
+const buehne = $('#buehne'), erkl = $('#erkl'), etiketten = $('#etiketten'), linien = $('#erkl-linien');
+setze(erkl, false);
+let zieleErkl;
+
+function baueStation1() {
+  zieleErkl = berechneZiele(erkl);
+  TEILE.forEach(t => platziere(block(erkl, t.id), zieleErkl[t.id].x, zieleErkl[t.id].y));
+  etiketten.innerHTML = ''; linien.innerHTML = '';
+  // Abstand zwischen Beschriftungsspalte und Blatt, in mm des Blatts
+  const luecke = (erkl.getBoundingClientRect().left - etiketten.getBoundingClientRect().right) * mmProPx(erkl);
+  const mitte = id => {
+    const z = zieleErkl[id], h = hoehe(erkl, id);
+    if (id === 'name') return z.y + h - 2.5;      // getippter Name
+    if (id === 'brief') return z.y + h / 2;
+    return z.y + Math.min(h, 10) / 2;
+  };
+  TEILE.forEach(t => {
+    const y = mitte(t.id);
+    const e = el('button', { type: 'button', class: 'etikett brief-e', 'aria-expanded': 'false', 'data-id': t.id, tabindex: '-1' });
+    e.innerHTML = `<span class="e-name">${t.name}</span><span class="e-pos">${t.kurz}</span>`;
+    e.style.top = (y / 297 * 100) + '%';
+    e.addEventListener('click', () => zeigeInfo(t.id));
+    etiketten.appendChild(e);
+    linien.appendChild(sv('line', { class: 'brief-l', 'data-id': t.id, x1: -luecke, x2: zieleErkl[t.id].x - 1.5, y1: y, y2: y }));
   });
+  // Beschriftung für das Sichtfenster (nur im Kuvert)
+  const fy = POS.fenster.y + POS.fenster.h / 2;
+  const fe = el('div', { class: 'etikett fenster-e' }, 'Empfänger im Sichtfenster');
+  fe.style.top = (fy / 297 * 100) + '%';
+  etiketten.appendChild(fe);
+  linien.appendChild(sv('line', { class: 'fenster-l', x1: -luecke, x2: POS.fenster.x - 1, y1: fy, y2: fy }));
+  zeichneGuides($('#erkl-guides'), zieleErkl, { leerzeilen: true });
 }
-$('#btn-pruefen').onclick = () => {
-  zeigeReihe(true);
-  const n = reihe.filter((t, i) => t === RICHTIG[i]).length, fb = $('#reihenfolge-fb');
-  fb.textContent = n === RICHTIG.length ? '✅ Perfekt! Alle Teile stehen an der richtigen Stelle.' : `${n} von ${RICHTIG.length} stehen richtig. Rote Zeilen noch verschieben.`;
-  fb.className = 'feedback ' + (n === RICHTIG.length ? 'ok' : 'falsch');
+
+let infobox = null;
+function schliesseInfo() {
+  if (infobox) infobox.remove(); infobox = null;
+  $$('#etiketten .etikett').forEach(e => e.setAttribute('aria-expanded', 'false'));
+  $$('#erkl .block').forEach(b => b.classList.remove('hervor'));
+  $$('#erkl-linien line').forEach(l => l.classList.remove('aktiv'));
+}
+function zeigeInfo(id) {
+  const knopf = etiketten.querySelector(`[data-id="${id}"]`);
+  const offen = knopf.getAttribute('aria-expanded') === 'true';
+  schliesseInfo();
+  if (offen) return;
+  const t = teil(id), z = zieleErkl[id], h = hoehe(erkl, id);
+  knopf.setAttribute('aria-expanded', 'true');
+  block(erkl, id).classList.add('hervor');
+  linien.querySelector(`line[data-id="${id}"]`).classList.add('aktiv');
+  infobox = el('div', { class: 'infobox', role: 'dialog', 'aria-label': t.name });
+  infobox.innerHTML = `<h4>${t.name}</h4><p><b>Was?</b> ${t.was}</p><p><b>Wie?</b> ${t.wie}</p><p class="pos">📏 ${t.pos}</p>`;
+  const zu = el('button', { type: 'button', class: 'zu', 'aria-label': 'Schließen' }, '×');
+  zu.onclick = () => { schliesseInfo(); knopf.focus(); };
+  infobox.appendChild(zu);
+  erkl.appendChild(infobox);
+  const unten = z.y + h + 3;
+  if (unten < 200) infobox.style.top = (unten / 297 * 100) + '%';
+  else infobox.style.bottom = ((297 - z.y + 3) / 297 * 100) + '%';
+  zu.focus({ preventScroll: true });
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && infobox) schliesseInfo(); });
+
+const kOeffnen = $('#k-oeffnen'), kZurueck = $('#k-zurueck'), kPos = $('#k-positionen');
+let timer = [];
+kOeffnen.onclick = () => {
+  kOeffnen.disabled = true;
+  const schnell = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $('#klappe').classList.add('offen');
+  timer.push(setTimeout(() => $('#kuvert-svg').classList.add('weg'), schnell ? 0 : 750));
+  timer.push(setTimeout(() => {
+    buehne.classList.add('zeigt-brief');
+    $('#kuvert-svg').style.visibility = 'hidden';
+    $$('#etiketten .brief-e').forEach(e => e.tabIndex = 0);
+    kZurueck.disabled = false; kPos.disabled = false;
+    etiketten.querySelector('.brief-e').focus({ preventScroll: true });
+  }, schnell ? 0 : 2100));
 };
-$('#btn-mischen').onclick = mischen;
-mischen();
+kZurueck.onclick = () => {
+  timer.forEach(clearTimeout); timer = [];
+  schliesseInfo();
+  buehne.classList.remove('zeigt-brief', 'positionen');
+  kPos.setAttribute('aria-pressed', 'false'); $('#falz-tipp').hidden = true;
+  $$('#etiketten .brief-e').forEach(e => e.tabIndex = -1);
+  const k = $('#kuvert-svg'); k.style.visibility = '';
+  k.classList.remove('weg'); $('#klappe').classList.remove('offen');
+  kZurueck.disabled = true; kPos.disabled = true; kOeffnen.disabled = false;
+};
+kPos.onclick = () => { const an = toggle(kPos); buehne.classList.toggle('positionen', an); $('#falz-tipp').hidden = !an; };
 
-/* ---------- Station 3: A/B und Floskeln ---------- */
-document.querySelectorAll('[data-ab]').forEach(b => b.addEventListener('click', () => {
-  druecke([...document.querySelectorAll('[data-ab]')], b);
+/* =====================================================================
+   STATION 2: Verschiebe-Übung
+   ===================================================================== */
+const ueb = $('#ueb');
+setze(ueb, true);
+let zieleUeb;
+const START = { datum: [25, 12], absender: [135, 14], anrede: [25, 42], gruss: [120, 52], empfaenger: [25, 72],
+  anlagen: [125, 80], betreff: [50, 112], name: [130, 128], brief: [38, 168] };
+const TOL_X = 7, TOL_Y = { standard: [-6, 6], absender: [-8, 12], anlagen: [-4, 9] };
+
+function neuStart() {
+  ueb.classList.remove('animiert');
+  TEILE.forEach(t => { const b = block(ueb, t.id); b.classList.remove('richtig', 'daneben'); platziere(b, ...START[t.id]); });
+  $('#u-fb').textContent = ''; $('#ueb-liste').innerHTML = '';
+}
+function baueStation2() {
+  TEILE.forEach(t => platziere(block(ueb, t.id), 0, 0));
+  zieleUeb = berechneZiele(ueb);
+  zeichneGuides($('#ueb-guides'), zieleUeb, { leerzeilen: true });
+  const zs = $('#ueb-ziele'); zs.innerHTML = '';
+  TEILE.forEach(t => {
+    const z = zieleUeb[t.id];
+    zs.appendChild(sv('rect', { x: z.x, y: z.y, width: t.w, height: hoehe(ueb, t.id), rx: 1 }));
+    zs.appendChild(sv('text', { x: z.x + t.w - 1, y: z.y + 3, 'text-anchor': 'end' }, t.name));
+  });
+  neuStart();
+}
+
+// Ziehen mit Maus, Finger oder Stift
+let zug = null;
+ueb.addEventListener('pointerdown', e => {
+  const b = e.target.closest('.block'); if (!b) return;
+  e.preventDefault(); b.focus({ preventScroll: true });
+  const r = ueb.getBoundingClientRect(), s = 210 / r.width;
+  zug = { b, r, s, dx: (e.clientX - r.left) * s - +b.dataset.x, dy: (e.clientY - r.top) * s - +b.dataset.y };
+  ueb.classList.remove('animiert');
+  b.classList.add('zieht'); b.classList.remove('richtig', 'daneben');
+  b.setPointerCapture(e.pointerId);
+});
+ueb.addEventListener('pointermove', e => {
+  if (!zug) return;
+  const { b, r, s } = zug, t = teil(b.dataset.id);
+  let x = (e.clientX - r.left) * s - zug.dx, y = (e.clientY - r.top) * s - zug.dy;
+  x = Math.max(0, Math.min(210 - t.w, x)); y = Math.max(0, Math.min(297 - b.offsetHeight * s, y));
+  platziere(b, Math.round(x * 2) / 2, Math.round(y * 2) / 2);
+});
+const loslassen = () => { if (zug) { zug.b.classList.remove('zieht'); zug = null; } };
+ueb.addEventListener('pointerup', loslassen); ueb.addEventListener('pointercancel', loslassen);
+// Tastatur
+TEILE.forEach(t => {
+  const b = block(ueb, t.id);
+  b.tabIndex = 0; b.setAttribute('role', 'button');
+  b.setAttribute('aria-label', t.name + ' verschieben, Pfeiltasten benutzen');
+  b.addEventListener('keydown', e => {
+    const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (!d) return;
+    e.preventDefault();
+    const st = e.shiftKey ? 5 : 1, s = mmProPx(ueb);
+    const x = Math.max(0, Math.min(210 - t.w, +b.dataset.x + d[0] * st));
+    const y = Math.max(0, Math.min(297 - b.offsetHeight * s, +b.dataset.y + d[1] * st));
+    ueb.classList.remove('animiert');
+    b.classList.remove('richtig', 'daneben'); platziere(b, x, y);
+  });
+});
+
+$('#u-pruefen').onclick = () => {
+  let n = 0; const liste = $('#ueb-liste'); liste.innerHTML = '';
+  TEILE.forEach(t => {
+    const b = block(ueb, t.id), z = zieleUeb[t.id];
+    const dx = +b.dataset.x - z.x, dy = +b.dataset.y - z.y;
+    const ty = TOL_Y[t.id] || TOL_Y.standard;
+    const ok = Math.abs(dx) <= TOL_X && dy >= ty[0] && dy <= ty[1];
+    b.classList.toggle('richtig', ok); b.classList.toggle('daneben', !ok);
+    if (ok) { n++; return; }
+    const yFalsch = dy < ty[0] || dy > ty[1];
+    const richtung = yFalsch ? (dy > 0 ? 'zu weit unten' : 'zu weit oben') : (dx > 0 ? 'zu weit rechts' : 'zu weit links');
+    const li = el('li'); li.innerHTML = `<b>${t.name}</b> ist ${richtung}. <span style="color:var(--blau)">📏 ${t.pos}</span>`;
+    liste.appendChild(li);
+  });
+  const fb = $('#u-fb');
+  fb.textContent = n === TEILE.length ? '🎉 Perfekt! Alle Teile sitzen an der richtigen Stelle.' : `${n} von ${TEILE.length} Teilen sitzen richtig. Schau dir die roten Teile an:`;
+  fb.className = 'feedback ' + (n === TEILE.length ? 'ok' : 'falsch');
+};
+$('#u-loesung').onclick = () => {
+  ueb.classList.add('animiert');
+  TEILE.forEach(t => { const b = block(ueb, t.id); b.classList.remove('daneben'); b.classList.add('richtig'); platziere(b, zieleUeb[t.id].x, zieleUeb[t.id].y); });
+  $('#u-fb').textContent = 'So sieht der fertige Brief aus. Klick auf „Neu starten“ und probier es selbst.'; $('#u-fb').className = 'feedback';
+  $('#ueb-liste').innerHTML = '';
+};
+$('#u-neu').onclick = neuStart;
+$('#u-hilfe1').onclick = e => ueb.classList.toggle('zeige-guides', toggle(e.currentTarget));
+$('#u-hilfe2').onclick = e => ueb.classList.toggle('zeige-ziele', toggle(e.currentTarget));
+$('#u-namen').onclick = e => ueb.classList.toggle('ohne-namen', !toggle(e.currentTarget));
+
+/* =====================================================================
+   Allgemeines Quiz: jede Karte hat eine Aussage und Antwortknöpfe
+   ===================================================================== */
+function quiz(ziel, fragen, optionen, klassen = []) {
+  fragen.forEach(f => {
+    const k = el('div', { class: 'karte' }); k.appendChild(el('p', {}, f.text));
+    const reihe = el('div', { class: 'knopfreihe' }), fb = el('div', { class: 'feedback', 'aria-live': 'polite' });
+    const opts = f.optionen || optionen;
+    const knoepfe = opts.map((o, i) => {
+      const b = el('button', { type: 'button', class: 'hell ' + (klassen[i] || ''), 'aria-pressed': 'false' }, o);
+      b.onclick = () => {
+        druecke(knoepfe, b);
+        const ok = i === f.richtig;
+        fb.textContent = (ok ? '✅ ' : '❌ ' + (f.nichtRichtig ? f.nichtRichtig + ' ' : '')) + f.erkl;
+        fb.className = 'feedback ' + (ok ? 'ok' : 'falsch');
+      };
+      return b;
+    });
+    reihe.append(...knoepfe); k.append(reihe, fb); $(ziel).appendChild(k);
+  });
+}
+
+/* ---------- Station 3: Profi oder Patzer ---------- */
+quiz('#patzer', [
+  { text: 'Ich rücke das Datum mit vielen Leerzeichen nach rechts.', richtig: 1, erkl: 'Mit Leerzeichen verrutscht alles, sobald sich etwas ändert. Besser: Tabstopp bei 12,5 cm.' },
+  { text: 'Ich verwende im ganzen Brief nur eine Schriftart.', richtig: 0, erkl: 'Einheitlich wirkt ruhig und professionell.' },
+  { text: 'Mein Betreff lautet: „Betreff: Bewerbung“.', richtig: 1, erkl: 'Das Wort „Betreff“ lässt man weg. Besser: „Bewerbung um ein Ferialpraktikum im Juli 2027“.' },
+  { text: 'Ich blende ¶ ein und zähle die Leerzeilen nach.', richtig: 0, erkl: 'So siehst du genau, ob die Abstände stimmen.' },
+  { text: 'Als Kontakt gebe ich meine E-Mail-Adresse partyqueen2011@… an.', richtig: 1, erkl: 'Für Bewerbungen eine seriöse Adresse verwenden, z. B. vorname.nachname@…' },
+  { text: 'Damit alles auf eine Seite passt, nehme ich Schriftgröße 8.', richtig: 1, erkl: '11 oder 12 pt. Wenn es zu lang ist: kürzen, nicht verkleinern.' },
+  { text: 'Ich stelle in Word den Absatzabstand auf 0 pt und setze Leerzeilen.', richtig: 0, erkl: 'Dann stimmen die Abstände genau mit den Positionen aus Station 1 überein.' }
+], ['👍 Profi', '👎 Patzer']);
+
+/* ---------- Station 4: Anrede-Helfer & Quiz ---------- */
+function anrede() {
+  const p = $('#a-person').value, titel = $('#a-titel').value, name = $('#a-name').value.trim();
+  const hinweis = $('#a-hinweis'); hinweis.textContent = ''; hinweis.className = 'feedback';
+  const t = titel && titel !== 'nach' ? titel + ' ' : '';
+  const text = p === 'u' ? 'Sehr geehrte Damen und Herren,'
+    : (p === 'f' ? 'Sehr geehrte Frau ' : 'Sehr geehrter Herr ') + t + (name || '…') + ',';
+  if (titel === 'nach' && p !== 'u') { hinweis.textContent = 'Bachelor- und Mastergrade (BSc, BA, MSc, MA …) stehen hinter dem Namen und kommen in der Anrede nicht vor.'; hinweis.className = 'feedback ok'; }
+  if (p !== 'u' && name.includes(' ')) { hinweis.textContent = 'Nur den Nachnamen eintragen, der Vorname gehört nicht in die Anrede.'; hinweis.className = 'feedback falsch'; }
+  $('#a-ausgabe').textContent = text;
+  $('#a-titel').disabled = $('#a-name').disabled = p === 'u';
+}
+['#a-person', '#a-titel', '#a-name'].forEach(s => $(s).addEventListener('input', anrede));
+anrede();
+quiz('#anrede-quiz', [
+  { text: 'Auf der Homepage steht: „Mag. Sabine Huber, Leitung Personal“', optionen: ['Liebe Sabine,', 'Sehr geehrte Frau Mag. Huber,', 'Sehr geehrte Frau Sabine Huber,'], richtig: 1, erkl: 'Titel und Nachname, kein Vorname. „Liebe …“ ist für Freund*innen.' },
+  { text: 'Du hast keine Ansprechperson gefunden.', optionen: ['Hallo,', 'Sehr geehrte Damen und Herren,', 'Hallo liebes Team,'], richtig: 1, erkl: '„Sehr geehrte Damen und Herren,“ ist die neutrale, höfliche Anrede.' },
+  { text: 'Auf der Homepage steht: „Ing. Thomas Berger, Werkstattleitung“', optionen: ['Sehr geehrter Herr Ing. Berger,', 'Sehr geehrter Herr Berger Ing.,', 'Sehr geehrter Thomas Berger,'], richtig: 0, erkl: 'Der Titel steht vor dem Nachnamen, „Herr“ gehört dazu.' },
+  { text: 'Auf der Homepage steht: „Dr. Elif Yılmaz, Geschäftsführerin“', optionen: ['Sehr geehrte Frau Elif,', 'Sehr geehrte Frau Dr. Yılmaz,', 'Sehr geehrte Damen und Herren,'], richtig: 1, erkl: 'Wenn du die Person kennst, sprich sie mit Titel und Nachnamen direkt an. Das zeigt, dass du recherchiert hast.' }
+]);
+
+/* ---------- Station 5: A/B und Floskeln ---------- */
+$$('[data-ab]').forEach(b => b.addEventListener('click', () => {
+  druecke($$('[data-ab]'), b);
   $('#ab-fb').textContent = b.dataset.ab === 'B'
     ? '👍 Genau. B zeigt eine Situation, in der man die Stärke sehen kann. Das ist glaubwürdig und bleibt hängen.'
-    : '🤔 A klingt gut, aber das schreiben fast alle. Woran erkennt die Personalchefin, dass es stimmt? B liefert einen Beleg.';
+    : '🤔 A klingt gut, aber das schreiben fast alle. Woran erkennt man, dass es stimmt? B liefert einen Beleg.';
 }));
-const FLOSKELN = [
-  ['Ich bin sehr kreativ.', 'F', 'Behauptung ohne Beispiel. Kreativ wobei?'],
-  ['Für unser Schulfest habe ich die Plakate und Flyer gestaltet.', 'B', 'Konkret: Man sieht, was du gemacht hast.'],
-  ['Ich bin ein echter Teamplayer.', 'F', 'Schreibt fast jede Bewerbung. In welchem Team?'],
-  ['Seit drei Jahren helfe ich beim Training der U10-Mannschaft in meinem Volleyballverein.', 'B', 'Zeigt Verantwortung, Ausdauer und Teamarbeit, ohne diese Wörter zu verwenden.'],
-  ['Ich arbeite gerne mit Menschen.', 'F', 'Wo hast du das schon getan?'],
-  ['Im Informatikunterricht habe ich eine eigene kleine Website mit HTML gebaut.', 'B', 'Belegt Interesse und Können mit einem Ergebnis.']
-];
-FLOSKELN.forEach(([satz, typ, erkl]) => {
-  const k = el('div', { class: 'karte' }); k.appendChild(el('p', {}, '„' + satz + '“'));
-  const reihe = el('div', { class: 'knopfreihe' }), fb = el('div', { class: 'feedback', 'aria-live': 'polite' });
-  const knoepfe = [['F', 'Floskel'], ['B', 'Beleg']].map(([w, t]) => {
-    const b = el('button', { type: 'button', class: 'hell', 'aria-pressed': 'false' }, t);
-    b.onclick = () => { druecke(knoepfe, b); const ok = w === typ; fb.textContent = (ok ? '✅ ' : '❌ ') + erkl; fb.className = 'feedback ' + (ok ? 'ok' : 'falsch'); };
-    return b;
-  });
-  reihe.append(...knoepfe); k.append(reihe, fb); $('#floskeln').appendChild(k);
-});
+quiz('#floskeln', [
+  { text: '„Ich bin sehr kreativ.“', richtig: 0, erkl: 'Behauptung ohne Beispiel. Kreativ wobei?' },
+  { text: '„Für unser Schulfest habe ich die Plakate und Flyer gestaltet.“', richtig: 1, erkl: 'Konkret: Man sieht, was du gemacht hast.' },
+  { text: '„Ich bin ein echter Teamplayer.“', richtig: 0, erkl: 'Schreibt fast jede Bewerbung. In welchem Team?' },
+  { text: '„Seit drei Jahren helfe ich beim Training der U10-Mannschaft in meinem Volleyballverein.“', richtig: 1, erkl: 'Zeigt Verantwortung, Ausdauer und Teamarbeit, ohne diese Wörter zu verwenden.' },
+  { text: '„Ich arbeite gerne mit Menschen.“', richtig: 0, erkl: 'Wo hast du das schon getan?' },
+  { text: '„Nachmittags passe ich regelmäßig auf meine zwei jüngeren Geschwister auf und helfe ihnen bei der Hausübung.“', richtig: 1, erkl: 'Ein Beispiel aus der Familie zählt auch: Es zeigt Verantwortung und Geduld.' }
+], ['Floskel', 'Beleg']);
 
-/* ---------- Station 4: Daten-Ampel ---------- */
-const AMPEL = [
-  ['Mein Vor- und Nachname', 'rot', 'Nicht nötig, damit die KI dir hilft. Den Namen fügst du am Ende selbst in Word ein.'],
-  ['Meine Wohnadresse', 'rot', 'Kontaktdaten gehören nicht in öffentliche KI-Tools.'],
-  ['Meine Handynummer und E-Mail-Adresse', 'rot', 'Kontaktdaten bleiben draußen. Platzhalter wie [Telefon] reichen.'],
-  ['Meine Hobbys und Interessen', 'gruen', 'Genau das braucht der Coach, um dir gute Fragen zu stellen.'],
-  ['Die Art des Praktikums (z. B. Apotheke)', 'gruen', 'Unbedenklich und wichtig für passende Vorschläge.'],
-  ['Name und Website des Unternehmens', 'gruen', 'Öffentliche Information, die hilft, die Einleitung passend zu machen.'],
-  ['Meine Zeugnisnoten', 'gelb', 'Lieber allgemein: „In Biologie bin ich gut“ statt einer Liste aller Noten.'],
-  ['Name meiner Schule und Klasse', 'gelb', 'Verallgemeinern reicht: „5. Klasse eines Oberstufenrealgymnasiums“.'],
-  ['Eine Krankheit oder Allergie', 'rot', 'Gesundheitsdaten sind besonders schützenswert. Sie gehören weder in die KI noch in die Bewerbung.']
-];
-const AMPEL_NAMEN = { gruen: '🟢 eingeben', gelb: '🟡 verallgemeinern', rot: '🔴 nicht eingeben' };
-AMPEL.forEach(([was, farbe, erkl]) => {
-  const k = el('div', { class: 'karte' }); k.appendChild(el('p', {}, was));
-  const reihe = el('div', { class: 'knopfreihe' }), fb = el('div', { class: 'feedback', 'aria-live': 'polite' });
-  const knoepfe = ['gruen', 'gelb', 'rot'].map(f => {
-    const b = el('button', { type: 'button', class: 'hell ' + f, 'aria-pressed': 'false' }, AMPEL_NAMEN[f]);
-    b.onclick = () => { druecke(knoepfe, b); const ok = f === farbe; fb.textContent = (ok ? '✅ ' : '❌ Eher ' + AMPEL_NAMEN[farbe] + '. ') + erkl; fb.className = 'feedback ' + (ok ? 'ok' : 'falsch'); };
-    return b;
-  });
-  reihe.append(...knoepfe); k.append(reihe, fb); $('#ampel').appendChild(k);
-});
+/* ---------- Station 6: Daten-Ampel ---------- */
+quiz('#ampel', [
+  { text: 'Mein Vor- und Nachname', richtig: 2, nichtRichtig: 'Eher 🔴.', erkl: 'Nicht nötig, damit die KI dir hilft. Den Namen fügst du am Ende selbst in Word ein.' },
+  { text: 'Meine Wohnadresse', richtig: 2, nichtRichtig: 'Eher 🔴.', erkl: 'Kontaktdaten gehören nicht in öffentliche KI-Tools.' },
+  { text: 'Meine Handynummer und E-Mail-Adresse', richtig: 2, nichtRichtig: 'Eher 🔴.', erkl: 'Kontaktdaten bleiben draußen. Platzhalter wie [Telefon] reichen.' },
+  { text: 'Meine Hobbys und Interessen', richtig: 0, nichtRichtig: 'Eher 🟢.', erkl: 'Genau das braucht der Coach, um dir gute Fragen zu stellen.' },
+  { text: 'Die Art des Praktikums (z. B. Apotheke)', richtig: 0, nichtRichtig: 'Eher 🟢.', erkl: 'Unbedenklich und wichtig für passende Vorschläge.' },
+  { text: 'Meine Zeugnisnoten', richtig: 1, nichtRichtig: 'Eher 🟡.', erkl: 'Lieber allgemein: „In Biologie bin ich gut“ statt einer Liste aller Noten.' },
+  { text: 'Name meiner Schule und Klasse', richtig: 1, nichtRichtig: 'Eher 🟡.', erkl: 'Verallgemeinern reicht: „5. Klasse eines Oberstufenrealgymnasiums“.' },
+  { text: 'Eine Krankheit oder Allergie', richtig: 2, nichtRichtig: 'Eher 🔴.', erkl: 'Gesundheitsdaten sind besonders schützenswert. Sie gehören weder in die KI noch in die Bewerbung.' }
+], ['🟢 eingeben', '🟡 verallgemeinern', '🔴 nicht eingeben'], ['gruen', 'gelb', 'rot']);
 
-/* ---------- Station 4: Prompt-Baukasten ---------- */
-const felder = ['#p-bereich', '#p-dauer', '#p-interessen', '#r-fragen', '#r-nichtsErfinden', '#r-vorschlaege', '#r-ton', '#r-floskeln'];
-const sieht_privat_aus = t => /@|\+?\d[\d\s/-]{5,}|\b\d{4}\s+[A-ZÄÖÜ]|(straße|strasse|gasse|weg|platz)\s*\d/i.test(t);
+/* ---------- Station 6: Prompt-Baukasten ---------- */
+const privat = t => /@|\+?\d[\d\s/-]{5,}|\b\d{4}\s+[A-ZÄÖÜ]|(straße|strasse|gasse|weg|platz)\s*\d/i.test(t);
 function baue() {
   const bereich = $('#p-bereich').value.trim(), interessen = $('#p-interessen').value.trim();
-  $('#p-warnung').style.display = sieht_privat_aus(bereich + ' ' + interessen) ? '' : 'none';
-  let p = `Ich bin Schülerin der 5. Klasse eines BORG und möchte mich für ein ${$('#p-dauer').value} Ferialpraktikum${bereich ? ' im Bereich ' + bereich : ''} bewerben.`;
+  $('#p-warnung').style.display = privat(bereich + ' ' + interessen) ? '' : 'none';
+  let p = `Ich bin ${$('#p-ich').value} der 5. Klasse eines BORG (15 Jahre) und möchte mich für ein ${$('#p-dauer').value} Ferialpraktikum${bereich ? ' im Bereich ' + bereich : ''} bewerben. Ich habe noch keine Berufserfahrung.`;
   if (interessen) p += ` Besonders interessiert mich: ${interessen}.`;
   p += '\nDu bist mein Bewerbungscoach.';
-  const regeln = [];
-  if ($('#r-fragen').checked) regeln.push('Stelle mir zuerst nacheinander Fragen zu meinen Interessen, Stärken und meiner Motivation, immer nur eine Frage auf einmal.');
-  if ($('#r-nichtsErfinden').checked) regeln.push('Erfinde keine Informationen über mich. Verwende nur, was ich dir sage.');
-  if ($('#r-vorschlaege').checked) regeln.push('Hilf mir danach, meine eigenen Antworten professionell zu formulieren. Schreib keinen fertigen Brief, sondern mach Vorschläge für einzelne Sätze.');
-  if ($('#r-ton').checked) regeln.push('Der Ton soll höflich und natürlich sein, passend für eine 15-Jährige, nicht übertrieben.');
-  if ($('#r-floskeln').checked) regeln.push('Wenn ich eine Floskel verwende (z. B. „teamfähig“), frag mich nach einem konkreten Beispiel.');
-  if (regeln.length) p += '\n' + regeln.map((r, i) => `${i + 1}. ${r}`).join('\n');
+  const r = [];
+  if ($('#r-fragen').checked) r.push('Stelle mir zuerst nacheinander Fragen zu meinen Interessen, Stärken und meiner Motivation, immer nur eine Frage auf einmal.');
+  if ($('#r-nichtsErfinden').checked) r.push('Erfinde keine Informationen über mich. Verwende nur, was ich dir sage.');
+  if ($('#r-vorschlaege').checked) r.push('Hilf mir danach, meine eigenen Antworten professionell zu formulieren. Schreib keinen fertigen Brief, sondern mach Vorschläge für einzelne Sätze.');
+  if ($('#r-ton').checked) r.push('Der Ton soll höflich und natürlich sein, passend für eine 15-jährige Person, nicht übertrieben.');
+  if ($('#r-floskeln').checked) r.push('Wenn ich eine Floskel verwende (z. B. „teamfähig“), frag mich nach einem konkreten Beispiel.');
+  if (r.length) p += '\n' + r.map((x, i) => `${i + 1}. ${x}`).join('\n');
   $('#p-ausgabe').textContent = p;
 }
-felder.forEach(s => $(s).addEventListener('input', baue));
+['#p-ich', '#p-dauer', '#p-bereich', '#p-interessen', '#r-fragen', '#r-nichtsErfinden', '#r-vorschlaege', '#r-ton', '#r-floskeln'].forEach(s => $(s).addEventListener('input', baue));
 baue();
 async function kopiere(text, fb) {
   try { await navigator.clipboard.writeText(text); fb.textContent = '📋 Kopiert! Jetzt im KI-Tool einfügen.'; fb.className = 'feedback ok'; }
   catch { fb.textContent = 'Kopieren hat nicht geklappt. Bitte Text markieren und mit Strg+C kopieren.'; fb.className = 'feedback falsch'; }
 }
 $('#p-kopieren').onclick = () => kopiere($('#p-ausgabe').textContent, $('#p-fb'));
-document.querySelector('[data-kopiere]').onclick = () => kopiere($('#feedback-prompt').textContent, $('#feedback-fb'));
+$('#f-kopieren').onclick = () => kopiere($('#feedback-prompt').textContent, $('#f-fb'));
 
-/* ---------- Station 6: TÜV ---------- */
+/* ---------- Station 8: TÜV ---------- */
 const TUEV = [
   'Alle Briefbestandteile sind vorhanden.',
-  'Die Empfängeradresse ist korrekt positioniert (Kuvert-Test gemacht).',
+  'Die Empfängeradresse ist korrekt positioniert.',
   'Das Schreiben ist auf das Unternehmen abgestimmt.',
   'Meine Motivation wird deutlich.',
   'Meine Stärken werden durch Beispiele belegt.',
@@ -508,17 +902,21 @@ const TUEV = [
   'Rechtschreibung und Formatierung wurden überprüft.'
 ];
 TUEV.forEach((t, i) => {
-  const l = el('label', { class: 'check' }); const c = el('input', { type: 'checkbox', id: 'tuev' + i });
+  const l = el('label', { class: 'check' }), c = el('input', { type: 'checkbox', id: 'tuev' + i });
   l.append(c, document.createTextNode(t)); $('#checkliste').appendChild(l);
   c.addEventListener('change', tuev);
 });
 function tuev() {
-  const n = document.querySelectorAll('#checkliste input:checked').length;
+  const n = $$('#checkliste input:checked').length;
   $('#balken').style.width = (n / TUEV.length * 100) + '%';
   $('#stand').textContent = `${n} von ${TUEV.length} Punkten erfüllt`;
   $('#plakette').style.display = n === TUEV.length ? 'block' : 'none';
 }
 tuev();
+
+/* ---------- Start (Höhen erst nach dem Laden der Schriften messen) ---------- */
+const start = () => { baueStation1(); baueStation2(); };
+(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(start));
 })();
 </script>
 </body>
