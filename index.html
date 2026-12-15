@@ -163,6 +163,22 @@ input[type=text],select,textarea{font:inherit;width:100%;padding:.5rem .7rem;bor
 details.card{margin:0 0 34px}
 details summary{cursor:pointer;font-weight:800;font-size:1.1rem}
 details[open] summary{margin-bottom:12px}
+
+/* ---------- Ein Kapitel pro Ansicht ---------- */
+[hidden]{display:none!important}
+.station h2:focus{outline:none}
+.topbar nav a{background:var(--f,#fff);transition:transform .08s,box-shadow .08s}
+.topbar nav a:hover{background:var(--f,#fff);transform:translate(-1px,-1px);box-shadow:2px 2px 0 var(--tinte)}
+.topbar nav a[aria-current="page"]{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--tinte);border-width:3px;padding:3px 10px}
+.topbar nav a[aria-current="page"]::before{content:"▶ ";font-size:.7em;vertical-align:.1em}
+.grid.cols-4{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.kacheln{margin:0 0 40px}
+.kacheln .tile .tile-kopf{min-height:84px}
+.kacheln .tile h2{font-size:1.2rem}
+.kacheln .tile p{font-size:.95rem}
+.kapitel-nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px;padding-top:18px;border-top:3px dashed #c9d5db}
+.kapitel-nav .btn.weiter{margin-left:auto;background:var(--naechste,var(--orange));color:var(--tinte)}
+.kapitel-fortschritt{margin-left:auto;font-weight:800;font-size:.85rem;background:#fff;border:2px solid var(--tinte);border-radius:99px;padding:3px 11px;white-space:nowrap}
 @media print{.knopfreihe{display:none}.station{break-inside:avoid}}
 </style>
 </head>
@@ -171,14 +187,14 @@ details[open] summary{margin-bottom:12px}
   <a class="home" href="./"><span class="marke" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Bewerbung<b class="com">.</b></span></a>
   <nav aria-label="Stationen">
     <ol>
-      <li><a href="#kuvert">1 Kuvert</a></li>
-      <li><a href="#ueben">2 Positionen</a></li>
-      <li><a href="#layout">3 Layout</a></li>
-      <li><a href="#inhalt">4 Inhalt</a></li>
-      <li><a href="#perspektive">5 Perspektive</a></li>
-      <li><a href="#ki">6 KI</a></li>
-      <li><a href="#schreiben">7 Schreiben</a></li>
-      <li><a href="#tuev">8 TÜV</a></li>
+      <li><a href="#kuvert" style="--f:var(--gelb)">1 Kuvert</a></li>
+      <li><a href="#ueben" style="--f:var(--petrol)">2 Positionen</a></li>
+      <li><a href="#layout" style="--f:var(--lila)">3 Layout</a></li>
+      <li><a href="#inhalt" style="--f:var(--blau)">4 Inhalt</a></li>
+      <li><a href="#perspektive" style="--f:var(--lachs)">5 Perspektive</a></li>
+      <li><a href="#ki" style="--f:var(--oliv)">6 KI</a></li>
+      <li><a href="#schreiben" style="--f:var(--braun)">7 Schreiben</a></li>
+      <li><a href="#tuev" style="--f:var(--gruen)">8 TÜV</a></li>
     </ol>
   </nav>
 </header>
@@ -189,7 +205,7 @@ details[open] summary{margin-bottom:12px}
     <span class="kicker">Unterricht · 5. Klasse</span>
     <h1><span class="wortmarke">Dein <b>Bewerbungs&shy;schreiben</b></span><span class="unterzeile">professionell, persönlich und <mark>mit KI-Unterstützung</mark></span></h1>
     <p class="lead">Du füllst nicht einfach eine Vorlage aus. Du verstehst, <b>warum</b> ein Bewerbungsschreiben so aufgebaut ist, und schreibst dann dein eigenes.</p>
-    <p><a class="btn" href="#kuvert">Los geht's ↓</a></p>
+    <p><a class="btn" href="#kuvert">Mit Kapitel 1 starten →</a></p>
     <p class="muted small">🔒 Diese Seite speichert nichts. Alles, was du eingibst, bleibt nur in deinem Browserfenster.</p>
   </div>
   <div class="leitkarte">
@@ -197,6 +213,7 @@ details[open] summary{margin-bottom:12px}
     <blockquote>KI schreibt nicht meine Bewerbung. <span>KI hilft mir, meine Bewerbung besser zu schreiben.</span></blockquote>
   </div>
 </section>
+<div class="grid cols-4 kacheln" id="kacheln"></div>
 
 <!-- ============ 1 ============ -->
 <section id="kuvert" class="card station" style="--f:var(--gelb)">
@@ -461,7 +478,7 @@ Schreib den Text bitte NICHT neu. Gib mir stattdessen:
 </main>
 <footer class="site">
   <div class="saeulen" aria-hidden="true"></div>
-  Informatik · BORG Linz
+  Informatik · BORG Linz · <a href="impressum.html">Impressum</a>
 </footer>
 <script src="assets/saeulen.js"></script>
 
@@ -938,8 +955,63 @@ function tuev() {
 tuev();
 
 /* ---------- Start (Höhen erst nach dem Laden der Schriften messen) ---------- */
-const start = () => { baueStation1(); baueStation2(); };
-(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(start));
+/* =====================================================================
+   Navigation: immer nur ein Kapitel sichtbar
+   ===================================================================== */
+const KAP = $$('section.station');
+const KURZ = {
+  kuvert: 'Kuvert öffnen, Briefteile entdecken und ihre Positionen kennenlernen.',
+  ueben: 'Verrutschte Briefteile an die richtige Stelle ziehen und prüfen.',
+  layout: 'Seitenränder, Schrift, Abstände und Tabstopps wie die Profis.',
+  inhalt: 'Empfänger recherchieren, richtig anreden, Brieftext aufbauen.',
+  perspektive: 'Floskel oder Beleg? Lies Bewerbungen mit den Augen der Firma.',
+  ki: 'Wobei KI helfen darf, was du nie eingibst und dein Coach-Prompt.',
+  schreiben: 'Jetzt schreibst du dein eigenes Bewerbungsschreiben.',
+  tuev: 'Die Checkliste vor dem Abschicken.'
+};
+const titel = sec => sec.querySelector('.card-kopf h2').firstChild.textContent.trim();
+const farbe = sec => sec.style.getPropertyValue('--f');
+const emoji = sec => sec.querySelector('.card-kopf .plakette').textContent;
+KAP.forEach((sec, i) => {
+  // Kachel auf der Startseite
+  const a = el('a', { class: 'card tile', href: '#' + sec.id });
+  a.innerHTML = `<div class="tile-kopf" style="--f:${farbe(sec)}"><span class="plakette">${emoji(sec)}</span><span class="tile-nr">0${i + 1}</span></div>
+    <div class="tile-body"><h2>${titel(sec)}</h2><p class="muted">${KURZ[sec.id] || ''}</p><span class="los">Los geht's →</span></div>`;
+  $('#kacheln').appendChild(a);
+  // Fortschritt im Kartenkopf
+  sec.querySelector('.card-kopf').appendChild(el('span', { class: 'kapitel-fortschritt' }, `${i + 1} / ${KAP.length}`));
+  // Zurück / Weiter
+  const nav = el('div', { class: 'kapitel-nav' });
+  const vor = KAP[i - 1], nach = KAP[i + 1];
+  const zur = el('a', { class: 'btn secondary', href: vor ? '#' + vor.id : './' }, vor ? '← ' + titel(vor) : '← Übersicht');
+  nav.appendChild(zur);
+  if (nach) {
+    const w = el('a', { class: 'btn weiter', href: '#' + nach.id }, 'Weiter: ' + titel(nach) + ' →');
+    w.style.setProperty('--naechste', farbe(nach)); nav.appendChild(w);
+  } else nav.appendChild(el('a', { class: 'btn weiter', href: './' }, 'Fertig! Zur Übersicht ✓'));
+  sec.appendChild(nav);
+});
+const gebaut = {};
+function zeige() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  const sec = KAP.find(s => s.id === id);
+  $('.hero').hidden = $('#kacheln').hidden = $('details.card').hidden = !!sec;
+  KAP.forEach(s => s.hidden = s !== sec);
+  $$('.topbar nav a').forEach(a => a.getAttribute('href') === '#' + id && sec ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  const aktiv = $('.topbar nav a[aria-current]');
+  if (aktiv) aktiv.scrollIntoView({ block: 'nearest', inline: 'center' });
+  document.title = (sec ? titel(sec) + ' · ' : '') + 'Dein Bewerbungsschreiben · BORG Linz';
+  window.scrollTo(0, 0);
+  if (!sec) return;
+  // Station 1 und 2 messen ihre Briefteile, das geht nur, wenn sie sichtbar sind
+  requestAnimationFrame(() => {
+    if (sec.id === 'kuvert' && !gebaut.kuvert) { baueStation1(); gebaut.kuvert = true; }
+    if (sec.id === 'ueben' && !gebaut.ueben) { baueStation2(); gebaut.ueben = true; }
+  });
+  const h = sec.querySelector('h2'); h.tabIndex = -1; h.focus({ preventScroll: true });
+}
+window.addEventListener('hashchange', zeige);
+(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(zeige);
 })();
 </script>
 </body>
