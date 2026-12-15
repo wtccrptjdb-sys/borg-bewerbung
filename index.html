@@ -587,7 +587,7 @@ input[type=text],select,textarea{font:inherit;width:100%;padding:.5rem .7rem;bor
       <div class="feedback" id="u-fb" aria-live="polite"></div>
       <ul id="ueb-liste" aria-live="polite"></ul>
       <div class="tipp"><b>Merke dir drei Zahlen:</b>
-        <ul><li>Anschrift ab <b>5,5 cm</b> von oben</li><li>Betreff bei <b>ca. 11 cm</b></li><li>Datum <b>12,5 cm</b> vom linken Rand</li></ul>
+        <ul><li>Anschrift ab <b>5,5 cm</b> von oben</li><li>Betreff bei <b>ca. 11 cm</b></li><li>Datum <b>12,5 cm</b> vom linken Blattrand (Word-Tabstopp bei <b>10 cm</b>)</li></ul>
         Alles andere ergibt sich durch <b>Leerzeilen</b>.</div>
     </div>
   </div>
@@ -621,7 +621,8 @@ input[type=text],select,textarea{font:inherit;width:100%;padding:.5rem .7rem;bor
   <div class="lernziele" data-lz='[["Verstehen","erklären, warum ein Tabstopp verlässlicher ist als Leerzeichen."],["Verstehen","Serifenschriften und serifenlose Schriften unterscheiden."],["Anwenden","Seitenränder, Schrift, Zeilenabstand, Absätze und Ausrichtung in Word professionell einstellen."],["Bewerten","Gestaltungsentscheidungen als professionell oder unprofessionell beurteilen und begründen."]]'></div>
 
   <div class="aufgabe" data-pw="P" data-n="1" data-s="1" data-phase="Einstieg" data-t="Experiment: Leerzeichen oder Tabstopp?">
-    <p><b>Lisa</b> hat das Datum mit vielen Leerzeichen nach rechts geschoben, <b>Tom</b> mit einem Tabstopp bei 12,5 cm. Am Bildschirm sieht beides gleich aus.</p>
+    <p><b>Lisa</b> hat das Datum mit vielen Leerzeichen nach rechts geschoben, <b>Tom</b> mit einem Tabstopp bei 10 cm. Am Bildschirm sieht beides gleich aus: Das Datum beginnt 12,5 cm vom linken Blattrand.</p>
+    <div class="tipp"><b>Warum 10 cm und nicht 12,5 cm?</b> Das Lineal in Word zählt <b>ab dem Seitenrand</b>, nicht ab der Blattkante. Bei 2,5 cm Rand links setzt du den Tabstopp deshalb bei <b>10 cm</b>: 2,5 cm + 10 cm = 12,5 cm vom Blattrand.<br><i>Word: Start → Absatz (Pfeil rechts unten) → Tabstopps → Tabstoppposition 10 cm, Ausrichtung links → Festlegen</i></div>
     <p class="frage">Vermute: Was passiert bei Lisa und bei Tom, wenn sie die Schrift ändern?</p>
     <div class="tab-demo" id="tab-demo" aria-label="Zwei Zeilen auf einem Lineal"></div>
     <div class="knopfreihe">
@@ -654,7 +655,7 @@ input[type=text],select,textarea{font:inherit;width:100%;padding:.5rem .7rem;bor
     <div class="karten" id="patzer"></div>
   </div>
   <div class="aufgabe" data-pw="W" data-n="3" data-s="1" data-phase="Anwendung" data-t="Deine Briefvorlage in Word">
-    <p>Leg in Word ein leeres Dokument an und stell alles ein: Ränder, Schrift, Absatzabstand 0 pt, Tabstopp bei 12,5 cm. Setz die Anschrift mit Leerzeilen so, dass sie bei 5,5 cm beginnt. <b>Kontrolle:</b> Drucke eine Seite aus und halte sie hinter ein Fensterkuvert, oder miss mit dem Lineal nach.</p>
+    <p>Leg in Word ein leeres Dokument an und stell alles ein: Ränder, Schrift, Absatzabstand 0 pt, Tabstopp bei 10 cm (= 12,5 cm vom Blattrand). Setz die Anschrift mit Leerzeilen so, dass sie bei 5,5 cm beginnt. <b>Kontrolle:</b> Drucke eine Seite aus und halte sie hinter ein Fensterkuvert, oder miss mit dem Lineal nach.</p>
     <div class="hilfe">Die Position der Zeile, in der der Cursor steht, zeigt Word in der Statusleiste: Rechtsklick auf die Statusleiste → „Vertikale Seitenposition“ (Anleitung mit Bildern in <a href="#ueben">Kapitel 2</a>).</div>
   </div>
 </section>
@@ -1143,7 +1144,7 @@ const TEILE = [
     wie: 'Keine Leerzeilen zwischen den Zeilen. Name und Titel genau so schreiben wie auf der Homepage.',
     html: 'Grafikstudio Beispiel GmbH<br>Frau Mag. Sabine Huber<br>Beispielgasse 5<br>4040 Linz' },
   { id: 'datum', name: 'Ort und Datum', w: 65, kurz: '12,5 cm von links',
-    pos: 'Rechts, ca. 12,5 cm vom linken Blattrand, auf Höhe von ca. 8,5 cm (rechts unter der Anschrift). Mit Tabstopp setzen, nicht mit Leerzeichen.',
+    pos: 'Rechts, ca. 12,5 cm vom linken Blattrand, auf Höhe von ca. 8,5 cm (rechts unter der Anschrift). Mit Tabstopp setzen, nicht mit Leerzeichen: In Word ist das der Tabstopp bei 10 cm, weil das Lineal ab dem 2,5-cm-Rand zählt.',
     was: 'Der Ort, an dem du schreibst, und das Datum.',
     wie: 'Ort, Beistrich, Datum. Den Monat ausschreiben, z. B. „Linz, 15. Dezember 2026“.',
     html: 'Linz, 15. Dezember 2026' },
@@ -1364,7 +1365,7 @@ kZurueck.onclick = () => {
 quiz('#k-check', [
   { text: 'Empfänger (Anschrift)', richtig: 0, erkl: 'Fest: ab 5,5 cm von oben, damit sie im Sichtfenster liegt.' },
   { text: 'Betreff', richtig: 0, erkl: 'Fest: bei ca. 11 cm.' },
-  { text: 'Ort und Datum', richtig: 0, erkl: 'Fest: 12,5 cm vom linken Rand (Tabstopp), rechts unter der Anschrift.' },
+  { text: 'Ort und Datum', richtig: 0, erkl: 'Fest: 12,5 cm vom linken Blattrand (in Word: Tabstopp bei 10 cm), rechts unter der Anschrift.' },
   { text: 'Anrede', richtig: 1, erkl: 'Relativ: zwei Leerzeilen nach dem Betreff.' },
   { text: 'Grußformel', richtig: 1, erkl: 'Relativ: eine Leerzeile nach dem Brieftext. Wird der Text länger, rutscht sie mit.' },
   { text: 'Beilagen', richtig: 1, erkl: 'Relativ: ein bis zwei Leerzeilen nach dem getippten Namen.' }
@@ -1640,7 +1641,7 @@ function markieren(ziel, teile, kats, meldung) {
 
 /* ---------- Station 3: Profi oder Patzer ---------- */
 quiz('#patzer', [
-  { text: 'Ich rücke das Datum mit vielen Leerzeichen nach rechts.', richtig: 1, erkl: 'Mit Leerzeichen verrutscht alles, sobald sich etwas ändert. Besser: Tabstopp bei 12,5 cm.' },
+  { text: 'Ich rücke das Datum mit vielen Leerzeichen nach rechts.', richtig: 1, erkl: 'Mit Leerzeichen verrutscht alles, sobald sich etwas ändert. Besser: Tabstopp bei 10 cm (das Lineal zählt ab dem 2,5-cm-Rand).' },
   { text: 'Ich verwende im ganzen Brief nur eine Schriftart.', richtig: 0, erkl: 'Einheitlich wirkt ruhig und professionell.' },
   { text: 'Mein Betreff lautet: „Betreff: Bewerbung“.', richtig: 1, erkl: 'Das Wort „Betreff“ lässt man weg. Besser: „Bewerbung um ein Ferialpraktikum im Juli 2027“.' },
   { text: 'Ich blende ¶ ein und zähle die Leerzeilen nach.', richtig: 0, erkl: 'So siehst du genau, ob die Abstände stimmen.' },
@@ -1821,7 +1822,7 @@ quiz('#patzer', [
 /* ---------- Kapitel 3: Experiment Leerzeichen oder Tabstopp ---------- */
 (() => {
   const demo = $('#tab-demo');
-  demo.innerHTML = '<div class="td-lineal" aria-hidden="true"></div><div class="td-tab" style="left:59.52%" aria-hidden="true"><span>Tabstopp 12,5 cm</span></div>' +
+  demo.innerHTML = '<div class="td-lineal" aria-hidden="true"></div><div class="td-tab" style="left:59.52%" aria-hidden="true"><span>Tabstopp bei 10 cm</span></div>' +
     '<div class="td-zeile lisa"><span class="wer">Lisa</span><span class="vor"></span><span class="datum">Linz, 15. Dezember 2026</span></div>' +
     '<div class="td-zeile tom"><span class="wer">Tom</span><span class="datum">Linz, 15. Dezember 2026</span></div>';
   const lisa = demo.querySelector('.lisa'), tom = demo.querySelector('.tom');
@@ -1840,7 +1841,7 @@ quiz('#patzer', [
   const fb = $('#td-fb');
   const erklaere = () => {
     if (!gross && !times) { fb.textContent = ''; return; }
-    fb.innerHTML = `Lisas Datum ist verrutscht, Toms nicht. Ein Leerzeichen ist so breit, wie es die Schrift vorgibt: Ändert sich die Schrift, ändern sich alle ${leer} Leerzeichen mit. Ein <b>Tabstopp</b> ist dagegen eine feste Position auf dem Lineal. Deshalb gilt: <b>Einrücken nie mit Leerzeichen.</b>`;
+    fb.innerHTML = `Lisas Datum ist verrutscht, Toms nicht. Ein Leerzeichen ist so breit, wie es die Schrift vorgibt: Ändert sich die Schrift, ändern sich alle ${leer} Leerzeichen mit. Ein <b>Tabstopp</b> ist dagegen eine feste Position auf dem Lineal (hier 10 cm ab dem Seitenrand = 12,5 cm vom Blattrand). Deshalb gilt: <b>Einrücken nie mit Leerzeichen.</b>`;
     fb.className = 'feedback';
   };
   $('#td-groesse').onclick = e => { gross = toggle(e.currentTarget); stil(); erklaere(); };
