@@ -428,6 +428,7 @@ input[type=text],select,textarea{font:inherit;width:100%;padding:.5rem .7rem;bor
 /* ---------- Kapitel 9: Deckblatt ---------- */
 .db-galerie{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:16px;margin:.6rem 0 1rem}
 .db-bsp{margin:0}
+.db-bsp img{display:block;width:100%;height:auto;border:2px solid var(--tinte);box-shadow:4px 4px 0 rgba(21,21,21,.8);background:#fff}
 .db-bsp figcaption{font-size:.86rem;margin-top:.4rem;line-height:1.35}
 .db-bsp figcaption b{display:block}
 .db-mock{position:relative;aspect-ratio:210/297;background:#fff;container-type:inline-size;border:2px solid var(--tinte);box-shadow:4px 4px 0 rgba(21,21,21,.8);overflow:hidden;color:#1b1b1b;font-family:Arial,sans-serif;display:flex;flex-direction:column}
@@ -1087,8 +1088,9 @@ Schreib den Text bitte NICHT neu. Gib mir stattdessen:
   <div class="warnung"><b>Achtung Foto:</b> Ist dein Foto am Deckblatt, kommt es <b>nicht noch einmal</b> in den Lebenslauf. Jede Information steht in der Mappe nur einmal.</div>
 
   <div class="aufgabe" data-pw="P" data-n="2" data-s="1" data-phase="Erarbeitung" data-t="Beispiele analysieren: Was hat das Design mit dem Unternehmen zu tun?">
-    <p>Diese sechs Deckblätter sind für echte Unternehmen gestaltet (hier ohne Logo). Keines sieht aus wie das andere, denn jedes nimmt den Stil <b>seines</b> Unternehmens auf. Entscheide bei jeder Frage, dann auswerten.</p>
+    <p>Diese sechs Deckblätter sind für echte Unternehmen gestaltet. Keines sieht aus wie das andere, denn jedes nimmt den Stil <b>seines</b> Unternehmens auf. Entscheide bei jeder Frage, dann auswerten.</p>
     <div class="db-galerie" id="db-galerie"></div>
+    <p class="muted small">Die Logos gehören den jeweiligen Unternehmen. Die Deckblätter sind Unterrichtsbeispiele und keine Vorlagen der Unternehmen.</p>
     <div class="karten" id="db-quiz"></div>
   </div>
 
@@ -2399,20 +2401,20 @@ function deckblattSkizze(o) {
   return `<div class="db-mock">${h}</div>`;
 }
 const DB_BEISPIELE = [
-  { name: 'Österreichische Post', layout: 'band', f1: '#f9dd4a', f2: '#222222', f3: '#ffffff', schrift: 'fett', firma: 'Österreichische Post AG',
+  { name: 'Österreichische Post', bild: 'assets/img/deckblatt-post.webp', layout: 'band', f1: '#f9dd4a', f2: '#222222', f3: '#ffffff', schrift: 'fett', firma: 'Österreichische Post AG',
     stil: 'Signalgelb und Schwarz wie Logo und Briefkästen, fette serifenlose Schrift, eckige Kästen.' },
-  { name: 'Kepler Universitätsklinikum', layout: 'ruhig', f1: '#d52b1e', f2: '#444444', f3: '#efefef', schrift: 'duenn', firma: 'Kepler Universitätsklinikum',
+  { name: 'Kepler Universitätsklinikum', bild: 'assets/img/deckblatt-kuk.webp', layout: 'ruhig', f1: '#d52b1e', f2: '#444444', f3: '#efefef', schrift: 'duenn', firma: 'Kepler Universitätsklinikum',
     stil: 'Viel Weiß und Hellgrau, dünne Schrift, nur kleine rote Akzente: ruhig, sauber, vertrauenswürdig.' },
-  { name: 'Johannes Kepler Universität', layout: 'zentriert', f1: '#9a9a9a', f2: '#1b1b1b', f3: '#ffffff', schrift: 'sans', gross: true, firma: 'JKU Linz',
+  { name: 'Johannes Kepler Universität', bild: 'assets/img/deckblatt-jku.webp', layout: 'zentriert', f1: '#9a9a9a', f2: '#1b1b1b', f3: '#ffffff', schrift: 'sans', gross: true, firma: 'JKU Linz',
     stil: 'Schwarz-weiß und klar, Großbuchstaben mit Abstand, Ellipsen als Planetenbahnen von Johannes Kepler.' },
-  { name: 'ANDRITZ', layout: 'bild', f1: '#2f5d3a', f2: '#1f3a68', f3: '#3f6fb5', schrift: 'sans', firma: 'ANDRITZ',
+  { name: 'ANDRITZ', bild: 'assets/img/deckblatt-andritz.webp', layout: 'bild', f1: '#2f5d3a', f2: '#1f3a68', f3: '#3f6fb5', schrift: 'sans', firma: 'ANDRITZ',
     stil: 'Großes Luftbild mit Wald und Straße zum Slogan „nachhaltige Technik“, Blautöne aus dem Logo, Kacheln wie auf der Website.' },
-  { name: 'Fußballschule OÖ', layout: 'kontrast', f1: '#d0021b', f2: '#000000', f3: '#ffffff', schrift: 'fett', gross: true, firma: 'Fußballschule OÖ',
+  { name: 'Fußballschule OÖ', bild: 'assets/img/deckblatt-fussballschule.webp', layout: 'kontrast', f1: '#d0021b', f2: '#000000', f3: '#ffffff', schrift: 'fett', gross: true, firma: 'Fußballschule OÖ',
     stil: 'Schwarz und Rot aus dem Logo, kräftige Großbuchstaben: sportlich, dynamisch, laut.' },
-  { name: 'UniCredit Bank Austria', layout: 'band', f1: '#d9291c', f2: '#d9291c', f3: '#ffffff', schrift: 'serif', firma: 'UniCredit Bank Austria AG',
+  { name: 'UniCredit Bank Austria', bild: 'assets/img/deckblatt-bankaustria.webp', layout: 'band', f1: '#d9291c', f2: '#d9291c', f3: '#ffffff', schrift: 'serif', firma: 'UniCredit Bank Austria AG',
     stil: 'Rot aus dem Logo, Überschrift in einer Serifenschrift: traditionell, seriös, vertrauenswürdig.' }
 ];
-$('#db-galerie').innerHTML = DB_BEISPIELE.map((b, i) => `<figure class="db-bsp">${deckblattSkizze(b)}<figcaption><b>${i + 1} · ${esc(b.name)}</b>${esc(b.stil)}</figcaption></figure>`).join('');
+$('#db-galerie').innerHTML = DB_BEISPIELE.map((b, i) => `<figure class="db-bsp"><a href="${b.bild}" target="_blank" rel="noopener" title="Groß anzeigen"><img src="${b.bild}" width="560" height="794" loading="lazy" alt="Beispiel-Deckblatt für ${esc(b.name)}"></a><figcaption><b>${i + 1} · ${esc(b.name)}</b>${esc(b.stil)}</figcaption></figure>`).join('');
 quiz('#db-quiz', [
   { text: 'Warum sind auf dem Deckblatt für die Johannes Kepler Universität (3) Ellipsen zu sehen?', optionen: ['Ellipsen sind gerade modern.', 'Kepler hat entdeckt, dass Planeten auf Ellipsen kreisen.', 'Das ist das Logo der Universität.'], richtig: 1,
     erkl: 'Ein Gestaltungselement mit Geschichte: Es passt nur zu dieser Universität. Genau so etwas suchst du auf deiner Website.' },
