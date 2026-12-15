@@ -402,10 +402,13 @@ details.word-pos[open] summary{margin-bottom:.6rem}
 .chaos-blatt.zeichen .cb-tab::after{content:'→';position:absolute;left:0;top:0;color:#3b7dd8;font-weight:700}
 .cb-ueber{position:absolute;left:0;right:0;bottom:0;padding:5cqw 4cqw 2.5cqw;background:linear-gradient(rgba(255,255,255,0),#ffd8e0 55%);font:800 2.6cqw/1.2 var(--font);color:#a61e4d;text-align:center}
 .cb-karten{display:grid;gap:10px}
-.cb-karte{background:#fff;border:var(--rand);border-radius:14px;padding:10px 14px;box-shadow:var(--schatten-klein)}
-.cb-karte.ok{background:#eef8f1}
+.cb-karte{--c:var(--gelb);background:color-mix(in srgb,var(--c) 20%,#fff);border:var(--rand);border-radius:14px;padding:10px 14px;box-shadow:var(--schatten-klein);transition:background .3s,transform .15s}
+.cb-karte:nth-child(1){--c:var(--gelb)}.cb-karte:nth-child(2){--c:var(--braun)}.cb-karte:nth-child(3){--c:var(--lila)}.cb-karte:nth-child(4){--c:var(--blau)}.cb-karte:nth-child(5){--c:var(--rot)}.cb-karte:nth-child(6){--c:var(--petrol)}.cb-karte:nth-child(7){--c:var(--oliv)}.cb-karte:nth-child(8){--c:var(--lachs)}
+.cb-karte .cb-icon{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--c);border:2px solid var(--tinte);font-size:1rem}
+.cb-karte.ok{background:color-mix(in srgb,var(--c) 34%,#fff);color:var(--text,#222)}
+.cb-karte.ok h4,.cb-karte.ok .cb-titel{color:inherit}
+.cb-karte .cb-regel{border-top-color:color-mix(in srgb,var(--c) 70%,#000)}
 .cb-kopf{display:flex;align-items:center;gap:.5rem}
-.cb-icon{font-size:1.2rem}
 .cb-status{margin-left:auto;font-size:.8rem;font-weight:800;border:2px solid var(--tinte);border-radius:99px;padding:1px 9px;background:#ffe3e8;white-space:nowrap}
 .cb-karte.ok .cb-status{background:#c9f0d5}
 .cb-chaos{margin:.3rem 0 .2rem;color:var(--grau);font-size:.93rem}
