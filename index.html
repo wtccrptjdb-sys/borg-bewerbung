@@ -479,6 +479,8 @@ details.word-pos[open] summary{margin-bottom:.6rem}
 .fr-weg{background:#fff;border:2px solid var(--tinte);border-radius:12px;padding:8px 12px;display:flex;flex-direction:column;gap:.2rem}
 .fr-weg>b{font-size:1.02rem;border-bottom:3px solid var(--c);padding-bottom:.2rem;margin-bottom:.15rem}
 .fr-mit{--c:var(--orange)}.fr-ohne{--c:var(--blau)}
+.anrede-zeichen .zwei{margin-top:.5rem}
+.anrede-zeichen .zwei>div{background:#fff;border:2px solid var(--tinte);border-radius:12px;padding:8px 12px}
 /* Kapitel 7: vom PDF zum Brief */
 .pdf-karten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:.6rem 0}
 @media (max-width:700px){.pdf-karten{grid-template-columns:1fr}}
@@ -846,7 +848,13 @@ details.word-pos[open] summary{margin-bottom:.6rem}
   <h3>Die korrekte Anrede</h3>
   <div class="zwei">
     <div class="tipp"><b>Person bekannt</b><br>„Sehr geehrte Frau Mag. Huber,“<br>„Sehr geehrter Herr Ing. Berger,“<br>Titel vor dem Nachnamen, <b>kein</b> Vorname.</div>
-    <div class="tipp"><b>Person unbekannt</b><br>„Sehr geehrte Damen und Herren,“<br>Nach dem Beistrich geht es <b>klein</b> weiter. Mit Rufzeichen („…Huber!“) geht es groß weiter.</div>
+    <div class="tipp"><b>Person unbekannt</b><br>„Sehr geehrte Damen und Herren,“<br>Alle sind gemeint, deshalb ohne Namen.</div>
+  </div>
+  <div class="tipp anrede-zeichen"><h4>Beistrich oder Rufzeichen?</h4>In Österreich ist <b>beides richtig</b>. Entscheide dich für eine Variante und achte auf den nächsten Satz:
+    <div class="zwei">
+      <div><b>Mit Beistrich</b><br>„Sehr geehrte Frau Mag. Huber<b>,</b>“<br><i>auf Ihrer Homepage habe ich …</i><br>→ Es geht <b>klein</b> weiter.</div>
+      <div><b>Mit Rufzeichen</b> (in Österreich üblich)<br>„Sehr geehrte Frau Mag. Huber<b>!</b>“<br><i>Auf Ihrer Homepage habe ich …</i><br>→ Es geht <b>groß</b> weiter.</div>
+    </div>
   </div>
   <div class="tipp titel-box">
     <h4>🎓 Titel richtig verwenden (nach ÖNORM A 1080)</h4>
@@ -1471,7 +1479,7 @@ const TEILE = [
   { id: 'anrede', name: 'Anrede', w: 90, kurz: '2 Leerzeilen nach Betreff',
     pos: 'Zwei Leerzeilen nach dem Betreff.',
     was: 'An wen richtet sich deine Bewerbung?',
-    wie: 'Wenn möglich mit Namen und Titel: „Sehr geehrte Frau Mag. Huber,“. Sonst: „Sehr geehrte Damen und Herren,“. Nach dem Beistrich klein weiterschreiben.',
+    wie: 'Wenn möglich mit Namen und Titel: „Sehr geehrte Frau Mag. Huber,“. Sonst: „Sehr geehrte Damen und Herren,“. Nach dem Beistrich klein weiterschreiben. In Österreich ist auch ein Rufzeichen üblich: „… Huber!“, dann geht es groß weiter.',
     html: 'Sehr geehrte Frau Mag. Huber,' },
   { id: 'brief', name: 'Brieftext', w: 165, kurz: '1 Leerzeile nach Anrede',
     pos: 'Eine Leerzeile nach der Anrede. Zwischen den Absätzen je eine Leerzeile. Rechter Rand 2 cm.',
@@ -2190,7 +2198,7 @@ function anredeTipp(ein, a) {
   if (!ein) return 'Tipp zuerst deine Anrede ein.';
   if (/^(hallo|liebe|lieber|hi|servus|grüß)/i.test(ein)) return '„Hallo“ oder „Liebe …“ ist zu persönlich für eine Bewerbung.';
   if (!a.vor && /\b(Frau|Herr)\b/.test(ein)) return 'Du kennst niemanden mit Namen. Dann sprichst du alle an.';
-  if (!ein.endsWith(',')) return 'Am Ende der Anrede steht ein Beistrich.';
+  if (!/[,!]$/.test(ein)) return 'Am Ende der Anrede steht ein Beistrich oder, in Österreich üblich, ein Rufzeichen.';
   if (a.vor && ein.includes(a.vor)) return 'Der Vorname gehört nicht in die Anrede.';
   if (/\b(msc|bsc|ba|ma|bed|med|phd|mba)\b/i.test(ein)) return 'Das ist ein nachgestellter akademischer Titel. Nachgestellte Titel kommen nie in die Anrede.';
   if (a.vor && !/\b(Frau|Herr)\b/.test(ein)) return 'Vergiss nicht „Frau“ oder „Herr“.';
@@ -2214,13 +2222,15 @@ ANREDEN.forEach((a, i) => {
     const ein = norm(feld.value);
     if (!ein) { fb.textContent = 'Tipp zuerst deine Anrede ein.'; fb.className = 'feedback falsch'; return; }
     versuche++;
-    const ok = ein === a.soll || (a.auch || []).includes(ein);
-    fb.textContent = ok ? '✅ Genau so.' + (a.auch ? ` Auch richtig: „${[a.soll, ...a.auch].find(x => x !== ein)}“` : '') : '❌ ' + anredeTipp(ein, a);
+    const rz = ein.endsWith('!'), basis = rz ? ein.slice(0, -1) + ',' : ein;
+    const ok = basis === a.soll || (a.auch || []).includes(basis);
+    const andere = [a.soll, ...(a.auch || [])].find(x => x !== basis);
+    fb.textContent = ok ? '✅ Genau so.' + (rz ? ' Mit Rufzeichen geht es im Brief groß weiter.' : ' Auch richtig mit Rufzeichen: „' + basis.slice(0, -1) + '!“') + (andere ? ` Ebenfalls richtig: „${andere}“` : '') : '❌ ' + anredeTipp(basis, a);
     fb.className = 'feedback ' + (ok ? 'ok' : 'falsch');
     if (versuche >= 2) loes.disabled = false;
   };
   feld.addEventListener('keydown', e => { if (e.key === 'Enter') pruef.click(); });
-  loes.onclick = () => { fb.textContent = 'Lösung: ' + [a.soll, ...(a.auch || [])].join(' oder '); fb.className = 'feedback'; };
+  loes.onclick = () => { fb.textContent = 'Lösung: ' + [a.soll, ...(a.auch || [])].join(' oder ') + ' (statt Beistrich auch mit Rufzeichen)'; fb.className = 'feedback'; };
   reihe.append(pruef, loes);
   k.append(feld, reihe, fb);
   $('#anrede-training').appendChild(k);
@@ -2237,7 +2247,7 @@ markieren('#detektiv', [
   [{ x: '', cls: 'einzug' }, { t: 'Linz, am 15.12.2026.', k: 'fehler', e: 'Ort, Beistrich, Datum, ohne „am“ und ohne Punkt am Ende: „Linz, 15. Dezember 2026“.' }],
   [{ t: '<b>Betreff: Bewerbung</b>', k: 'fehler', e: 'Das Wort „Betreff“ lässt man weg, und „Bewerbung“ allein sagt nicht, wofür. Besser: „Bewerbung um ein Ferialpraktikum im Juli 2027“.' }],
   [{ t: 'Sehr geehrte Frau Sabine Huber,', k: 'fehler', e: 'In der Anrede steht kein Vorname, aber der Titel: „Sehr geehrte Frau Mag. Huber,“.' }],
-  [{ t: 'Auf Ihrer Homepage habe ich gesehen, dass Sie Plakate und Websites für Vereine in Linz gestalten.', k: 'fehler', e: 'Nach der Anrede mit Beistrich geht es klein weiter: „auf Ihrer Homepage …“.' },
+  [{ t: 'Auf Ihrer Homepage habe ich gesehen, dass Sie Plakate und Websites für Vereine in Linz gestalten.', k: 'fehler', e: 'Nach der Anrede mit Beistrich geht es klein weiter: „auf Ihrer Homepage …“. Nur nach einem Rufzeichen ginge es groß weiter.' },
     { t: 'Weil mich Gestaltung sehr interessiert, bewerbe ich mich um ein einmonatiges Ferialpraktikum im Juli 2027.', k: null, e: 'Dieser Satz passt: Grund und Ziel sind klar.' }],
   [{ t: 'Zurzeit besuche ich die 5. Klasse eines Oberstufenrealgymnasiums.', k: null, e: 'Korrekt.' },
     { t: 'Ich finde ihr Unternehmen sehr spannend.', k: 'fehler', e: 'Höflichkeitsform: „Ihr Unternehmen“ schreibt man groß. Außerdem eine Floskel: Was genau ist spannend?' },
