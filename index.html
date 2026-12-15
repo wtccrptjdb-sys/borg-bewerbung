@@ -103,7 +103,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus
 /* ---------- Station 2: Verschiebe-Übung ---------- */
 .ueb-wrap{display:grid;grid-template-columns:minmax(0,640px) minmax(0,1fr);gap:22px;align-items:start}
 @media (max-width:900px){.ueb-wrap{grid-template-columns:1fr}}
-.ueb-blatt{min-width:480px}
+.ueb-blatt{min-width:0}
 #ueb .block{cursor:grab;touch-action:none;user-select:none;background:rgba(238,247,247,.85);outline:.25cqw dashed var(--petrol);border-radius:.4cqw;transition:background .2s}
 #ueb .block:active{cursor:grabbing}
 #ueb .block.zieht{z-index:20;box-shadow:1cqw 1cqw 0 var(--tinte);background:#fff;outline-style:solid;outline-color:var(--tinte)}
@@ -119,12 +119,40 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus
 .ziele{display:none}
 .zeige-ziele .ziele{display:inline}
 #ueb-liste{padding-left:1.1rem;margin:.4rem 0}
-.statusleiste{min-width:480px;max-width:640px;margin:0 0 10px;padding:6px 12px;background:#2b2f33;color:#fff;border:2px solid var(--tinte);border-radius:10px;font-size:.9rem;font-variant-numeric:tabular-nums}
-.statusleiste b{color:var(--gelb)}
-.posmass{z-index:25}
-.posmass .pm-linie{stroke:var(--orange);stroke-width:.45;stroke-dasharray:1.4 .9}
-.posmass .pm-schild{fill:var(--orange);stroke:var(--tinte);stroke-width:.3}
-.posmass .pm-text{fill:#fff;font:700 3.1px "Segoe UI",sans-serif}
+/* Word-Fenster */
+.word-fenster{min-width:520px;max-width:660px;border:2px solid var(--tinte);border-radius:10px;overflow:hidden;box-shadow:var(--schatten-klein);background:#f3f3f3;font-family:"Segoe UI",Arial,sans-serif;color:#222}
+.wf-titel{display:flex;align-items:center;gap:8px;background:#fff;padding:5px 10px;font-size:.82rem;border-bottom:1px solid #ddd}
+.wf-logo{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:3px;background:#185abd;color:#fff;font:800 .72rem/1 Arial,sans-serif}
+.wf-menue{display:flex;gap:14px;padding:4px 12px 0;background:#fff;font-size:.8rem;overflow:hidden;white-space:nowrap}
+.wf-menue .an{font-weight:700;border-bottom:3px solid #185abd;padding-bottom:3px}
+.wf-band{display:flex;align-items:center;gap:6px;padding:6px 12px;background:#fff;border-bottom:1px solid #ccc;font-size:.8rem}
+.wf-feld{border:1px solid #aaa;border-radius:3px;padding:1px 26px 1px 6px;background:#fff}
+.wf-feld.klein{padding-right:14px}
+.wf-k{min-width:22px;text-align:center;padding:1px 4px;border-radius:3px}
+.wf-k.an{background:#dcdcdc;border:1px solid #9a9a9a}
+.wf-trenn{width:1px;height:18px;background:#ccc;margin:0 4px}
+.wf-arbeit{padding:4.5% 5% 4% 7%;background:#e6e6e6}
+.wf-arbeit .a4{border:1px solid #bbb;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.wf-lineal{position:absolute;overflow:visible;pointer-events:none}
+.wf-lineal-h{left:0;bottom:100%;width:100%;height:2.02%;margin-bottom:1.2%}
+.wf-lineal-v{top:0;right:100%;height:100%;width:2.857%;margin-right:1.6%}
+.wf-lineal .wf-rand{fill:#c9c9c9}
+.wf-lineal text{font:2.6px "Segoe UI",Arial,sans-serif;fill:#333}
+.wf-lineal line{stroke:#555;stroke-width:.2}
+.wf-lineal .wf-marke{fill:#d6001c;opacity:0}
+#ueb.zeigt-pos .wf-marke{opacity:.85}
+.wf-status{display:flex;align-items:center;gap:20px;padding:5px 12px;background:#f0f0f0;border-top:1px solid #ccc;font-size:.82rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.wf-zoom{margin-left:auto}
+.wf-pos{position:relative;padding:1px 6px;border-radius:3px}
+.wf-pos b{font-weight:400}
+.wf-pfeil{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);color:#e00000;font-size:1.5rem;line-height:1;margin-bottom:2px;text-shadow:0 0 2px #fff;animation:wf-blink 1s steps(2,start) infinite;pointer-events:none}
+@keyframes wf-blink{to{visibility:hidden}}
+#ueb.zeigt-pos~* .wf-pos,.word-fenster:has(#ueb.zeigt-pos) .wf-pos{background:#ffe3e3;outline:2px solid #e00000}
+.word-fenster:has(#ueb.zeigt-pos) .wf-pos b{font-weight:700}
+@media (prefers-reduced-motion:reduce){.wf-pfeil{animation:none}}
+.wf-hinweis{max-width:660px;margin:.4rem 0 0}
+.ziele .ziel-name{display:none;font:700 3.6px "Segoe UI",sans-serif}
+.ziele-namen .ziele .ziel-name{display:inline}
 #ueb-liste li{margin:.3rem 0}
 
 /* ---------- Karten / Quiz ---------- */
@@ -206,7 +234,6 @@ input[type=text],select,textarea{font:inherit;width:100%;padding:.5rem .7rem;bor
 .ll-bausteine .karte{font-size:.95rem}
 .ll-bausteine .karte p{margin:0 0 .2rem;font-weight:800}
 .ll-blatt{background:#fff;border:2px solid var(--tinte);box-shadow:6px 6px 0 rgba(21,21,21,.85);padding:28px 30px 30px;font:13.5px/1.45 Arial,"Helvetica Neue",Helvetica,sans-serif;color:#111;min-height:420px}
-.ll-sticky{position:sticky;top:80px}
 .ll-blatt h4{font-size:22px;margin:0 0 2px;letter-spacing:.02em}
 .ll-blatt .ll-name{font-size:15px;font-weight:700;margin:0 0 14px}
 .ll-blatt h5{font-size:13.5px;text-transform:uppercase;letter-spacing:.06em;margin:16px 0 6px;padding-bottom:3px;border-bottom:2px solid #111}
@@ -214,13 +241,6 @@ input[type=text],select,textarea{font:inherit;width:100%;padding:.5rem .7rem;bor
 .ll-blatt td{background:none;border:none;padding:2px 0;vertical-align:top}
 .ll-blatt td:first-child{width:34%;padding-right:12px;color:#333}
 .ll-blatt .ll-sig{font-family:"Segoe Script","Brush Script MT","Lucida Handwriting",cursive;color:#1d3f8f;font-size:20px;margin:6px 0 0}
-.ll-blatt .ll-leer{color:var(--grau);font-style:italic}
-.ll-form fieldset{border:2px solid var(--tinte);border-radius:14px;padding:6px 14px 12px;margin:0 0 14px;background:#fff}
-.ll-form legend{font-weight:800;padding:0 6px}
-.ll-form label{font-weight:600;font-size:.92rem;margin:.5rem 0 0}
-.ll-form label input{margin-top:.2rem;font-weight:400}
-.ll-zeile{display:grid;grid-template-columns:minmax(0,.42fr) minmax(0,1fr);gap:8px;margin-top:8px}
-.ll-form input::placeholder{color:#9aa6aa}
 #erkl.animiert-anschrift .block[data-id="empfaenger"]{transition:top .6s ease}
 .mark-text .einzug{display:inline-block;width:52%}
 /* ---------- Überblick (Advance Organizer) ---------- */
@@ -336,6 +356,74 @@ input[type=text],select,textarea{font:inherit;width:100%;padding:.5rem .7rem;bor
 .raster-tab tr.uneinig td{background:#fff3c4}
 .raster-tab .stufe{font-size:.78rem;color:#333}
 .raster-tab .stufe b{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:var(--grau)}
+/* ---------- Kapitel 3: Vom Chaos zum Profi-Brief ---------- */
+.chaos-wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:22px;align-items:start;margin:6px 0 22px}
+@media (min-width:901px){.chaos-links{position:sticky;top:76px}}
+@media (max-width:900px){.chaos-wrap{grid-template-columns:1fr}}
+.chaos-leiste{display:flex;justify-content:space-between;align-items:center;gap:6px 12px;flex-wrap:wrap;font-weight:800;margin-bottom:8px}
+.chaos-leiste .knopfreihe{margin:0}
+.chaos-blatt{position:relative;aspect-ratio:210/297;background:#fff;container-type:inline-size;border:2px solid var(--tinte);box-shadow:6px 6px 0 rgba(21,21,21,.85);overflow:hidden;color:#111}
+.cb-seite{position:absolute;inset:0}
+.cb-rand{position:absolute;top:0;bottom:0;border-left:1px dashed #9ec1ec}
+.cb-z{white-space:pre-wrap;overflow-wrap:break-word}
+.cb-bunt{color:#e03131}
+.cb-sig{display:flex;align-items:center;font-family:"Segoe Script","Brush Script MT","Lucida Handwriting",cursive;color:#1d3f8f}
+.cb-tab{display:inline-block;position:relative}
+.lz{position:relative}
+.chaos-blatt.zeichen .cb-z:not(.cb-sig)::after{content:'¶';color:#3b7dd8;font:400 1em Arial,sans-serif;text-decoration:none;display:inline}
+.chaos-blatt.zeichen .lz::after{content:'·';position:absolute;left:0;right:0;top:0;text-align:center;color:#3b7dd8;font-weight:700;font-style:normal;text-decoration:none}
+.chaos-blatt.zeichen .lz.f{background:#ffb3c1}
+.chaos-blatt.zeichen .cb-tab::after{content:'→';position:absolute;left:0;top:0;color:#3b7dd8;font-weight:700}
+.cb-ueber{position:absolute;left:0;right:0;bottom:0;padding:5cqw 4cqw 2.5cqw;background:linear-gradient(rgba(255,255,255,0),#ffd8e0 55%);font:800 2.6cqw/1.2 var(--font);color:#a61e4d;text-align:center}
+.cb-karten{display:grid;gap:10px}
+.cb-karte{background:#fff;border:var(--rand);border-radius:14px;padding:10px 14px;box-shadow:var(--schatten-klein)}
+.cb-karte.ok{background:#eef8f1}
+.cb-kopf{display:flex;align-items:center;gap:.5rem}
+.cb-icon{font-size:1.2rem}
+.cb-status{margin-left:auto;font-size:.8rem;font-weight:800;border:2px solid var(--tinte);border-radius:99px;padding:1px 9px;background:#ffe3e8;white-space:nowrap}
+.cb-karte.ok .cb-status{background:#c9f0d5}
+.cb-chaos{margin:.3rem 0 .2rem;color:var(--grau);font-size:.93rem}
+.cb-karte .knopfreihe{margin:.4rem 0 .2rem}
+.cb-regel{border-top:2px dashed #ccd;margin-top:.5rem;padding-top:.5rem;font-size:.95rem}
+.cb-wahl{margin:.5rem 0 0}
+.schriftprobe{display:grid;grid-template-columns:7.5rem 1fr;gap:.6rem;align-items:center;margin:0 0 .5rem}
+.schriftprobe>span:first-child{font-size:1.45rem;text-align:center;border:2px solid var(--tinte);border-radius:10px;padding:2px 4px;background:#fff}
+.fz{color:#3b7dd8}
+.fz-f{background:#ffb3c1;padding:0 3px;border-radius:4px}
+/* ---------- Kapitel 4 und 5: Steckbrief, Titel, Belege ---------- */
+.steckbrief fieldset,.beleg{border:2px solid var(--tinte);border-radius:14px;padding:6px 14px 12px;margin:0 0 14px;background:#fff}
+.steckbrief legend,.beleg legend{font-weight:800;padding:0 6px}
+.steckbrief label,.beleg label{font-weight:600;font-size:.95rem;margin:.5rem 0 0}
+.steckbrief label input,.steckbrief label select,.steckbrief label textarea,.beleg label input,.beleg label textarea{margin-top:.2rem;font-weight:400}
+.steckbrief .muted.small{margin:.3rem 0 0}
+.sb-person{display:grid;grid-template-columns:.8fr 1fr 1.3fr 1.3fr 1fr;gap:0 10px}
+@media (max-width:760px){.sb-person{grid-template-columns:1fr 1fr}}
+.sb-vorschau{background:#fff;border:2px dashed var(--tinte);border-radius:12px;padding:10px 14px;margin:.4rem 0}
+.sb-anschrift{font:15px/1.4 Arial,sans-serif;margin-top:.3rem}
+.pdf-zeile{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:end;margin-top:.6rem}
+.pdf-zeile label{margin:0}
+.pdf-zeile .knopfreihe{margin:0}
+@media (max-width:600px){.pdf-zeile{grid-template-columns:1fr}}
+.titel-box h4{margin-top:0}
+.titel-box ul{margin:.3rem 0 .4rem;padding-left:1.2rem}
+.titel-tab{margin:.5rem 0;background:#fff}
+.beleg-stufen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:.5rem 0 .8rem}
+.beleg-stufen>div{background:#fff;border:2px solid var(--tinte);border-radius:12px;padding:8px 12px;font-size:.93rem}
+.beleg-stufen b{display:block;font-size:1rem}
+@media (max-width:700px){.beleg-stufen{grid-template-columns:1fr}}
+.belege{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 14px;margin-top:.6rem}
+.beleg-stand{font-size:.78rem;border:2px solid var(--tinte);border-radius:99px;padding:0 8px;margin-left:.3rem;background:#ffe3e8}
+.beleg-stand.s1{background:var(--warn-soft)}
+.beleg-stand.s2{background:#c9f0d5}
+.word-pos h4{margin-top:0}
+.word-pos-raster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:800px){.word-pos-raster{grid-template-columns:1fr}}
+.word-pos ol{margin:0;padding-left:1.3rem}
+.word-pos ol li{margin:0 0 .4rem}
+.word-pos-bilder{display:grid;gap:10px}
+.word-pos figure{margin:0}
+.word-pos img{display:block;width:100%;height:auto;border:2px solid var(--tinte);border-radius:10px;background:#fff}
+.word-pos figcaption{font-size:.85rem;color:var(--grau);margin-top:.2rem}
 @media print{.knopfreihe{display:none}.station{break-inside:avoid}}
 </style>
 </head>
@@ -454,9 +542,6 @@ input[type=text],select,textarea{font:inherit;width:100%;padding:.5rem .7rem;bor
     <p>Entscheide bei jedem Teil. Ausgewertet wird erst am Schluss.</p>
     <div class="karten" id="k-check"></div>
   </div>
-  <div class="aufgabe" data-pw="P" data-n="3" data-s="1" data-phase="Transfer" data-t="Denk weiter">
-    <div class="karten" id="k-transfer"></div>
-  </div>
 </section>
 
 <!-- ============ 2 ============ -->
@@ -465,25 +550,38 @@ input[type=text],select,textarea{font:inherit;width:100%;padding:.5rem .7rem;bor
   <div class="lernziele" data-lz='[["Anwenden","alle Briefteile nach den Maßangaben auf einem A4-Blatt positionieren."],["Verstehen","einer anderen Person erklären, wie sich die Positionen ab dem Betreff ergeben."]]'></div>
 
   <div class="aufgabe" data-pw="P" data-n="2" data-s="1" data-phase="Anwendung" data-t="Jeder Teil an seinen Platz">
-    <p>In diesem Brief ist alles verrutscht. <b>Zieh jeden Teil an seine richtige Position</b> und klick dann auf „Prüfen“. Mit der Tastatur: Teil anklicken, dann mit den Pfeiltasten verschieben (mit Umschalt in großen Schritten).</p>
-    <p class="stufen"><b>Wähle deine Stufe:</b> <span class="niveau">★☆☆</span> mit beiden Hilfen · <span class="niveau">★★☆</span> ohne Hilfen · <span class="niveau">★★★</span> ohne Hilfen <b>und</b> ohne Namen. Am Ende siehst du, welche Stufe du geschafft hast.</p>
+    <p>In diesem Brief ist alles verrutscht. <b>Zieh jeden Teil an seine richtige Position</b> und klick dann auf „Prüfen“. Schau beim Ziehen unten in die <b>Statusleiste</b>: Dort zeigt dir „<b>Position</b>“ wie in Word, wie weit die oberste Zeile des Teils vom oberen Blattrand entfernt ist. Zieh zum Beispiel den Empfänger so lange, bis dort genau <b>5,5 cm</b> steht, und lass dann los. Mit der Tastatur: Teil anklicken, dann mit den Pfeiltasten verschieben (mit Umschalt in großen Schritten).</p>
+    <p class="stufen"><b>Wähle deine Stufe:</b> <span class="niveau">★☆☆</span> mit Hilfe 1 oder 2 · <span class="niveau">★★☆</span> ohne Hilfen · <span class="niveau">★★★</span> ohne Hilfen <b>und</b> ohne Namen. Am Ende siehst du, welche Stufe du geschafft hast.</p>
   </div>
   <div class="knopfreihe">
     <button type="button" id="u-pruefen">✔ Prüfen</button>
-    <button type="button" class="hell" id="u-hilfe1" aria-pressed="false">💡 Hilfe 1: Lineal &amp; Leerzeilen</button>
-    <button type="button" class="hell" id="u-hilfe2" aria-pressed="false">💡 Hilfe 2: Zielfelder</button>
+    <button type="button" class="hell" id="u-hilfe1" aria-pressed="false">💡 Hilfe 1: Zielfelder</button>
+    <button type="button" class="hell" id="u-hilfe2" aria-pressed="false">💡 Hilfe 2: Zielfelder mit Namen</button>
     <button type="button" class="hell" id="u-namen" aria-pressed="true">Namen anzeigen</button>
     <button type="button" class="hell" id="u-loesung">Lösung zeigen</button>
     <button type="button" class="hell" id="u-neu">Neu starten</button>
   </div>
   <div class="ueb-wrap">
     <div class="scroll">
-      <div class="statusleiste" id="ueb-status" aria-live="polite">📏 Zieh einen Briefteil: Hier steht seine Position, wie in der Word-Statusleiste.</div>
-      <div class="a4 ueb-blatt" id="ueb">
-      <svg class="overlay guides" id="ueb-guides" viewBox="0 0 210 297" preserveAspectRatio="none" aria-hidden="true"></svg>
-      <svg class="overlay ziele" id="ueb-ziele" viewBox="0 0 210 297" preserveAspectRatio="none" aria-hidden="true"></svg>
-      <svg class="overlay posmass" id="ueb-pos" viewBox="0 0 210 297" preserveAspectRatio="none" aria-hidden="true"></svg>
-    </div></div>
+      <div class="word-fenster">
+        <div class="wf-titel"><span class="wf-logo" aria-hidden="true">W</span><span>Bewerbung_Lena_Muster.docx – Word</span></div>
+        <div class="wf-menue" aria-hidden="true"><span>Datei</span><span class="an">Start</span><span>Einfügen</span><span>Entwurf</span><span>Layout</span><span>Referenzen</span><span>Sendungen</span><span>Überprüfen</span><span>Ansicht</span></div>
+        <div class="wf-band" aria-hidden="true"><span class="wf-feld">Arial</span><span class="wf-feld klein">11</span><span class="wf-k"><b>F</b></span><span class="wf-k"><i>K</i></span><span class="wf-k"><u>U</u></span><span class="wf-trenn"></span><span class="wf-k an">≡</span><span class="wf-k">≣</span><span class="wf-trenn"></span><span class="wf-k an">¶</span></div>
+        <div class="wf-arbeit">
+          <div class="a4 ueb-blatt" id="ueb">
+            <svg class="wf-lineal wf-lineal-h" id="ueb-lineal-h" viewBox="0 0 210 6" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <svg class="wf-lineal wf-lineal-v" id="ueb-lineal-v" viewBox="0 0 6 297" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <svg class="overlay ziele" id="ueb-ziele" viewBox="0 0 210 297" preserveAspectRatio="none" aria-hidden="true"></svg>
+          </div>
+        </div>
+        <div class="wf-status">
+          <span>Seite 1 von 1</span>
+          <span class="wf-pos" id="ueb-status" aria-live="polite">Position: <b id="ueb-pos-wert">2,5 cm</b><span class="wf-pfeil" aria-hidden="true">⬇</span></span>
+          <span>186 Wörter</span><span>Deutsch (Österreich)</span><span class="wf-zoom">100 %</span>
+        </div>
+      </div>
+      <p class="muted small wf-hinweis">Wie in Word zählen die Zahlen auf den Linealen ab dem Seitenrand (grau = Rand). Die <b>Position</b> in der Statusleiste misst dagegen immer vom <b>oberen Blattrand</b>.</p>
+    </div>
     <div>
       <div class="feedback" id="u-fb" aria-live="polite"></div>
       <ul id="ueb-liste" aria-live="polite"></ul>
@@ -493,16 +591,33 @@ input[type=text],select,textarea{font:inherit;width:100%;padding:.5rem .7rem;bor
     </div>
   </div>
 
+  <div class="tipp word-pos">
+    <h4>📏 So siehst du in Word, wo eine Zeile steht</h4>
+    <div class="word-pos-raster">
+      <ol>
+        <li>Klick mit der <b>rechten Maustaste</b> auf die <b>Statusleiste</b> ganz unten im Word-Fenster.</li>
+        <li>Im Menü „Statusleiste anpassen“ klickst du auf <b>„Vertikale Seitenposition“</b>, damit ein Häkchen davor steht.</li>
+        <li>Klick in die Zeile, deren Position du wissen willst, z. B. in die erste Zeile der Anschrift.</li>
+        <li>Schau in die Statusleiste: Dort steht z. B. „<b>Position: 5,5 cm</b>“. Gemessen wird vom <b>oberen Blattrand</b> bis zu der Zeile, in der der Cursor steht.</li>
+      </ol>
+      <div class="word-pos-bilder">
+        <figure><img src="assets/img/word-statusleiste-anpassen.webp" width="660" height="782" loading="lazy" alt="Word: Rechtsklick auf die Statusleiste öffnet das Menü „Statusleiste anpassen“ mit dem Eintrag „Vertikale Seitenposition“."><figcaption>Rechtsklick auf die Statusleiste → „Vertikale Seitenposition“</figcaption></figure>
+        <figure><img src="assets/img/word-statusleiste-position.webp" width="577" height="118" loading="lazy" alt="Word-Statusleiste mit der Angabe „Position: 2,5 cm“."><figcaption>Die Statusleiste zeigt jetzt die Position.</figcaption></figure>
+      </div>
+    </div>
+    <p>Die dunkle Leiste über dem Blatt in dieser Übung funktioniert genauso. So kannst du in Word kontrollieren: Beginnt die Anschrift bei 5,5 cm? Steht der Betreff bei ca. 11 cm?</p>
+  </div>
+
   <div class="aufgabe" data-pw="P" data-n="2" data-s="2" data-phase="Sicherung" data-t="Lernen durch Lehren">
-    <p><b>Person A</b> dreht sich vom Bildschirm weg und erklärt, wie man vom Betreff bis zu den Beilagen kommt (wie viele Leerzeilen wo?). <b>Person B</b> kontrolliert mit Hilfe 1 und unterbricht erst am Ende. Dann tauscht ihr: B erklärt den Briefkopf (Absender, Anschrift, Datum) mit allen Maßen.</p>
+    <p><b>Person A</b> dreht sich vom Bildschirm weg und erklärt, wie man vom Betreff bis zu den Beilagen kommt (wie viele Leerzeilen wo?). <b>Person B</b> kontrolliert mit der Positionsanzeige in der Statusleiste und unterbricht erst am Ende. Dann tauscht ihr: B erklärt den Briefkopf (Absender, Anschrift, Datum) mit allen Maßen.</p>
     <div class="hilfe">Satzanfang: „Nach dem Betreff kommen …“</div>
   </div>
 </section>
 
 <!-- ============ 3 ============ -->
 <section id="layout" class="card station" style="--f:var(--lila)">
-  <div class="card-kopf"><span class="plakette">📐</span><div><span class="st-nr">Kapitel 3</span><h2>Professionelles Erscheinungsbild <span class="zeit">· 15 Min.</span></h2></div></div>
-  <div class="lernziele" data-lz='[["Verstehen","erklären, warum ein Tabstopp verlässlicher ist als Leerzeichen."],["Anwenden","Seitenränder, Schrift, Absatzabstand und Tabstopp in Word einstellen."],["Bewerten","Gestaltungsentscheidungen als professionell oder unprofessionell beurteilen und begründen."]]'></div>
+  <div class="card-kopf"><span class="plakette">📐</span><div><span class="st-nr">Kapitel 3</span><h2>Professionelles Erscheinungsbild <span class="zeit">· 25 Min.</span></h2></div></div>
+  <div class="lernziele" data-lz='[["Verstehen","erklären, warum ein Tabstopp verlässlicher ist als Leerzeichen."],["Verstehen","Serifenschriften und serifenlose Schriften unterscheiden."],["Anwenden","Seitenränder, Schrift, Zeilenabstand, Absätze und Ausrichtung in Word professionell einstellen."],["Bewerten","Gestaltungsentscheidungen als professionell oder unprofessionell beurteilen und begründen."]]'></div>
 
   <div class="aufgabe" data-pw="P" data-n="1" data-s="1" data-phase="Einstieg" data-t="Experiment: Leerzeichen oder Tabstopp?">
     <p><b>Lisa</b> hat das Datum mit vielen Leerzeichen nach rechts geschoben, <b>Tom</b> mit einem Tabstopp bei 12,5 cm. Am Bildschirm sieht beides gleich aus.</p>
@@ -515,14 +630,22 @@ input[type=text],select,textarea{font:inherit;width:100%;padding:.5rem .7rem;bor
     <div class="feedback" id="td-fb" aria-live="polite"></div>
   </div>
 
-  <h3>Die Profi-Einstellungen</h3>
-  <div class="raster">
-    <div class="tipp"><h4>📐 Seitenränder</h4>Links <b>2,5 cm</b>, rechts <b>2 cm</b>.<br><i>Word: Layout → Seitenränder → Benutzerdefinierte Seitenränder</i></div>
-    <div class="tipp"><h4>🔤 Schrift</h4><b>Eine</b> gut lesbare Schrift (z. B. Arial oder Calibri), <b>11 oder 12 pt</b>. Nur der Betreff ist fett. Keine Farben, keine Schnörkel.</div>
-    <div class="tipp"><h4>↕️ Zeilen und Abstände</h4>Zeilenabstand <b>einfach</b>, Absatzabstand <b>0 pt</b>. Die Abstände entstehen durch <b>Leerzeilen</b> (¶), wie in Kapitel 1.<br><i>Word: Start → Absatz → Abstand vor/nach: 0 pt</i></div>
-    <div class="tipp"><h4>➡️ Ausrichtung</h4>Text <b>linksbündig</b>. Das Datum setzt du mit einem <b>Tabstopp bei 12,5 cm</b>, nie mit Leerzeichen.<br><i>Word: Lineal → Tabstopp setzen</i></div>
-    <div class="tipp"><h4>¶ Formatierungszeichen</h4>Blende ¶ ein (<i>Start → ¶</i>). So siehst du jede Leerzeile und jedes verirrte Leerzeichen.</div>
-    <div class="tipp"><h4>📄 Umfang</h4>Genau <b>eine Seite</b>. Lieber kürzer und konkret als lang und allgemein.</div>
+  <div class="aufgabe" data-pw="P" data-n="2" data-s="1" data-phase="Erarbeitung" data-t="Vom Chaos zum Profi-Brief">
+    <p>Lena wollte ihren Brief besonders „schön“ gestalten. Herausgekommen ist Chaos. <b>Schalte die Profi-Einstellungen eine nach der anderen ein</b> und beobachte, wie der Brief plötzlich professionell aussieht. Lies bei jeder Einstellung die Regel dazu.</p>
+    <div class="tipps-paar">
+      <div class="hilfe">Vermute vor jedem Klick: Was wird sich am Brief ändern? Mit einem zweiten Klick schaltest du zurück und kannst vergleichen.</div>
+      <div class="profi">Welche Einstellung macht den größten Unterschied für den ersten Eindruck? Begründe aus der Sicht einer Personalchefin, die 40 Bewerbungen auf dem Tisch hat.</div>
+    </div>
+  </div>
+  <div class="chaos-wrap">
+    <div class="chaos-links">
+      <div class="chaos-leiste">
+        <span id="cb-stand" aria-live="polite">0 von 8 Einstellungen professionell</span>
+        <span class="knopfreihe"><button type="button" class="hell" id="cb-alle">Alles auf Profi</button><button type="button" class="hell" id="cb-chaos">Zurück zum Chaos</button></span>
+      </div>
+      <div class="chaos-blatt" id="chaos-blatt" role="img" aria-label="Lenas Bewerbungsschreiben"></div>
+    </div>
+    <div class="cb-karten" id="cb-karten"></div>
   </div>
 
   <div class="aufgabe" data-pw="P" data-n="2" data-s="1" data-phase="Sicherung" data-t="Profi oder Patzer?">
@@ -531,14 +654,14 @@ input[type=text],select,textarea{font:inherit;width:100%;padding:.5rem .7rem;bor
   </div>
   <div class="aufgabe" data-pw="W" data-n="3" data-s="1" data-phase="Anwendung" data-t="Deine Briefvorlage in Word">
     <p>Leg in Word ein leeres Dokument an und stell alles ein: Ränder, Schrift, Absatzabstand 0 pt, Tabstopp bei 12,5 cm. Setz die Anschrift mit Leerzeilen so, dass sie bei 5,5 cm beginnt. <b>Kontrolle:</b> Drucke eine Seite aus und halte sie hinter ein Fensterkuvert, oder miss mit dem Lineal nach.</p>
-    <div class="hilfe">Word zeigt die Position des Cursors unten in der Statusleiste an: Rechtsklick auf die Statusleiste → „Vertikale Seitenposition“.</div>
+    <div class="hilfe">Die Position der Zeile, in der der Cursor steht, zeigt Word in der Statusleiste: Rechtsklick auf die Statusleiste → „Vertikale Seitenposition“ (Anleitung mit Bildern in <a href="#ueben">Kapitel 2</a>).</div>
   </div>
 </section>
 
 <!-- ============ 4 ============ -->
 <section id="inhalt" class="card station" style="--f:var(--blau)">
   <div class="card-kopf"><span class="plakette">🔎</span><div><span class="st-nr">Kapitel 4</span><h2>Der Inhalt: an wen und was? <span class="zeit">· 30 Min.</span></h2></div></div>
-  <div class="lernziele" data-lz='[["Anwenden","für ein selbst gewähltes Unternehmen Anschrift und Ansprechperson recherchieren."],["Anwenden","die korrekte Anrede mit Titel selbst formulieren."],["Analysieren","Form- und Sprachfehler in einem Bewerbungsschreiben finden und mit einer Regel begründen."]]'></div>
+  <div class="lernziele" data-lz='[["Anwenden","für ein selbst gewähltes Unternehmen Anschrift und Ansprechperson recherchieren und als PDF sichern."],["Verstehen","akademische Titel und Berufstitel unterscheiden und wissen, welche Titel in die Anrede gehören."],["Anwenden","die korrekte Anrede mit Titel selbst formulieren."],["Analysieren","Form- und Sprachfehler und Floskeln in einem Bewerbungsschreiben finden und mit einer Regel begründen."]]'></div>
 
   <div class="aufgabe" data-pw="P" data-n="2" data-s="1" data-phase="Erarbeitung" data-t="Recherche-Steckbrief">
     <ol>
@@ -547,21 +670,73 @@ input[type=text],select,textarea{font:inherit;width:100%;padding:.5rem .7rem;bor
       <li>Findest du die zuständige Person, notiere <b>Namen und Titel</b> genau so, wie sie dort stehen.</li>
       <li>Nichts gefunden? Ruf an und frag freundlich: <i>„An wen darf ich meine Bewerbung für ein Ferialpraktikum richten?“</i></li>
     </ol>
-    <form class="steckbrief" autocomplete="off" onsubmit="return false">
-      <label>Unternehmen und Anschrift<textarea rows="3" placeholder="Firma&#10;Straße Hausnummer&#10;PLZ Ort"></textarea></label>
-      <label>Ansprechperson mit Titel (oder „keine gefunden“)<input type="text" placeholder="z. B. Mag. Sabine Huber, Leitung Personal"></label>
-      <label>Was macht das Unternehmen? In <b>einem</b> Satz, in deinen eigenen Worten<input type="text" placeholder="nicht von der Homepage kopieren"></label>
-      <label>Was davon hat mit <b>mir</b> zu tun? (Erfahrung, Interesse, Erlebnis)<input type="text" placeholder="Das wird später dein stärkstes Argument."></label>
-      <label>Quelle (Adresse der Seite)<input type="text" placeholder="https://…"></label>
+    <form class="steckbrief" id="steckbrief" autocomplete="off" onsubmit="return false">
+      <fieldset><legend>🏢 Das Unternehmen</legend>
+        <label>Name des Unternehmens (genau wie im Impressum)<input type="text" data-sb="firma" placeholder="z. B. Grafikstudio Beispiel GmbH"></label>
+        <label>Abteilung (falls angegeben)<input type="text" data-sb="abteilung" placeholder="z. B. Personalabteilung"></label>
+        <div class="zwei">
+          <label>Straße und Hausnummer<input type="text" data-sb="strasse" placeholder="Beispielgasse 5"></label>
+          <label>PLZ und Ort<input type="text" data-sb="ort" placeholder="4040 Linz"></label>
+        </div>
+        <div class="zwei">
+          <label>Telefon<input type="text" data-sb="tel" placeholder="0732 …"></label>
+          <label>E-Mail oder Bewerbungsformular<input type="text" data-sb="mail" placeholder="bewerbung@…"></label>
+        </div>
+        <label>Was macht das Unternehmen? In <b>einem</b> Satz, in deinen eigenen Worten<input type="text" data-sb="was" placeholder="nicht von der Homepage kopieren"></label>
+      </fieldset>
+      <fieldset><legend>👤 Die Ansprechperson</legend>
+        <p class="muted small">Schreib alles genau so, wie es auf der Homepage steht. Keine Person gefunden? Dann lass diese Felder leer.</p>
+        <div class="sb-person">
+          <label>Frau / Herr<select data-sb="geschlecht"><option value="">–</option><option>Frau</option><option>Herr</option></select></label>
+          <label>Titel davor<input type="text" data-sb="titelVor" placeholder="z. B. Mag."></label>
+          <label>Vorname<input type="text" data-sb="vorname" placeholder="Sabine"></label>
+          <label>Nachname<input type="text" data-sb="nachname" placeholder="Huber"></label>
+          <label>Titel danach<input type="text" data-sb="titelNach" placeholder="z. B. BSc"></label>
+        </div>
+        <label>Funktion oder Berufstitel<input type="text" data-sb="funktion" placeholder="z. B. Leiterin Personal"></label>
+        <label>Meine Anrede (erst nach dem Anrede-Training unten ausfüllen)<input type="text" data-sb="anrede" placeholder="Sehr geehrte …"></label>
+      </fieldset>
+      <fieldset><legend>💡 Ich und das Unternehmen</legend>
+        <label>Wofür bewerbe ich mich? (Bereich, Zeitraum, Dauer)<input type="text" data-sb="praktikum" placeholder="z. B. Ferialpraktikum im Juli 2027, vier Wochen"></label>
+        <label>Was hat mich auf der Homepage besonders angesprochen? (ein Projekt, ein Produkt, ein Wert)<textarea rows="2" data-sb="besonders" placeholder="So konkret wie möglich: Das zeigt, dass du dich informiert hast."></textarea></label>
+        <label>Was davon hat mit <b>mir</b> zu tun? (Erfahrung, Interesse, Erlebnis)<textarea rows="2" data-sb="ich" placeholder="Das wird später dein stärkstes Argument."></textarea></label>
+        <label>Quelle (Adresse der Seite)<input type="text" data-sb="quelle" placeholder="https://…"></label>
+      </fieldset>
     </form>
-    <div class="hilfe">Zum Üben darfst du auch das Grafikstudio aus dem Beispielbrief nehmen. Für deine echte Bewerbung brauchst du aber ein echtes Unternehmen.</div>
-    <div class="profi">Finde <b>zwei</b> Unternehmen und entscheide begründet, bei welchem du bessere Chancen hast.</div>
+    <div class="sb-vorschau"><b>So steht die Anschrift in deinem Brief:</b><div class="sb-anschrift" id="sb-anschrift" aria-live="polite"></div></div>
+    <div class="pdf-zeile">
+      <label>Dein Vor- und Nachname für das PDF<input type="text" id="sb-name" autocomplete="off"></label>
+      <div class="knopfreihe"><button type="button" id="sb-pdf">📄 Steckbrief als PDF speichern</button></div>
+    </div>
+    <div class="feedback" id="sb-fb" aria-live="polite"></div>
+    <p class="muted small">🔒 Nichts wird gespeichert oder übertragen. Lädst du die Seite neu, sind die Eingaben weg: Speichere das PDF, dann kannst du beim Schreiben deiner Bewerbung alles ablesen.</p>
   </div>
 
   <h3>Die korrekte Anrede</h3>
   <div class="zwei">
-    <div class="tipp"><b>Person bekannt</b><br>„Sehr geehrte Frau Mag. Huber,“<br>„Sehr geehrter Herr Ing. Berger,“<br>Titel vor dem Nachnamen, <b>kein</b> Vorname. Grade wie BA, BSc, MA, MSc stehen <b>hinter</b> dem Namen und kommen in der Anrede nicht vor.</div>
+    <div class="tipp"><b>Person bekannt</b><br>„Sehr geehrte Frau Mag. Huber,“<br>„Sehr geehrter Herr Ing. Berger,“<br>Titel vor dem Nachnamen, <b>kein</b> Vorname.</div>
     <div class="tipp"><b>Person unbekannt</b><br>„Sehr geehrte Damen und Herren,“<br>Nach dem Beistrich geht es <b>klein</b> weiter. Mit Rufzeichen („…Huber!“) geht es groß weiter.</div>
+  </div>
+  <div class="tipp titel-box">
+    <h4>🎓 Titel richtig verwenden (nach ÖNORM A 1080)</h4>
+    <div class="zwei">
+      <div><b>Akademische Titel</b> (akademische Grade) bekommt man für ein abgeschlossenes Studium an einer Universität, Fachhochschule oder Pädagogischen Hochschule.
+        <ul>
+          <li><b>vorangestellt</b>, also vor dem Namen: Mag., Dr., DI (Dipl.-Ing.)</li>
+          <li><b>nachgestellt</b>, also hinter dem Namen, mit Beistrich abgetrennt: BA, BSc, BEd, MA, MSc, MEd, PhD, MBA</li>
+        </ul></div>
+      <div><b>Berufstitel</b> werden vom Bundespräsidenten als Auszeichnung verliehen, z. B. Professor*in (Prof.), Hofrat/Hofrätin (HR), Kommerzialrat/Kommerzialrätin (KommR), Oberstudienrat/Oberstudienrätin (OStR).<br>
+        Auch <b>Funktionen</b> wie Bürgermeisterin oder Direktor und die Bezeichnung <b>Ing.</b> (für HTL-Absolvent*innen mit Berufspraxis) werden in der Anrede wie ein Titel verwendet.</div>
+    </div>
+    <div class="scroll"><table class="titel-tab">
+      <thead><tr><th>Auf der Homepage</th><th>In der Anschrift</th><th>In der Anrede</th></tr></thead>
+      <tbody>
+        <tr><td>Dr. Jana Novak</td><td>Frau Dr. Jana Novak</td><td>Sehr geehrte Frau Dr. Novak,</td></tr>
+        <tr><td>Lukas Mayr, BSc</td><td>Herr Lukas Mayr, BSc</td><td>Sehr geehrter Herr Mayr,</td></tr>
+        <tr><td>KommR Ing. Franz Leitner</td><td>Herr KommR Ing. Franz Leitner</td><td>Sehr geehrter Herr Kommerzialrat Leitner,</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>Merke:</b> In der <b>Anschrift</b> stehen alle Titel genau so wie auf der Homepage. In der <b>Anrede</b> stehen Berufstitel und vorangestellte akademische Titel, aber kein Vorname. <b>Nachgestellte akademische Titel kommen nie in die Anrede.</b> Hat jemand mehrere Titel, verwendest du in der Anrede nur einen: den Berufstitel oder den höchsten akademischen Titel.</p>
   </div>
 
   <div class="aufgabe" data-pw="P" data-n="2" data-s="1" data-phase="Anwendung" data-t="Anrede-Training: Schreib sie selbst">
@@ -580,10 +755,14 @@ input[type=text],select,textarea{font:inherit;width:100%;padding:.5rem .7rem;bor
       <tr><td><b>Unterschrift</b></td><td>Wer bewirbt sich?</td><td>Eigenhändige Unterschrift, darunter dein Name getippt</td></tr>
     </tbody>
   </table>
+  <div class="tipp"><h4>💬 Was ist eine Floskel?</h4>
+    Eine <b>Floskel</b> ist eine abgenutzte Redewendung: Sie klingt höflich oder gut, sagt aber <b>nichts Konkretes über dich</b>. Sie passt in jede Bewerbung und könnte von jeder Person stammen.<br>
+    <b>Typisch:</b> „Ich bin teamfähig, motiviert und belastbar.“ · „Mit großem Interesse habe ich …“ · „Ich bin überzeugt, Ihr Team zu bereichern.“ · „Ihr Unternehmen finde ich sehr spannend.“<br>
+    <b>Der Test:</b> Könnte diesen Satz auch jede andere Person aus deiner Klasse schreiben? Dann ist es eine Floskel. <b>Das Gegenmittel</b> ist ein konkretes Beispiel aus deinem Leben, ein <b>Beleg</b>. Mehr dazu in Kapitel 5.</div>
   <div class="tipp"><b>Noch nie ein Praktikum gemacht? Kein Problem!</b> Das erwartet niemand. Deine Beispiele kommen aus der <b>Schule</b> (Projekte, Referate, Klassensprecher*in), aus <b>Verein, Sport oder Musik</b>, aus der <b>Familie</b> (auf Geschwister aufpassen, im Haushalt helfen) und aus deinen <b>Hobbys</b>.</div>
 
   <div class="aufgabe" data-pw="P" data-n="2" data-s="2" data-phase="Sicherung" data-t="Fehlerdetektiv: Was stimmt hier nicht?">
-    <p>Lena hat ihren ersten Entwurf geschrieben. Darin stecken <b>Form- und Sprachfehler</b> aus den Kapiteln 1 bis 4. <b>Klickt auf jede Stelle, die ihr für falsch haltet</b> (nochmal klicken hebt die Markierung auf). Erst wenn ihr euch einig seid: auswerten. Achtung: Falsche Verdächtigungen zählen auch.</p>
+    <p>Lena hat ihren ersten Entwurf geschrieben. Darin stecken <b>Form- und Sprachfehler</b> und Floskeln aus den Kapiteln 1 bis 4. <b>Klickt auf jede Stelle, die ihr für falsch haltet</b> (nochmal klicken hebt die Markierung auf). Erst wenn ihr euch einig seid: auswerten. Achtung: Falsche Verdächtigungen zählen auch.</p>
     <div id="detektiv"></div>
     <div class="profi">Schreibt zu jedem gefundenen Fehler die <b>Regel</b> auf, bevor ihr auswertet. Gibt es Stellen, über die man streiten kann?</div>
   </div>
@@ -591,8 +770,8 @@ input[type=text],select,textarea{font:inherit;width:100%;padding:.5rem .7rem;bor
 
 <!-- ============ 5 ============ -->
 <section id="perspektive" class="card station" style="--f:var(--lachs)">
-  <div class="card-kopf"><span class="plakette">🔄</span><div><span class="st-nr">Kapitel 5</span><h2>Perspektivenwechsel: Du bist Personalchef*in <span class="zeit">· 25 Min.</span></h2></div></div>
-  <div class="lernziele" data-lz='[["Analysieren","Floskeln, halbe Belege und Belege unterscheiden."],["Bewerten","drei Bewerbungen nach Kriterien vergleichen und eine Reihung begründen."],["Erschaffen","eine eigene Stärke mit einem konkreten Beleg formulieren."]]'></div>
+  <div class="card-kopf"><span class="plakette">🔄</span><div><span class="st-nr">Kapitel 5</span><h2>Perspektivenwechsel: Du bist Personalchef*in <span class="zeit">· 35 Min.</span></h2></div></div>
+  <div class="lernziele" data-lz='[["Analysieren","Floskeln, halbe Belege und Belege unterscheiden."],["Bewerten","drei Bewerbungen nach Kriterien vergleichen und eine Reihung begründen."],["Erschaffen","drei eigene Stärken mit konkreten Belegen formulieren und als Material für die Bewerbung sichern."]]'></div>
 
   <div class="aufgabe" data-pw="P" data-n="1" data-s="1" data-phase="Einstieg" data-t="Welche Aussage überzeugt dich mehr?">
     <div class="ab">
@@ -610,7 +789,12 @@ input[type=text],select,textarea{font:inherit;width:100%;padding:.5rem .7rem;bor
   </div>
 
   <div class="aufgabe" data-pw="P" data-n="2" data-s="1" data-phase="Erarbeitung" data-t="Floskel, halber Beleg oder Beleg?">
-    <p>Stell dir vor, 40 Bewerbungen liegen auf deinem Tisch. Ein <b>Beleg</b> beschreibt eine Situation, in der man die Stärke <b>sehen</b> kann: wo, was genau, mit welchem Ergebnis.</p>
+    <p>Stell dir vor, 40 Bewerbungen liegen auf deinem Tisch. Prüfe jede Aussage mit drei Fragen: <b>Wo?</b> · <b>Was genau habe ich getan?</b> · <b>Was ist dabei herausgekommen?</b></p>
+    <div class="beleg-stufen">
+      <div><b>Floskel</b>Nur eine Behauptung. Keine der drei Fragen wird beantwortet.</div>
+      <div><b>halber Beleg</b>Eine Situation wird genannt, aber offen bleibt, was du genau getan hast oder was herausgekommen ist.</div>
+      <div><b>Beleg</b>Alle drei Fragen sind beantwortet. Man kann die Situation vor sich sehen.</div>
+    </div>
     <div class="karten" id="floskeln"></div>
   </div>
 
@@ -627,15 +811,27 @@ input[type=text],select,textarea{font:inherit;width:100%;padding:.5rem .7rem;bor
     <div id="m-fb" aria-live="polite"></div>
   </div>
 
-  <div class="aufgabe" data-pw="P" data-n="2" data-s="1" data-phase="Transfer" data-t="Jetzt du">
-    <p>Nimm <b>eine</b> deiner Stärken und mach daraus einen Beleg.</p>
-    <div class="hilfe">Satzmuster: „Bei/In <i>(wo?)</i> habe ich <i>(was genau?)</i>, dabei <i>(was ist herausgekommen?)</i>.“</div>
-    <div class="zwei">
-      <div><label for="floskel-ich">Meine Stärke (Floskel)</label><input type="text" id="floskel-ich" placeholder="z. B. Ich bin hilfsbereit."></div>
-      <div><label for="beleg-ich">Mein Beleg</label><input type="text" id="beleg-ich" placeholder="z. B. In der Lernbetreuung erkläre ich Jüngeren Mathe."></div>
+  <div class="aufgabe" data-pw="P" data-n="3" data-s="1" data-phase="Transfer" data-t="Jetzt du: Deine Belege für die Bewerbung">
+    <p>Hier sammelst du das Material für den <b>Hauptteil</b> deines Bewerbungsschreibens. Mach aus <b>drei</b> deiner Stärken je einen Beleg und speichere am Ende das PDF. Beim Schreiben in Kapitel 7 kannst du alles ablesen.</p>
+    <div class="tipps-paar">
+      <div class="hilfe">Satzmuster: „Bei/In <i>(wo?)</i> habe ich <i>(was genau?)</i>, dabei <i>(was ist herausgekommen?)</i>.“ Beispiele findest du in der Schule, im Verein, in der Familie und bei deinen Hobbys.</div>
+      <div class="profi">Schreib unten aus deinem stärksten Beleg gleich einen ganzen Absatz für den Hauptteil, mit Bezug zum Unternehmen.</div>
     </div>
-    <p class="muted small">Gib deinen Beleg deiner Sitznachbarin oder deinem Sitznachbarn: Kann sie oder er die Situation <b>vor sich sehen</b>? Wenn nicht: genauer werden.</p>
-    <div class="profi">Belege <b>drei</b> Stärken und entscheide, welche am besten zu deinem Unternehmen aus dem Recherche-Steckbrief passt.</div>
+    <div class="zwei">
+      <label>Unternehmen (aus deinem Recherche-Steckbrief)<input type="text" id="bl-firma" autocomplete="off"></label>
+      <label>Wofür bewirbst du dich?<input type="text" id="bl-praktikum" autocomplete="off" placeholder="z. B. Ferialpraktikum im Juli 2027"></label>
+    </div>
+    <div class="belege" id="belege"></div>
+    <label for="bl-staerkste">Welcher Beleg passt am besten zu diesem Unternehmen? Warum?</label>
+    <textarea id="bl-staerkste" rows="2" placeholder="Beleg … passt am besten, weil …"></textarea>
+    <label for="bl-absatz">⭐ Profi: Mein Absatz für den Hauptteil (3 bis 4 Sätze)</label>
+    <textarea id="bl-absatz" rows="4"></textarea>
+    <p class="muted small">Zu zweit: Lies deine Belege vor. Kann deine Sitznachbarin oder dein Sitznachbar die Situation <b>vor sich sehen</b>? Wenn nicht: genauer werden.</p>
+    <div class="pdf-zeile">
+      <label>Dein Vor- und Nachname für das PDF<input type="text" id="bl-name" autocomplete="off"></label>
+      <div class="knopfreihe"><button type="button" id="bl-pdf">📄 Belege als PDF speichern</button></div>
+    </div>
+    <div class="feedback" id="bl-fb" aria-live="polite"></div>
   </div>
 </section>
 
@@ -770,7 +966,7 @@ Schreib den Text bitte NICHT neu. Gib mir stattdessen:
 <!-- ============ Lebenslauf ============ -->
 <section id="lebenslauf" class="card station" style="--f:var(--rot)">
   <div class="card-kopf"><span class="plakette">📋</span><div><span class="st-nr">Kapitel 8</span><h2>Tabellarischer Lebenslauf <span class="zeit">· 35 Min.</span></h2></div></div>
-  <div class="lernziele" data-lz='[["Bewerten","entscheiden, welche Angaben in einen Lebenslauf gehören."],["Erschaffen","einen tabellarischen Lebenslauf erstellen, der zum Bewerbungsschreiben passt."],["Analysieren","Bewerbungsschreiben und Lebenslauf auf Widersprüche prüfen."]]'></div>
+  <div class="lernziele" data-lz='[["Bewerten","entscheiden, welche Angaben in einen Lebenslauf gehören."],["Erschaffen","einen tabellarischen Lebenslauf in Word erstellen, der zum Bewerbungsschreiben passt."],["Analysieren","Bewerbungsschreiben und Lebenslauf auf Widersprüche prüfen."]]'></div>
   <p>Der Lebenslauf liegt deinem Bewerbungsschreiben bei. Er zeigt auf <b>einen Blick</b>, wer du bist, was du gelernt hast und was du kannst. „Tabellarisch“ heißt: zwei Spalten, keine ganzen Sätze.</p>
   <p class="frage">Was soll eine Personalchefin in 30 Sekunden über dich erfahren?</p>
 
@@ -800,48 +996,8 @@ Schreib den Text bitte NICHT neu. Gib mir stattdessen:
     <div class="tipp"><b>Noch nie ein Praktikum gemacht?</b> Dann zählen <b>berufspraktische Tage und Schnuppertage</b>, Mithilfe im <b>Verein</b>, Aufgaben in der <b>Schule</b> (z. B. Klassensprecher*in, Schulfest), <b>Kurse</b> (z. B. Erste-Hilfe-Kurs) und regelmäßige Aufgaben wie <b>Babysitten</b> oder Nachhilfe.</div>
   </div>
 
-  <div class="aufgabe" data-pw="P" data-n="2" data-s="1" data-phase="Anwendung" data-t="Dein Lebenslauf-Baukasten">
-    <p>Füll aus, was du schon weißt. Rechts entsteht dein Entwurf. Danach überträgst du ihn in Word.</p>
-    <div class="hilfe">Die grauen Beispiele in den Feldern zeigen dir, wie es aussehen kann. Leere Felder erscheinen nicht im Entwurf.</div>
-    <p class="muted small">🔒 Deine Angaben bleiben nur in diesem Browserfenster. Du kannst auch Platzhalter wie [Telefon] verwenden.</p>
-  </div>
-  <div class="ll-wrap">
-    <form class="ll-form" id="ll-form" autocomplete="off" onsubmit="return false">
-      <fieldset><legend>👤 Persönliche Daten</legend>
-        <label>Vor- und Nachname<input type="text" data-ll="name" placeholder="Lena Muster"></label>
-        <label>Adresse<input type="text" data-ll="adresse" placeholder="Musterstraße 1, 4020 Linz"></label>
-        <div class="zwei">
-          <label>Telefon<input type="text" data-ll="telefon" placeholder="0664 1234567"></label>
-          <label>E-Mail<input type="text" data-ll="email" placeholder="lena.muster@example.com"></label>
-        </div>
-        <label>Geburtsdatum (freiwillig)<input type="text" data-ll="geburt" placeholder="3. Mai 2011"></label>
-      </fieldset>
-      <fieldset><legend>🏫 Schulbildung (neueste zuerst)</legend>
-        <div class="ll-zeile"><input type="text" data-ll="s1z" placeholder="seit 09/2026" aria-label="Zeitraum 1"><input type="text" data-ll="s1" placeholder="BORG Linz, 5. Klasse" aria-label="Schule 1"></div>
-        <div class="ll-zeile"><input type="text" data-ll="s2z" placeholder="09/2022 – 07/2026" aria-label="Zeitraum 2"><input type="text" data-ll="s2" placeholder="Mittelschule Beispielstadt" aria-label="Schule 2"></div>
-        <div class="ll-zeile"><input type="text" data-ll="s3z" placeholder="09/2018 – 07/2022" aria-label="Zeitraum 3"><input type="text" data-ll="s3" placeholder="Volksschule Beispielstadt" aria-label="Schule 3"></div>
-      </fieldset>
-      <fieldset><legend>🛠️ Praktische Erfahrung (falls vorhanden)</legend>
-        <div class="ll-zeile"><input type="text" data-ll="e1z" placeholder="02/2026" aria-label="Zeitraum Erfahrung 1"><input type="text" data-ll="e1" placeholder="Berufspraktische Tage, Druckerei Beispiel, Linz" aria-label="Erfahrung 1"></div>
-        <div class="ll-zeile"><input type="text" data-ll="e2z" placeholder="seit 2023" aria-label="Zeitraum Erfahrung 2"><input type="text" data-ll="e2" placeholder="Mithilfe beim Training der U10, SV Beispiel" aria-label="Erfahrung 2"></div>
-      </fieldset>
-      <fieldset><legend>🗣️ Kenntnisse</legend>
-        <label>Sprachen<input type="text" data-ll="sprachen" placeholder="Deutsch (Muttersprache), Englisch (gute Kenntnisse)"></label>
-        <label>Computer<input type="text" data-ll="edv" placeholder="Word, PowerPoint, Bildbearbeitung"></label>
-      </fieldset>
-      <fieldset><legend>⚽ Interessen und Engagement</legend>
-        <label>Interessen<input type="text" data-ll="interessen" placeholder="Grafik und Gestaltung, Volleyball, Fotografieren"></label>
-        <label>Engagement (freiwillig)<input type="text" data-ll="engagement" placeholder="Klassensprecherin-Stellvertreterin 2025/26"></label>
-      </fieldset>
-      <fieldset><legend>✍️ Abschluss</legend>
-        <label>Ort und Datum<input type="text" data-ll="ortdatum" placeholder="Linz, 15. Dezember 2026"></label>
-      </fieldset>
-      <div class="knopfreihe"><button type="button" class="hell" id="ll-beispiel">Beispiel einsetzen</button><button type="button" class="hell" id="ll-leeren">Alles leeren</button></div>
-    </form>
-    <div class="ll-blatt ll-sticky" id="ll-vorschau" aria-live="polite" aria-label="Dein Lebenslauf-Entwurf"></div>
-  </div>
-
-  <div class="aufgabe" data-pw="P" data-n="1" data-s="1" data-phase="Sicherung" data-t="Lebenslauf-Check">
+  <div class="aufgabe" data-pw="P" data-n="2" data-s="1" data-phase="Anwendung" data-t="Dein Lebenslauf in Word">
+    <p>Erstelle deinen Lebenslauf in Word nach dem Muster oben: eine Tabelle mit zwei Spalten, ohne Rahmenlinien. Prüfe ihn dann mit diesem Check.</p>
     <div id="ll-check"></div>
   </div>
   <div class="aufgabe" data-pw="W" data-n="3" data-s="2" data-phase="Transfer" data-t="Passen Brief und Lebenslauf zusammen?">
@@ -1018,8 +1174,8 @@ const TEILE = [
   { id: 'anlagen', name: 'Anlagen (Beilagen)', w: 70, kurz: '1–2 Leerzeilen nach Name',
     pos: 'Ein bis zwei Leerzeilen nach dem Namen.',
     was: 'Was liegt der Bewerbung bei?',
-    wie: 'Untereinander auflisten, z. B. Lebenslauf und letztes Zeugnis. Das Wort „Beilagen“ kann auch wegfallen.',
-    html: 'Beilagen<br>Lebenslauf<br>Zeugnis der 4. Klasse' }
+    wie: '„Beilagen:“ mit Doppelpunkt und unterstrichen. Darunter jede Beilage in einer eigenen Zeile, z. B. Lebenslauf und Zeugnis.',
+    html: '<u>Beilagen:</u><br>Lebenslauf<br>Zeugnis' }
 ];
 const teil = id => TEILE.find(t => t.id === id);
 
@@ -1212,12 +1368,6 @@ quiz('#k-check', [
   { text: 'Grußformel', richtig: 1, erkl: 'Relativ: eine Leerzeile nach dem Brieftext. Wird der Text länger, rutscht sie mit.' },
   { text: 'Beilagen', richtig: 1, erkl: 'Relativ: ein bis zwei Leerzeilen nach dem getippten Namen.' }
 ], ['📏 fest', '¶ durch Leerzeilen']);
-quiz('#k-transfer', [
-  { text: 'Dein Brieftext wird um drei Zeilen länger. Was passiert?', optionen: ['Alle Teile rutschen nach unten.', 'Nur Grußformel, Unterschrift und Beilagen rutschen nach unten.', 'Nichts, der Text wird automatisch kleiner.'], richtig: 1,
-    erkl: 'Alles bis zum Betreff hat eine feste Position. Was nach dem Text kommt, hängt über Leerzeilen am Text und rutscht mit.' },
-  { text: 'Warum erscheint die Anschrift auch im kleinen Langkuvert (DL) im Fenster, obwohl das Blatt zweimal gefaltet ist?', optionen: ['Weil DL-Kuverts ein größeres Fenster haben.', 'Weil das oberste Drittel (0 bis 10,5 cm) beim Falten vorne liegt und die Anschrift darin steht.', 'Weil man die Anschrift für das Langkuvert weiter nach unten setzt.'], richtig: 1,
-    erkl: 'Die erste Falz liegt bei 10,5 cm. Die Anschrift (ca. 5,5 bis 9 cm) liegt im obersten Drittel, das beim Falten vorne bleibt.' }
-]);
 kPos.onclick = () => { const an = toggle(kPos); buehne.classList.toggle('positionen', an); $('#falz-tipp').hidden = !an; };
 
 /* =====================================================================
@@ -1228,27 +1378,41 @@ setze(ueb, true);
 let zieleUeb;
 const START = { datum: [25, 12], absender: [135, 14], anrede: [25, 42], gruss: [120, 52], empfaenger: [25, 72],
   anlagen: [125, 80], betreff: [50, 112], name: [130, 128], brief: [38, 168] };
-const TOL_X = 7, TOL_Y = { standard: [-6, 6], absender: [-8, 12], anlagen: [-4, 9] };
+const TOL_X = 7, TOL_Y = { standard: [-6, 6], empfaenger: [-3, 3], betreff: [-3, 3], datum: [-3, 3], absender: [-8, 12], anlagen: [-4, 9] };
 
 const cm = mm => (Math.round(mm) / 10).toLocaleString('de-AT', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 function zeigePosition(b) {
-  const svg = $('#ueb-pos'), x = +b.dataset.x, y = +b.dataset.y, t = teil(b.dataset.id);
-  svg.innerHTML = '';
-  const g = (tag, a, txt) => svg.appendChild(sv(tag, a, txt));
-  // waagrecht: Abstand von oben
-  g('line', { x1: 0, x2: x, y1: y, y2: y, class: 'pm-linie' });
-  g('rect', { x: .8, y: y - 2.6, width: 20, height: 5.2, rx: 1.2, class: 'pm-schild' });
-  g('text', { x: 10.8, y: y + 1.2, 'text-anchor': 'middle', class: 'pm-text' }, cm(y) + ' cm');
-  // senkrecht: Abstand von links
-  g('line', { x1: x, x2: x, y1: 0, y2: y, class: 'pm-linie' });
-  const lx = Math.min(Math.max(x, 11), 199);
-  g('rect', { x: lx - 10, y: .8, width: 20, height: 5.2, rx: 1.2, class: 'pm-schild' });
-  g('text', { x: lx, y: 4.6, 'text-anchor': 'middle', class: 'pm-text' }, cm(x) + ' cm');
-  $('#ueb-status').innerHTML = `📏 <b>${t.name}</b> · Vertikale Seitenposition <b>${cm(y)} cm</b> · vom linken Rand <b>${cm(x)} cm</b>`;
+  const x = +b.dataset.x, y = +b.dataset.y, t = teil(b.dataset.id);
+  $('#ueb-pos-wert').textContent = cm(y) + ' cm';
+  $('#ueb-status').setAttribute('aria-label', `${t.name}: Position ${cm(y)} cm vom oberen Blattrand`);
+  // Markierung auf den Linealen wie die Cursor-Markierung in Word
+  $('#ueb-lineal-v .wf-marke')?.setAttribute('y', y - .6);
+  $('#ueb-lineal-h .wf-marke')?.setAttribute('x', x - .6);
+  ueb.classList.add('zeigt-pos');
 }
 function versteckePosition() {
-  $('#ueb-pos').innerHTML = '';
-  $('#ueb-status').textContent = '📏 Zieh einen Briefteil: Hier steht seine Position, wie in der Word-Statusleiste.';
+  $('#ueb-pos-wert').textContent = '2,5 cm';
+  $('#ueb-status').removeAttribute('aria-label');
+  ueb.classList.remove('zeigt-pos');
+}
+// Word-Lineale: Zahlen zählen ab dem Seitenrand, der Rand ist grau
+function zeichneLineale() {
+  const RAND = { l: POS.rand.links, r: POS.rand.rechts, o: POS.absender.y, u: 20 };
+  const h = $('#ueb-lineal-h'), v = $('#ueb-lineal-v');
+  let a = `<rect x="0" y="0" width="210" height="6" fill="#fff"/><rect x="0" y="0" width="${RAND.l}" height="6" class="wf-rand"/><rect x="${210 - RAND.r}" y="0" width="${RAND.r}" height="6" class="wf-rand"/>`;
+  for (let mm = 2.5; mm < 210; mm += 2.5) {
+    const k = (mm - RAND.l) / 10;
+    if (Number.isInteger(k) && k !== 0) a += `<text x="${mm}" y="4.2" text-anchor="middle">${Math.abs(k)}</text>`;
+    else if (k !== 0) a += `<line x1="${mm}" x2="${mm}" y1="${Number.isInteger(k * 2) ? 1.6 : 2.5}" y2="${Number.isInteger(k * 2) ? 4.4 : 3.5}"/>`;
+  }
+  h.innerHTML = a + '<rect class="wf-marke" x="-5" y="0" width="1.2" height="6"/>';
+  let b = `<rect x="0" y="0" width="6" height="297" fill="#fff"/><rect x="0" y="0" width="6" height="${RAND.o}" class="wf-rand"/><rect x="0" y="${297 - RAND.u}" width="6" height="${RAND.u}" class="wf-rand"/>`;
+  for (let mm = 2.5; mm < 297; mm += 2.5) {
+    const k = (mm - RAND.o) / 10;
+    if (Number.isInteger(k) && k !== 0) b += `<text x="3" y="${mm + 1.1}" text-anchor="middle">${Math.abs(k)}</text>`;
+    else if (k !== 0) b += `<line y1="${mm}" y2="${mm}" x1="${Number.isInteger(k * 2) ? 1.6 : 2.5}" x2="${Number.isInteger(k * 2) ? 4.4 : 3.5}"/>`;
+  }
+  v.innerHTML = b + '<rect class="wf-marke" x="0" y="-5" width="6" height="1.2"/>';
 }
 let versuche = 0, hilfeGenutzt = false, loesungGesehen = false;
 function neuStart() {
@@ -1261,12 +1425,12 @@ function neuStart() {
 function baueStation2() {
   TEILE.forEach(t => platziere(block(ueb, t.id), 0, 0));
   zieleUeb = berechneZiele(ueb);
-  zeichneGuides($('#ueb-guides'), zieleUeb, { leerzeilen: true });
+  zeichneLineale();
   const zs = $('#ueb-ziele'); zs.innerHTML = '';
   TEILE.forEach(t => {
-    const z = zieleUeb[t.id];
-    zs.appendChild(sv('rect', { x: z.x, y: z.y, width: t.w, height: hoehe(ueb, t.id), rx: 1 }));
-    zs.appendChild(sv('text', { x: z.x + t.w - 1, y: z.y + 3, 'text-anchor': 'end' }, t.name));
+    const z = zieleUeb[t.id], hh = hoehe(ueb, t.id);
+    zs.appendChild(sv('rect', { x: z.x, y: z.y, width: t.w, height: hh, rx: 1 }));
+    zs.appendChild(sv('text', { x: z.x + t.w / 2, y: z.y + Math.min(hh / 2, 12) + 1.6, 'text-anchor': 'middle', class: 'ziel-name' }, t.name));
   });
   neuStart();
 }
@@ -1325,8 +1489,8 @@ $('#u-pruefen').onclick = () => {
   });
   const fb = $('#u-fb'), alle = n === TEILE.length;
   // Ohne Hilfe 1 gibt es nur die Farben, keine Richtungshinweise
-  if (!alle && $('#u-hilfe1').getAttribute('aria-pressed') !== 'true') {
-    liste.innerHTML = '<li class="muted">Tipp: Mit „Hilfe 1“ siehst du hier, in welche Richtung die roten Teile verrutscht sind.</li>';
+  if (!alle && !hilfeAn()) {
+    liste.innerHTML = '<li class="muted">Tipp: Mit „Hilfe 1“ oder „Hilfe 2“ siehst du hier, in welche Richtung die roten Teile verrutscht sind.</li>';
   }
   if (alle) {
     const ohneNamen = ueb.classList.contains('ohne-namen');
@@ -1347,8 +1511,15 @@ $('#u-loesung').onclick = () => {
   $('#ueb-liste').innerHTML = '';
 };
 $('#u-neu').onclick = neuStart;
-$('#u-hilfe1').onclick = e => { const an = toggle(e.currentTarget); ueb.classList.toggle('zeige-guides', an); if (an) hilfeGenutzt = true; };
-$('#u-hilfe2').onclick = e => { const an = toggle(e.currentTarget); ueb.classList.toggle('zeige-ziele', an); if (an) hilfeGenutzt = true; };
+// Hilfe 1: leere Zielfelder · Hilfe 2: Zielfelder mit dem Namen des Teils
+const hilfeAn = () => ['#u-hilfe1', '#u-hilfe2'].some(s => $(s).getAttribute('aria-pressed') === 'true');
+function hilfenAnzeigen() {
+  const h1 = $('#u-hilfe1').getAttribute('aria-pressed') === 'true', h2 = $('#u-hilfe2').getAttribute('aria-pressed') === 'true';
+  ueb.classList.toggle('zeige-ziele', h1 || h2); ueb.classList.toggle('ziele-namen', h2);
+  if (h1 || h2) hilfeGenutzt = true;
+}
+$('#u-hilfe1').onclick = e => { if (!toggle(e.currentTarget)) $('#u-hilfe2').setAttribute('aria-pressed', 'false'); hilfenAnzeigen(); };
+$('#u-hilfe2').onclick = e => { if (toggle(e.currentTarget)) $('#u-hilfe1').setAttribute('aria-pressed', 'true'); hilfenAnzeigen(); };
 $('#u-namen').onclick = e => ueb.classList.toggle('ohne-namen', !toggle(e.currentTarget));
 
 /* =====================================================================
@@ -1474,8 +1645,177 @@ quiz('#patzer', [
   { text: 'Ich blende ¶ ein und zähle die Leerzeilen nach.', richtig: 0, erkl: 'So siehst du genau, ob die Abstände stimmen.' },
   { text: 'Als Kontakt gebe ich meine E-Mail-Adresse partyqueen2011@… an.', richtig: 1, erkl: 'Für Bewerbungen eine seriöse Adresse verwenden, z. B. vorname.nachname@…' },
   { text: 'Damit alles auf eine Seite passt, nehme ich Schriftgröße 8.', richtig: 1, erkl: '11 oder 12 pt. Wenn es zu lang ist: kürzen, nicht verkleinern.' },
-  { text: 'Ich stelle in Word den Absatzabstand auf 0 pt und setze Leerzeilen.', richtig: 0, erkl: 'Dann stimmen die Abstände genau mit den Positionen aus Kapitel 1 überein.' }
+  { text: 'Ich stelle in Word den Absatzabstand auf 0 pt und setze Leerzeilen.', richtig: 0, erkl: 'Dann stimmen die Abstände genau mit den Positionen aus Kapitel 1 überein.' },
+  { text: 'Ich setze den Brieftext zentriert, damit er schöner wirkt.', richtig: 1, erkl: 'Zentriert liest sich schwer und wirkt wie eine Einladungskarte. Linksbündig oder Blocksatz mit Silbentrennung.' },
+  { text: 'Ich verwende Blocksatz und schalte die automatische Silbentrennung ein.', richtig: 0, erkl: 'Mit Silbentrennung entstehen keine großen Lücken zwischen den Wörtern.' },
+  { text: 'Für meinen Namen nehme ich eine Schreibschrift, für den Text Arial und für den Betreff eine dritte Schrift.', richtig: 1, erkl: 'Höchstens zwei Schriftarten, am besten eine. Schreibschriften wirken nicht seriös.' }
 ], ['👍 Profi', '👎 Patzer']);
+
+/* ---------- Kapitel 3: Vom Chaos zum Profi-Brief ---------- */
+(() => {
+  const blatt = $('#chaos-blatt'), karten = $('#cb-karten');
+  const S = { rand: false, schrift: false, groesse: false, absatz: false, zeile: false, zeileWahl: '1', ausr: false, ausrWahl: 'links', zeichen: false, leer: false, umfang: false };
+  const PUNKTE = ['rand', 'schrift', 'groesse', 'absatz', 'zeile', 'ausr', 'leer', 'umfang'];
+  const gesehen = {};
+  const PROFI = [
+    { id: 'rand', icon: '📐', name: 'Seitenränder', chaos: 'Der Text klebt fast am Blattrand.', knopf: 'Ränder einstellen',
+      regel: 'Links <b>2,5 cm</b>, rechts <b>2 cm</b>. Der Rand rahmt den Text ein und lässt Platz zum Lochen und für Notizen.<br><i>Word: Layout → Seitenränder → Benutzerdefinierte Seitenränder</i>' },
+    { id: 'schrift', icon: '🔤', name: 'Schriftart', chaos: 'Viele Schriften durcheinander, eine davon verschnörkelt.', knopf: 'Eine seriöse Schrift',
+      regel: '<span class="schriftprobe"><span style="font-family:\'Times New Roman\',Times,serif">Bewerbung</span><span><b>Serifenschrift:</b> kleine Querstriche („Füßchen“) an den Enden der Buchstaben, z. B. Times New Roman, Cambria, Georgia.</span></span>' +
+        '<span class="schriftprobe"><span style="font-family:Arial,sans-serif">Bewerbung</span><span><b>Serifenlose Schrift:</b> ohne Füßchen, klar und gut lesbar am Bildschirm, z. B. Arial, Calibri, Verdana.</span></span>' +
+        'Beides ist möglich. Verwende <b>höchstens zwei Schriftarten</b>, am besten nur eine. Die Gestaltungsmöglichkeiten sind bei einem professionellen Bewerbungsschreiben bewusst <b>sehr begrenzt</b>, gerade bei Serifenschriften: Nur klassische Schriften wirken seriös. Schreib-, Zier- und Spaßschriften (z. B. Comic Sans) kosten sofort an Seriosität.' },
+    { id: 'groesse', icon: '🔠', name: 'Schriftgröße und Hervorhebung', chaos: 'Mal winzig, mal riesig, bunt und unterstrichen.', knopf: '11 pt, nur der Betreff fett',
+      regel: 'Einheitlich <b>11 oder 12 pt</b>. Hervorgehoben wird nur der <b>Betreff</b> (fett). Keine Farben, keine Wörter in Großbuchstaben. Unterstrichen wird nur „<u>Beilagen:</u>“.' },
+    { id: 'absatz', icon: '¶', name: 'Absätze', chaos: 'Der ganze Brieftext ist ein einziger Block.', knopf: 'Absätze setzen',
+      regel: 'Ein neuer Absatz ist bei jedem <b>Gedankenwechsel</b> notwendig: Einleitung (Warum dieses Unternehmen?), Hauptteil (Was bringe ich mit?), Schluss (Wunsch nach einem Gespräch). Zwischen den Absätzen steht eine Leerzeile.' },
+    { id: 'zeile', icon: '↕️', name: 'Zeilenabstand', chaos: 'Riesige Abstände im Text, gequetscht im Briefkopf.', knopf: 'Zeilenabstand anpassen',
+      regel: 'Im Brieftext <b>einfach</b> oder <b>1,5</b>. Es kommt darauf an, wie du <b>Weißraum</b> gezielt einsetzen möchtest und wie viel Text im Schreiben steht: Wenig Text wirkt mit 1,5 luftiger, mehr Text passt mit einfachem Abstand gut auf eine Seite. Briefkopf und Anschrift bleiben einfach, sonst passt die Anschrift nicht ins Fenster. Probier beides aus:',
+      wahl: [['einfach', '1'], ['1,5', '15']] },
+    { id: 'ausr', icon: '➡️', name: 'Ausrichtung', chaos: 'Zentriert und rechtsbündig durcheinander.', knopf: 'Ausrichtung korrigieren',
+      regel: '<b>Linksbündig</b> oder <b>Blocksatz mit Silbentrennung</b>, nie zentriert oder rechtsbündig: Das liest sich schwer und wirkt wie eine Einladungskarte. Blocksatz nur mit Silbentrennung, sonst entstehen große Lücken zwischen den Wörtern.<br><i>Word: Layout → Silbentrennung → Automatisch</i>. Probier beides aus:',
+      wahl: [['linksbündig', 'links'], ['Blocksatz + Silbentrennung', 'block']] },
+    { id: 'zeichen', icon: '👁️', name: 'Formatierungszeichen', chaos: 'Am Bildschirm sieht man nicht, wo Leerzeichen falsch gesetzt sind.', knopf: '¶ Absatzmarken einblenden', zweit: 'Leerzeichen korrigieren',
+      regel: 'Mit dem Befehl <b>Absatzmarke</b> (<i>Start → ¶</i>) zeigt Word die Formatierungszeichen: <b class="fz">·</b> ist ein Leerzeichen, <b class="fz">→</b> ein Tabstopp, <b class="fz">¶</b> das Ende eines Absatzes. So erkennst du <span class="fz-f">fehlerhaft gesetzte Leerzeichen</span>: doppelte Leerzeichen, Leerzeichen vor einem Satzzeichen und ein Datum, das mit Leerzeichen statt mit einem Tabstopp verschoben wurde.' },
+    { id: 'umfang', icon: '📄', name: 'Umfang', chaos: 'Der Brief läuft über die Seite hinaus.', knopf: 'Auf eine Seite kürzen',
+      regel: '<b>Eine Seite ist perfekt.</b> Ist der Brief zu lang: kürzen und Floskeln streichen. Nicht die Schrift verkleinern oder die Ränder schmäler machen.' }
+  ];
+
+  const cq = mm => (mm * 100 / 210).toFixed(3) + 'cqw';
+  const ARIAL = `Arial,'Helvetica Neue',Helvetica,sans-serif`;
+  const sauber = t => t.replace(/ {2,}/g, ' ').replace(/ +([,.!?:])/g, '$1');
+  function text(t) {
+    if (S.leer) t = sauber(t);
+    let h = '';
+    for (let i = 0; i < t.length; i++) {
+      if (t[i] !== ' ') { h += esc(t[i]); continue; }
+      let j = i; while (t[j] === ' ') j++;
+      const falsch = j - i > 1 || /[,.!?:]/.test(t[j] || '');
+      for (let k = i; k < j; k++) h += `<span class="lz${falsch ? ' f' : ''}"> </span>`;
+      i = j - 1;
+    }
+    return h.replace(/\*([^*]+)\*/g, (m, w) => S.groesse ? w : `<b class="cb-bunt">${w.toUpperCase()}</b>`);
+  }
+  const KOPF = ['Lena Muster', 'Musterstraße 1', '4020 Linz', 'Tel. 0664 1234567', 'lena.muster@example.com'];
+  const ANSCHRIFT = ['Grafikstudio Beispiel GmbH', 'Frau Mag. Sabine Huber', 'Beispielgasse 5', '4040 Linz'];
+  const TEXT = [
+    'auf Ihrer Homepage habe ich gesehen ,  dass Sie Plakate und Websites für Vereine und Firmen in Linz gestalten. Weil ich mich *sehr* für Gestaltung interessiere ,  bewerbe ich mich um ein einmonatiges Ferialpraktikum im Juli 2027.',
+    'Zurzeit besuche ich die 5. Klasse eines Oberstufenrealgymnasiums.  Im Informatikunterricht arbeite ich gerne mit Bildbearbeitung . Für unser Schulfest habe ich drei Plakate gestaltet und darauf geachtet ,  dass sie rechtzeitig fertig waren. Zwei davon hängen heute noch im Stiegenhaus.',
+    'Über eine Einladung zu einem persönlichen Gespräch freue ich mich sehr.'
+  ];
+  const FUELL = 'Außerdem möchte ich noch erwähnen ,  dass ich ein *sehr* motivierter, teamfähiger, zuverlässiger und belastbarer Mensch bin, der immer sein Bestes gibt und gerne Neues lernt. Ich bin überzeugt, dass ich mit meiner Begeisterung, meiner Kreativität und meinem Engagement eine echte Bereicherung für Ihr Team wäre. In meiner Freizeit treffe ich mich gerne mit Freundinnen und Freunden, höre Musik, schaue Serien, gehe shoppen und fahre Rad. Ich hoffe wirklich ,  dass Sie mir eine Chance geben ,  und würde mich *riesig* über eine Antwort freuen!';
+  const FUELL2 = 'Zu meinen Hobbys gehören außerdem Kochen, Lesen, Reisen und Fotografieren. Ich bin ein sehr kommunikativer und offener Mensch und komme mit allen gut aus. Meine Freundinnen und Freunde sagen, dass ich immer gute Laune habe und sehr hilfsbereit bin. Ich lerne schnell, bin flexibel, kann gut unter Druck arbeiten und behalte auch in stressigen Situationen den Überblick. Mit Computerprogrammen kenne ich mich ebenfalls gut aus, und ich interessiere mich sehr für alles, was mit Medien und Technik zu tun hat. Deshalb glaube ich ,  dass ich perfekt zu Ihrem Unternehmen passe und viel von Ihnen lernen kann.';
+
+  // Aussehen je Briefteil: [Schrift, Größe in pt, Farbe, Ausrichtung, Extra-Stil] im Chaos
+  const CHAOS = {
+    kopf: [`'Comic Sans MS','Comic Sans','Chalkboard SE','Comic Neue',cursive`, 15, '#d6336c', 'center', ''],
+    anschrift: [`'Times New Roman',Times,serif`, 9, '', 'left', ''],
+    datum: [ARIAL, 10, '', 'left', ''],
+    betreff: [`'Brush Script MT','Segoe Script','Lucida Handwriting',cursive`, 17, '#7048e8', 'center', 'text-decoration:underline;'],
+    anrede: [`'Courier New',Courier,monospace`, 13, '', 'center', 'font-style:italic;'],
+    text: [`'Courier New',Courier,monospace`, 11.5, '', 'center', ''],
+    gruss: [`Impact,'Arial Black',sans-serif`, 12, '#0b7285', 'right', ''],
+    name: [ARIAL, 10, '', 'right', ''],
+    beil: [ARIAL, 10, '', 'left', '']
+  };
+  function stil(rolle) {
+    const c = CHAOS[rolle];
+    const fam = S.schrift ? ARIAL : c[0], pt = S.groesse ? 11 : c[1];
+    const lh = rolle === 'text' ? (S.zeile ? (S.zeileWahl === '15' ? 1.5 : 1.15) : 2.1) : (S.zeile ? 1.15 : .95);
+    const ausr = S.ausr ? (rolle === 'text' && S.ausrWahl === 'block' ? 'justify;hyphens:auto;-webkit-hyphens:auto' : 'left') : c[3];
+    let x = `font-family:${fam};font-size:${cq(pt * .3528)};line-height:${lh};text-align:${ausr};`;
+    if (!S.groesse) x += (c[2] ? `color:${c[2]};` : '') + c[4];
+    if (rolle === 'betreff' && S.groesse) x += 'font-weight:700;';
+    return x;
+  }
+  function zeichne() {
+    const rand = S.rand ? { o: 15, l: 25, r: 20 } : { o: 5, l: 7, r: 4 };
+    const z = [];
+    const zeile = (rolle, html) => z.push(`<div class="cb-z" style="${stil(rolle)}">${html || '​'}</div>`);
+    const leer = (rolle, n = 1) => { for (let i = 0; i < n; i++) zeile(rolle, ''); };
+    KOPF.forEach(t => zeile('kopf', text(t)));
+    leer('kopf', 4);
+    ANSCHRIFT.forEach(t => zeile('anschrift', text(t)));
+    leer('anschrift');
+    zeile('datum', S.leer ? `<span class="cb-tab" style="width:${cq(125 - rand.l)}"></span>${text('Linz, 15. Dezember 2026')}` : text(' '.repeat(105) + 'Linz, 15. Dezember 2026'));
+    leer('datum', 2);
+    zeile('betreff', text('Bewerbung um ein Ferialpraktikum im Juli 2027'));
+    leer('betreff', 2);
+    zeile('anrede', text('Sehr geehrte Frau Mag. Huber ,'));
+    leer('anrede');
+    const absaetze = [...TEXT];
+    if (!S.umfang) absaetze.splice(2, 0, FUELL, FUELL2);
+    if (S.absatz) absaetze.forEach((a, i) => { if (i) leer('text'); zeile('text', text(a)); });
+    else zeile('text', text(absaetze.join(' ')));
+    leer('text');
+    zeile('gruss', text('Mit freundlichen Grüßen'));
+    z.push(`<div class="cb-z cb-sig" style="height:${cq(3 * 11 * 1.15 * .3528)};font-size:${cq(6)}">Lena Muster</div>`);
+    zeile('name', text('Lena Muster'));
+    leer('name');
+    zeile('beil', `<u>${text('Beilagen:')}</u>`);
+    zeile('beil', text('Lebenslauf'));
+    zeile('beil', text('Zeugnis'));
+    blatt.classList.toggle('zeichen', S.zeichen);
+    blatt.innerHTML = `<div class="cb-rand" style="left:${cq(rand.l)}"></div><div class="cb-rand" style="left:${cq(210 - rand.r)}"></div>` +
+      `<div class="cb-seite" style="padding:${cq(rand.o)} ${cq(rand.r)} 0 ${cq(rand.l)}">${z.join('')}</div><div class="cb-ueber" hidden>⚠️ Passt nicht auf eine Seite: Hier geht es auf Seite 2 weiter.</div>`;
+    pruefeUmfang();
+  }
+  function pruefeUmfang() {
+    const letzte = blatt.querySelector('.cb-seite')?.lastElementChild;
+    if (!letzte || !blatt.clientWidth) return;
+    const zuLang = letzte.getBoundingClientRect().bottom > blatt.getBoundingClientRect().bottom - blatt.clientWidth * 10 / 210;
+    blatt.querySelector('.cb-ueber').hidden = !zuLang;
+  }
+  if (window.ResizeObserver) new ResizeObserver(pruefeUmfang).observe(blatt);
+
+  const knoepfe = {};
+  PROFI.forEach(p => {
+    const k = el('div', { class: 'cb-karte', 'data-id': p.id });
+    k.innerHTML = `<div class="cb-kopf"><span class="cb-icon" aria-hidden="true">${p.icon}</span><b>${p.name}</b><span class="cb-status">Chaos</span></div><p class="cb-chaos">${p.chaos}</p>`;
+    const reihe = el('div', { class: 'knopfreihe' });
+    const kn = el('button', { type: 'button', class: 'hell', 'aria-pressed': 'false' }, p.knopf);
+    reihe.append(kn);
+    let zw = null;
+    if (p.zweit) { zw = el('button', { type: 'button', class: 'hell', 'aria-pressed': 'false', hidden: '' }, p.zweit); reihe.append(zw); }
+    const regel = el('div', { class: 'cb-regel', hidden: '' }); regel.innerHTML = p.regel;
+    const wahlKnoepfe = [];
+    if (p.wahl) {
+      const w = el('div', { class: 'knopfreihe cb-wahl' });
+      p.wahl.forEach(([lab, val]) => {
+        const b = el('button', { type: 'button', class: 'hell', 'aria-pressed': 'false', 'data-w': val }, lab);
+        b.onclick = () => { S[p.id + 'Wahl'] = val; S[p.id] = true; aktualisiere(); };
+        wahlKnoepfe.push(b); w.append(b);
+      });
+      regel.append(w);
+    }
+    kn.onclick = () => {
+      if (p.id === 'zeichen') S.zeichen = !S.zeichen; else S[p.id] = !S[p.id];
+      gesehen[p.id] = true; aktualisiere();
+    };
+    if (zw) zw.onclick = () => { S.leer = !S.leer; aktualisiere(); };
+    k.append(reihe, regel);
+    karten.appendChild(k);
+    knoepfe[p.id] = { k, kn, zw, regel, wahlKnoepfe };
+  });
+  function aktualisiere() {
+    PROFI.forEach(p => {
+      const { k, kn, zw, regel, wahlKnoepfe } = knoepfe[p.id];
+      const ok = p.id === 'zeichen' ? S.leer : S[p.id];
+      kn.setAttribute('aria-pressed', p.id === 'zeichen' ? S.zeichen : S[p.id]);
+      if (zw) { zw.hidden = !(S.zeichen || S.leer); zw.setAttribute('aria-pressed', S.leer); }
+      if (S[p.id] || (p.id === 'zeichen' && (S.zeichen || S.leer))) gesehen[p.id] = true;
+      regel.hidden = !gesehen[p.id];
+      wahlKnoepfe.forEach(b => b.setAttribute('aria-pressed', S[p.id] && S[p.id + 'Wahl'] === b.dataset.w));
+      k.classList.toggle('ok', !!ok);
+      k.querySelector('.cb-status').textContent = ok ? '✅ Profi' : 'Chaos';
+    });
+    const n = PUNKTE.filter(x => S[x]).length;
+    $('#cb-stand').textContent = n === PUNKTE.length ? '🎉 8 von 8: So sieht ein professionelles Bewerbungsschreiben aus!' : `${n} von ${PUNKTE.length} Einstellungen professionell`;
+    zeichne();
+  }
+  $('#cb-alle').onclick = () => { PUNKTE.forEach(x => { S[x] = true; gesehen[x === 'leer' ? 'zeichen' : x] = true; }); aktualisiere(); };
+  $('#cb-chaos').onclick = () => { PUNKTE.forEach(x => S[x] = false); S.zeichen = false; S.zeileWahl = '1'; S.ausrWahl = 'links'; Object.keys(gesehen).forEach(x => delete gesehen[x]); aktualisiere(); };
+  window.chaosZeichne = aktualisiere;
+})();
 
 /* ---------- Kapitel 3: Experiment Leerzeichen oder Tabstopp ---------- */
 (() => {
@@ -1511,9 +1851,9 @@ quiz('#patzer', [
 const ANREDEN = [
   { hp: 'Mag. Sabine Huber, Leiterin Personal', soll: 'Sehr geehrte Frau Mag. Huber,', vor: 'Sabine' },
   { hp: 'Ing. Thomas Berger, Werkstattleiter', soll: 'Sehr geehrter Herr Ing. Berger,', vor: 'Thomas' },
-  { hp: 'Elif Yılmaz, MSc, Leiterin Human Resources', soll: 'Sehr geehrte Frau Yılmaz,', vor: 'Elif' },
+  { hp: 'Elif Strohmayr, MSc, Leiterin Human Resources', soll: 'Sehr geehrte Frau Strohmayr,', vor: 'Elif' },
   { hp: 'Auf der Homepage ist keine Ansprechperson zu finden.', soll: 'Sehr geehrte Damen und Herren,' },
-  { hp: 'Dr. Jana Novak, Geschäftsführerin', soll: 'Sehr geehrte Frau Dr. Novak,', vor: 'Jana' }
+  { hp: 'Anna Baumgartner, Bürgermeisterin der Marktgemeinde Beispielhausen', soll: 'Sehr geehrte Frau Bürgermeisterin Baumgartner,', auch: ['Sehr geehrte Frau Bürgermeisterin,'], vor: 'Anna', funktion: 'Bürgermeisterin' }
 ];
 const norm = s => s.replace(/[„“"]/g, '').replace(/\s+/g, ' ').trim();
 function anredeTipp(ein, a) {
@@ -1522,7 +1862,9 @@ function anredeTipp(ein, a) {
   if (!a.vor && /\b(Frau|Herr)\b/.test(ein)) return 'Du kennst niemanden mit Namen. Dann sprichst du alle an.';
   if (!ein.endsWith(',')) return 'Am Ende der Anrede steht ein Beistrich.';
   if (a.vor && ein.includes(a.vor)) return 'Der Vorname gehört nicht in die Anrede.';
-  if (/\b(msc|bsc|ba|ma)\b/i.test(ein)) return 'MSc, BSc, BA und MA stehen hinter dem Namen. In der Anrede kommen sie nicht vor.';
+  if (/\b(msc|bsc|ba|ma|bed|med|phd|mba)\b/i.test(ein)) return 'Das ist ein nachgestellter akademischer Titel. Nachgestellte Titel kommen nie in die Anrede.';
+  if (a.vor && !/\b(Frau|Herr)\b/.test(ein)) return 'Vergiss nicht „Frau“ oder „Herr“.';
+  if (a.funktion && !ein.includes(a.funktion)) return `Die Funktion „${a.funktion}“ wird in der Anrede wie ein Titel verwendet: „Sehr geehrte Frau ${a.funktion} …“.`;
   if (/geehrter Frau|geehrte Herr\b/.test(ein)) return 'Achte auf die Endung: „Sehr geehrte Frau …“, aber „Sehr geehrter Herr …“.';
   const titel = a.soll.match(/Mag\.|Ing\.|Dr\./);
   if (titel && !ein.includes(titel[0])) return `Der Titel „${titel[0]}“ gehört vor den Nachnamen.`;
@@ -1542,13 +1884,13 @@ ANREDEN.forEach((a, i) => {
     const ein = norm(feld.value);
     if (!ein) { fb.textContent = 'Tipp zuerst deine Anrede ein.'; fb.className = 'feedback falsch'; return; }
     versuche++;
-    const ok = ein === a.soll;
-    fb.textContent = ok ? '✅ Genau so.' : '❌ ' + anredeTipp(ein, a);
+    const ok = ein === a.soll || (a.auch || []).includes(ein);
+    fb.textContent = ok ? '✅ Genau so.' + (a.auch ? ` Auch richtig: „${[a.soll, ...a.auch].find(x => x !== ein)}“` : '') : '❌ ' + anredeTipp(ein, a);
     fb.className = 'feedback ' + (ok ? 'ok' : 'falsch');
     if (versuche >= 2) loes.disabled = false;
   };
   feld.addEventListener('keydown', e => { if (e.key === 'Enter') pruef.click(); });
-  loes.onclick = () => { fb.textContent = 'Lösung: ' + a.soll; fb.className = 'feedback'; };
+  loes.onclick = () => { fb.textContent = 'Lösung: ' + [a.soll, ...(a.auch || [])].join(' oder '); fb.className = 'feedback'; };
   reihe.append(pruef, loes);
   k.append(feld, reihe, fb);
   $('#anrede-training').appendChild(k);
@@ -1572,8 +1914,8 @@ markieren('#detektiv', [
     { t: 'Für unser Schulfest habe ich die Plakate gestaltet und darauf geachtet, dass sie rechtzeitig fertig waren.', k: null, e: 'Ein guter Beleg, kein Fehler.' }],
   [{ t: 'Ich würde mich riesig freuen, von Ihnen zu hören!!', k: 'fehler', e: 'Zu umgangssprachlich, und zwei Rufzeichen sind in einem Geschäftsbrief nie richtig. Besser: „Über eine Einladung zu einem persönlichen Gespräch freue ich mich sehr.“' }],
   [{ t: 'Mit freundlichen Grüßen,', k: 'fehler', e: 'Nach der Grußformel steht kein Beistrich.' }, '↵', '↵', { x: 'Lena Muster', cls: 'sig-mark' }, '↵', { x: 'Lena Muster' }],
-  [{ t: 'Beilagen', k: null, e: '„Beilagen“ ohne Doppelpunkt ist korrekt.' }, '↵', { x: 'Lebenslauf' }, '↵', { x: 'Zeugnis der 4. Klasse' }]
-], [{ id: 'fehler', name: 'Fehler' }], { hilfe: 'Es sind <b>8 Fehler</b> versteckt: 2 im Briefkopf, 2 bei Betreff und Anrede, 2 im Brieftext, 2 am Schluss.' });
+  [{ t: 'Beilagen', k: 'fehler', e: 'Richtig ist „<u>Beilagen:</u>“: mit Doppelpunkt und unterstrichen. Darunter jede Beilage in einer eigenen Zeile (Lebenslauf, Zeugnis).' }, '↵', { x: 'Lebenslauf' }, '↵', { x: 'Zeugnis' }]
+], [{ id: 'fehler', name: 'Fehler' }], { hilfe: 'Es sind <b>9 Fehler</b> versteckt: 2 im Briefkopf, 2 bei Betreff und Anrede, 2 im Brieftext, 3 am Schluss.' });
 
 /* ---------- Kapitel 5: Erst begründen, dann Auflösung ---------- */
 let abWahl = null;
@@ -1587,14 +1929,15 @@ $('#ab-aufloesen').onclick = () => {
   $('#ab-fb').className = 'feedback';
 };
 quiz('#floskeln', [
-  { text: '„Ich bin sehr kreativ.“', richtig: 0, erkl: 'Behauptung ohne Beispiel. Kreativ wobei?' },
-  { text: '„Ich bin kreativ, zum Beispiel zeichne ich gerne.“', richtig: 1, erkl: 'Ein Beispiel, aber vage: Was zeichnest du, wie oft, und was ist daraus entstanden?' },
-  { text: '„Für unser Schulfest habe ich drei Plakate gestaltet, zwei hängen jetzt im Stiegenhaus.“', richtig: 2, erkl: 'Konkret, mit Ergebnis: Man sieht, was du kannst.' },
+  { text: '„Ich bin sehr kreativ und habe immer viele Ideen.“', richtig: 0, erkl: 'Nur eine Behauptung: Wo, wofür und mit welchem Ergebnis? Keine der drei Fragen ist beantwortet.' },
+  { text: '„Ich bin kreativ, in meiner Freizeit zeichne ich gerne.“', richtig: 1, erkl: 'Eine Situation ist genannt (Freizeit, Zeichnen). Offen bleibt: Was zeichnest du, und was ist daraus entstanden?' },
+  { text: '„Für unser Schulfest habe ich drei Plakate am Computer gestaltet. Zwei davon hängen heute noch im Stiegenhaus.“', richtig: 2, erkl: 'Wo? Schulfest. Was genau? Drei Plakate am Computer. Ergebnis? Zwei hängen noch. Man sieht, was du kannst.' },
   { text: '„Ich bin ein echter Teamplayer, das sagen alle über mich.“', richtig: 0, erkl: 'Wer sind „alle“? Eine zweite Behauptung macht die erste nicht glaubwürdiger.' },
-  { text: '„Im Sommer habe ich im Gasthaus meiner Tante ausgeholfen.“', richtig: 1, erkl: 'Gute Erfahrung, aber was genau hast du gemacht, und was hast du dabei gelernt?' },
-  { text: '„Seit drei Jahren helfe ich beim Training der U10-Mannschaft in meinem Volleyballverein.“', richtig: 2, erkl: 'Zeigt Verantwortung, Ausdauer und Teamarbeit, ohne diese Wörter zu verwenden.' },
-  { text: '„Ich arbeite gerne mit Menschen, weil ich ein offener Mensch bin.“', richtig: 0, erkl: 'Eine Floskel wird mit einer zweiten Floskel begründet. Wo hast du das schon getan?' },
-  { text: '„Nachmittags passe ich regelmäßig auf meine zwei jüngeren Geschwister auf und helfe ihnen bei der Hausübung.“', richtig: 2, erkl: 'Ein Beispiel aus der Familie zählt auch: Es zeigt Verantwortung und Geduld.' }
+  { text: '„Im Sommer habe ich im Gasthaus meiner Tante ausgeholfen.“', richtig: 1, erkl: 'Wo? ist beantwortet. Aber was hast du dort genau getan, und was hast du dabei geschafft oder gelernt?' },
+  { text: '„Im Sommer habe ich zwei Wochen im Gasthaus meiner Tante im Service geholfen. Am Ende habe ich die Terrasse mit sechs Tischen allein betreut.“', richtig: 2, erkl: 'Vergleiche mit der Aussage davor: Erst „was genau“ und das Ergebnis machen aus der Erfahrung einen Beleg, hier für Belastbarkeit und Verantwortung.' },
+  { text: '„Ich arbeite gerne mit Menschen, weil ich ein offener Mensch bin.“', richtig: 0, erkl: 'Eine Floskel wird mit einer zweiten Floskel begründet. Keine Situation, kein Ergebnis.' },
+  { text: '„Ich bin verantwortungsbewusst, das zeigt sich bei meinen Aufgaben in der Klasse.“', richtig: 1, erkl: 'Die Situation ist angedeutet (Klasse), aber welche Aufgaben genau, und was ist dabei herausgekommen?' },
+  { text: '„Als stellvertretende Klassensprecherin habe ich das Geld für den Wandertag eingesammelt, eine Liste geführt und alles vollständig abgegeben.“', richtig: 2, erkl: 'Wo, was genau und Ergebnis: Verantwortung wird gezeigt, ohne dass das Wort vorkommt.' }
 ], ['Floskel', 'halber Beleg', 'Beleg']);
 
 /* ---------- Kapitel 5: Die Personalabteilung entscheidet ---------- */
@@ -1786,17 +2129,9 @@ function zeichneLebenslauf(ziel, d) {
   html += abschnitt('Kenntnisse', [['Sprachen', d.sprachen], ['Computer', d.edv]]);
   html += abschnitt('Interessen und Engagement', [['Interessen', d.interessen], ['Engagement', d.engagement]]);
   if ((d.ortdatum || '').trim()) html += `<p style="margin:22px 0 0">${esc(d.ortdatum)}</p><p class="ll-sig">${esc(d.name)}</p>`;
-  if (html.indexOf('<h5>') < 0 && !(d.ortdatum || '').trim()) html += '<p class="ll-leer">Füll links die Felder aus, dann erscheint hier dein Lebenslauf.</p>';
   ziel.innerHTML = html;
 }
 zeichneLebenslauf($('#ll-muster'), LL_BEISPIEL);
-const llFelder = $$('#ll-form [data-ll]');
-const llDaten = () => Object.fromEntries(llFelder.map(f => [f.dataset.ll, f.value]));
-const llNeu = () => zeichneLebenslauf($('#ll-vorschau'), llDaten());
-llFelder.forEach(f => f.addEventListener('input', llNeu));
-$('#ll-beispiel').onclick = () => { llFelder.forEach(f => f.value = LL_BEISPIEL[f.dataset.ll] || ''); llNeu(); };
-$('#ll-leeren').onclick = () => { llFelder.forEach(f => f.value = ''); llNeu(); };
-llNeu();
 quiz('#ll-quiz', [
   { text: 'Telefonnummer und E-Mail-Adresse', richtig: 0, nichtRichtig: 'Gehört hinein.', erkl: 'Sonst kann dich die Firma nicht erreichen.' },
   { text: 'Berufspraktische Tage oder Schnuppertage', richtig: 0, nichtRichtig: 'Gehört hinein.', erkl: 'Das ist deine erste praktische Erfahrung. Mit Betrieb und Dauer angeben.' },
@@ -1997,6 +2332,108 @@ $('#pdf-los').onclick = () => {
   fb.className = 'feedback ' + (unikat.length ? '' : 'ok');
 };
 
+/* ---------- Kapitel 4: Recherche-Steckbrief ---------- */
+const sbFeld = k => $(`#steckbrief [data-sb="${k}"]`);
+const sb = k => sbFeld(k).value.trim();
+function sbAnschrift() {
+  const person = [sb('geschlecht'), sb('titelVor'), sb('vorname'), sb('nachname')].filter(Boolean).join(' ') + (sb('titelNach') && sb('nachname') ? ', ' + sb('titelNach') : '');
+  return [sb('firma'), sb('abteilung'), sb('nachname') ? person : '', sb('strasse'), sb('ort')].filter(Boolean);
+}
+const sbZeigen = () => {
+  const z = sbAnschrift();
+  $('#sb-anschrift').innerHTML = z.length ? z.map(esc).join('<br>') : '<span class="muted">Füll oben die Felder aus.</span>';
+};
+$$('#steckbrief [data-sb]').forEach(f => f.addEventListener('input', () => {
+  sbZeigen();
+  // Belege in Kapitel 5 vorbefüllen, solange dort noch nichts Eigenes steht
+  [['#bl-firma', 'firma'], ['#bl-praktikum', 'praktikum']].forEach(([ziel, k]) => { const z = $(ziel); if (!z.dataset.eigen) z.value = sb(k); });
+}));
+['#bl-firma', '#bl-praktikum', '#bl-name'].forEach(x => $(x).addEventListener('input', e => { e.target.dataset.eigen = '1'; }));
+$('#sb-name').addEventListener('input', () => { if (!$('#bl-name').dataset.eigen) $('#bl-name').value = $('#sb-name').value; });
+sbZeigen();
+
+/* ---------- Kapitel 5: Belege für die Bewerbung ---------- */
+const BELEG_FELDER = [
+  ['staerke', 'Meine Stärke (als Floskel)', ['z. B. Ich bin zuverlässig.', 'z. B. Ich bin kreativ.', 'z. B. Ich kann gut erklären.']],
+  ['wo', 'Wo? (Situation: Schule, Verein, Familie, Hobby)', ['z. B. beim Schulfest', 'z. B. im Volleyballverein', 'z. B. bei der Lernbetreuung']],
+  ['was', 'Was genau habe ich getan?', ['z. B. drei Plakate am Computer gestaltet', '', '']],
+  ['ergebnis', 'Was ist dabei herausgekommen?', ['z. B. zwei hängen heute noch im Stiegenhaus', '', '']],
+  ['bezug', 'Das passt zum Unternehmen, weil …', ['', '', '']],
+  ['satz', 'Mein Beleg als Satz für den Brief', ['', '', '']]
+];
+for (let i = 0; i < 3; i++) {
+  const f = el('fieldset', { class: 'beleg' });
+  f.innerHTML = `<legend>Beleg ${i + 1} <span class="beleg-stand" data-stand="${i}">Floskel</span></legend>` + BELEG_FELDER.map(([k, l, ph]) =>
+    k === 'satz' ? `<label>${l}<textarea rows="2" data-bl="${k}" data-i="${i}" placeholder="Bei/In … habe ich …, dabei …"></textarea></label>`
+      : `<label>${l}<input type="text" data-bl="${k}" data-i="${i}" placeholder="${ph[i]}" autocomplete="off"></label>`).join('');
+  $('#belege').appendChild(f);
+}
+const bl = (i, k) => $(`#belege [data-bl="${k}"][data-i="${i}"]`).value.trim();
+function belegStufe(i) {
+  const n = ['wo', 'was', 'ergebnis'].filter(k => bl(i, k).length >= 3).length;
+  return n === 3 ? 2 : n ? 1 : 0;
+}
+$('#belege').addEventListener('input', e => {
+  const i = e.target.dataset.i; if (i == null) return;
+  const st = belegStufe(i), m = $(`[data-stand="${i}"]`);
+  m.textContent = ['Floskel', 'halber Beleg', 'Beleg ✅'][st];
+  m.className = 'beleg-stand s' + st;
+});
+
+/* ---------- PDF für Steckbrief und Belege ---------- */
+function pdfEinfach(o) {
+  const { jsPDF } = window.jspdf, doc = new jsPDF({ unit: 'mm', format: 'a4' });
+  const L = 18, heute = new Date().toLocaleDateString('de-AT', { day: 'numeric', month: 'long', year: 'numeric' });
+  let y = 20;
+  doc.setFont('helvetica', 'bold'); doc.setFontSize(17); doc.setTextColor(20); doc.text(o.titel, L, y); y += 6;
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor(110);
+  doc.text('WORD Projektarbeit (Bewerbungsmappe) · Informatik · BORG Linz', L, y); y += 5;
+  doc.text(`${pdfText(o.name)} · ${heute}`, L, y); y += 6;
+  o.abschnitte.forEach(a => {
+    doc.autoTable({ startY: y, margin: { left: L, right: L }, theme: 'grid',
+      styles: { font: 'helvetica', fontSize: 10, cellPadding: 2.2, textColor: 20, lineColor: 190, lineWidth: .2, valign: 'top' },
+      headStyles: { fillColor: [255, 204, 51], textColor: 20, fontStyle: 'bold' }, columnStyles: { 0: { fontStyle: 'bold', cellWidth: 58 } },
+      head: [[{ content: pdfText(a.titel), colSpan: 2 }]], body: a.zeilen.map(([k, v]) => [pdfText(k), pdfText(v) || '–']) });
+    y = doc.lastAutoTable.finalY + 7;
+  });
+  const seiten = doc.getNumberOfPages();
+  for (let s = 1; s <= seiten; s++) {
+    doc.setPage(s); doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(130);
+    doc.text(`${pdfText(o.name)} · ${o.titel}`, L, 290); doc.text(`Seite ${s} von ${seiten}`, 210 - L, 290, { align: 'right' });
+  }
+  const datei = `${o.datei}_${dateiName(o.name) || 'Name'}.pdf`;
+  doc.save(datei);
+  return datei;
+}
+function pdfStart(nameSel, fb) {
+  const name = $(nameSel).value.trim();
+  if (!name) { fb.textContent = 'Trag zuerst deinen Vor- und Nachnamen für das PDF ein.'; fb.className = 'feedback falsch'; $(nameSel).focus(); return null; }
+  if (!window.jspdf) { fb.textContent = 'Das PDF-Werkzeug wurde nicht geladen. Bitte lade die Seite neu (deine Eingaben gehen dabei verloren) oder frag deine Lehrerin.'; fb.className = 'feedback falsch'; return null; }
+  return name;
+}
+$('#sb-pdf').onclick = () => {
+  const fb = $('#sb-fb'), name = pdfStart('#sb-name', fb); if (!name) return;
+  const datei = pdfEinfach({ titel: 'Recherche-Steckbrief', name, datei: 'Steckbrief', abschnitte: [
+    { titel: 'Für den Brief', zeilen: [['Anschrift (Anschriftenfeld)', sbAnschrift().join('\n')], ['Anrede', sb('anrede')], ['Betreff: Wofür bewerbe ich mich?', sb('praktikum')]] },
+    { titel: 'Das Unternehmen', zeilen: [['Name', sb('firma')], ['Abteilung', sb('abteilung')], ['Straße', sb('strasse')], ['PLZ und Ort', sb('ort')], ['Telefon', sb('tel')], ['E-Mail / Formular', sb('mail')], ['Das macht das Unternehmen', sb('was')]] },
+    { titel: 'Die Ansprechperson', zeilen: [['Frau / Herr', sb('geschlecht')], ['Titel davor', sb('titelVor')], ['Vorname', sb('vorname')], ['Nachname', sb('nachname')], ['Titel danach', sb('titelNach')], ['Funktion oder Berufstitel', sb('funktion')]] },
+    { titel: 'Ich und das Unternehmen', zeilen: [['Das hat mich angesprochen', sb('besonders')], ['Das hat mit mir zu tun', sb('ich')], ['Quelle', sb('quelle')]] }
+  ] });
+  const offen = [['firma', 'Unternehmen'], ['strasse', 'Straße'], ['ort', 'PLZ und Ort'], ['anrede', 'Anrede'], ['ich', 'Was hat mit mir zu tun?']].filter(([k]) => !sb(k)).map(([, l]) => l);
+  fb.innerHTML = `📄 <b>${esc(datei)}</b> wurde heruntergeladen (Ordner Downloads).` + (offen.length ? `<br>⚠️ Noch leer: ${offen.join(', ')}. Du kannst ergänzen und das PDF neu speichern.` : '');
+  fb.className = 'feedback ' + (offen.length ? '' : 'ok');
+};
+$('#bl-pdf').onclick = () => {
+  const fb = $('#bl-fb'), name = pdfStart('#bl-name', fb); if (!name) return;
+  const abschnitte = [{ titel: 'Meine Bewerbung', zeilen: [['Unternehmen', $('#bl-firma').value], ['Wofür bewerbe ich mich?', $('#bl-praktikum').value]] }];
+  for (let i = 0; i < 3; i++) abschnitte.push({ titel: `Beleg ${i + 1} (${['Floskel', 'halber Beleg', 'Beleg'][belegStufe(i)]})`, zeilen: BELEG_FELDER.map(([k, l]) => [l, bl(i, k)]) });
+  abschnitte.push({ titel: 'Für den Hauptteil', zeilen: [['Dieser Beleg passt am besten', $('#bl-staerkste').value], ['Mein Absatz für den Hauptteil', $('#bl-absatz').value]] });
+  const datei = pdfEinfach({ titel: 'Meine Belege für die Bewerbung', name, datei: 'Belege', abschnitte });
+  const halb = [0, 1, 2].filter(i => belegStufe(i) < 2).map(i => i + 1);
+  fb.innerHTML = `📄 <b>${esc(datei)}</b> wurde heruntergeladen (Ordner Downloads).` + (halb.length ? `<br>⚠️ Noch kein vollständiger Beleg: Nr. ${halb.join(', ')}. Beantworte jeweils Wo?, Was genau? und Was ist herausgekommen?` : '');
+  fb.className = 'feedback ' + (halb.length ? '' : 'ok');
+};
+
 /* ---------- Start (Höhen erst nach dem Laden der Schriften messen) ---------- */
 /* =====================================================================
    Navigation: immer nur ein Kapitel sichtbar
@@ -2005,12 +2442,12 @@ const KAP = $$('section.station');
 const KURZ = {
   kuvert: 'Warum steht die Anschrift genau dort? Kuvert öffnen, Briefteile entdecken.',
   ueben: 'Verrutschte Briefteile positionieren, in drei Schwierigkeitsstufen.',
-  layout: 'Experiment Leerzeichen gegen Tabstopp und die Profi-Einstellungen.',
-  inhalt: 'Recherche, Anrede selbst formulieren, Fehlerdetektiv.',
-  perspektive: 'Floskel oder Beleg? Als Personalabteilung drei Bewerbungen reihen.',
+  layout: 'Leerzeichen gegen Tabstopp, und ein chaotischer Brief wird zum Profi-Brief.',
+  inhalt: 'Recherche-Steckbrief als PDF, Titel und Anrede, Fehlerdetektiv.',
+  perspektive: 'Floskel oder Beleg? Bewerbungen reihen und deine eigenen Belege als PDF.',
   ki: 'Was eine KI erfindet, warum sie das tut, und dein eigener Coach-Prompt.',
   schreiben: 'Dein Bewerbungsschreiben, mit KI-Protokoll.',
-  lebenslauf: 'Was hineingehört, dein Entwurf und der Abgleich mit dem Brief.',
+  lebenslauf: 'Was hineingehört, der Musterlebenslauf und dein Lebenslauf in Word.',
   tuev: 'Checkliste, Kompetenzraster mit Partner-Feedback, Exit-Ticket.'
 };
 const titel = sec => sec.querySelector('.card-kopf h2').firstChild.textContent.trim();
@@ -2052,6 +2489,7 @@ function zeige() {
     if (sec.id === 'kuvert' && !gebaut.kuvert) { baueStation1(); gebaut.kuvert = true; }
     if (sec.id === 'ueben' && !gebaut.ueben) { baueStation2(); gebaut.ueben = true; }
     if (sec.id === 'layout' && !gebaut.layout) { window.tabDemoAnpassen(); gebaut.layout = true; }
+    if (sec.id === 'layout') window.chaosZeichne();
     if (sec.id === 'tuev') { const s = protokollStatus(); $('#pdf-protokoll').innerHTML = esc(s.text) + (s.ok ? '' : ' <a href="#schreiben">Zum KI-Protokoll →</a>'); $('#pdf-protokoll').className = 'feedback ' + (s.ok ? 'ok' : 'falsch'); }
   });
   const h = sec.querySelector('h2'); h.tabIndex = -1; h.focus({ preventScroll: true });
